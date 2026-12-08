@@ -63,9 +63,20 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
         matchedTrack = track;
         lessonIndex = idx;
         const baseLesson = track.lessons[idx];
-        matchedLesson = customLessons?.[baseLesson.id]
-          ? { ...baseLesson, ...customLessons[baseLesson.id] }
-          : baseLesson;
+        const custom = customLessons?.[baseLesson.id];
+        if (custom) {
+          const hasStaleStarter =
+            typeof custom.initialCode === 'string' &&
+            typeof custom.solutionCode === 'string' &&
+            (custom.initialCode.includes('👉') ||
+              (custom.initialCode.trim() === custom.solutionCode.trim() &&
+                baseLesson.initialCode.trim() !== baseLesson.solutionCode.trim()));
+          matchedLesson = hasStaleStarter
+            ? { ...baseLesson, ...custom, initialCode: baseLesson.initialCode }
+            : { ...baseLesson, ...custom };
+        } else {
+          matchedLesson = baseLesson;
+        }
         break;
       }
 
