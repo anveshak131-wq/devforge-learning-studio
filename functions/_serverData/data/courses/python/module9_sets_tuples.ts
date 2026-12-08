@@ -29,7 +29,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Create `rgb = (255, 0, 128)`.",
       "Print `rgb[0]`."
     ],
-    "initialCode": "# Step 1: Create variable 'rgb' and set it to (255, 0, 128)\n# TODO: Write code below\n\n# Step 2: Print 'rgb[0]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "rgb = (255, 0, 128)\nprint(rgb[0])\n",
     "hints": [
       "Concept: Store fixed, unchangeable ordered sequences inside parentheses (x, y). Think of it like: GPS coordinates engraved on a stone monument: latitude and longitude never change.",
@@ -73,7 +73,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Unpack `x, y = point`.",
       "Print `x + y`."
     ],
-    "initialCode": "# Step 1: Create variable 'point' and set it to (5, 9)\n# TODO: Write code below\n\n# Step 2: Unpack 'x, y = point'\n# TODO: Write code below\n\n# Step 3: Print 'x + y'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "point = (5, 9)\nx, y = point\nprint(x + y)\n",
     "hints": [
       "Concept: Unpack elements from a tuple directly into separate variables. Think of it like: Unzipping a dual-compartment lunchbox into a sandwich and a juice box.",
@@ -116,7 +116,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Create a set from `[10, 20, 20, 30]`: `unique = set([10, 20, 20, 30])`.",
       "Print `len(unique)`."
     ],
-    "initialCode": "# Step 1: Create a set from '[10, 20, 20, 30]': 'unique = set([10, 20, 20, 30])'\n# TODO: Write code below\n\n# Step 2: Print 'len(unique)'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "unique = set([10, 20, 20, 30])\nprint(len(unique))\n",
     "hints": [
       "Concept: Store unordered collections of strictly unique values where duplicates are discarded. Think of it like: A bag of unique colored marbles: dropping in a second red marble does not create a new color in the collection.",
@@ -160,7 +160,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Add CSS with `skills.add(\"CSS\")`.",
       "Print `len(skills)`."
     ],
-    "initialCode": "# Step 1: Create variable 'skills' and set it to set([\"HTML\"])\n# TODO: Write code below\n\n# Step 2: Add CSS with 'skills.add(\"CSS\")'\n# TODO: Write code below\n\n# Step 3: Print 'len(skills)'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "skills = set([\"HTML\"])\nskills.add(\"CSS\")\nprint(len(skills))\n",
     "hints": [
       "Concept: Add new elements to a set with .add() and remove them safely with .discard(). Think of it like: Adding a name to a club membership roll.",
@@ -205,7 +205,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Compute intersection: `both = team1 & team2`.",
       "Print `both`."
     ],
-    "initialCode": "# Step 1: Create variable 'team1' and set it to set([\"Alice\", \"Bob\"])\n# TODO: Write code below\n\n# Step 2: Create variable 'team2' and set it to set([\"Bob\", \"Charlie\"])\n# TODO: Write code below\n\n# Step 3: Compute intersection: 'both = team1 & team2'\n# TODO: Write code below\n\n# Step 4: Print 'both'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "team1 = set([\"Alice\", \"Bob\"])\nteam2 = set([\"Bob\", \"Charlie\"])\nboth = team1 & team2\nprint(both)\n",
     "hints": [
       "Concept: Compute overlapping shared elements or combined totals between two sets. Think of it like: A Venn diagram: the overlapping center region is intersection (&), and the whole combined area is union (|).",
@@ -249,7 +249,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Deduplicate: `unique_ids = list(set(raw_ids))`.",
       "Print `len(unique_ids)`."
     ],
-    "initialCode": "# Step 1: Create variable 'raw_ids' and set it to [101, 102, 101, 103]\n# TODO: Write code below\n\n# Step 2: Deduplicate: 'unique_ids = list(set(raw_ids))'\n# TODO: Write code below\n\n# Step 3: Print 'len(unique_ids)'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "raw_ids = [101, 102, 101, 103]\nunique_ids = list(set(raw_ids))\nprint(len(unique_ids))\n",
     "hints": [
       "Concept: Remove duplicates from any list in one clean line by casting to set and back to list. Think of it like: Passing a bag of duplicate tokens through a scanner that only registers distinct colors.",
@@ -292,7 +292,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Create `STATUS_CODES = (200, 404, 500)`.",
       "Print `STATUS_CODES[0]`."
     ],
-    "initialCode": "# Step 1: Create variable 'STATUS_CODES' and set it to (200, 404, 500)\n# TODO: Write code below\n\n# Step 2: Print 'STATUS_CODES[0]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "STATUS_CODES = (200, 404, 500)\nprint(STATUS_CODES[0])\n",
     "hints": [
       "Concept: Protect critical reference configurations against accidental mutation by using tuples instead of lists. Think of it like: Laminating a sign so that nobody can write or erase anything on it.",
@@ -337,7 +337,7 @@ export const pythonModule9Lessons: Lesson[] = [
       "Compute `remaining = all_tasks - done`.",
       "Print `len(remaining)`."
     ],
-    "initialCode": "# Step 1: Create variable 'all_tasks' and set it to set([\"clean\", \"cook\", \"read\"])\n# TODO: Write code below\n\n# Step 2: Create variable 'done' and set it to set([\"clean\"])\n# TODO: Write code below\n\n# Step 3: Compute 'remaining = all_tasks - done'\n# TODO: Write code below\n\n# Step 4: Print 'len(remaining)'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "all_tasks = set([\"clean\", \"cook\", \"read\"])\ndone = set([\"clean\"])\nremaining = all_tasks - done\nprint(len(remaining))\n",
     "hints": [
       "Concept: Find items present in set A that are not in set B using the subtraction operator -. Think of it like: A checklist of required tasks minus completed tasks shows you exactly what tasks remain to be done.",

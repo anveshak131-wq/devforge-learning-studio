@@ -30,7 +30,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Get first score: `first = scores[0]`.",
       "Print `first`."
     ],
-    "initialCode": "# Step 1: Create variable 'scores' and set it to [100, 90, 80]\n# TODO: Write code below\n\n# Step 2: Get first score: 'first = scores[0]'\n# TODO: Write code below\n\n# Step 3: Print 'first'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "scores = [100, 90, 80]\nfirst = scores[0]\nprint(first)\n",
     "hints": [
       "Concept: Store ordered collections of elements inside square brackets []. Think of it like: A grocery shopping list with items written line-by-line.",
@@ -74,7 +74,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Access last item: `last_planet = planets[-1]`.",
       "Print `last_planet`."
     ],
-    "initialCode": "# Step 1: Create variable 'planets' and set it to [\"Mercury\", \"Venus\", \"Earth\"]\n# TODO: Write code below\n\n# Step 2: Access last item: 'last_planet = planets[-1]'\n# TODO: Write code below\n\n# Step 3: Print 'last_planet'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "planets = [\"Mercury\", \"Venus\", \"Earth\"]\nlast_planet = planets[-1]\nprint(last_planet)\n",
     "hints": [
       "Concept: Access items counting backwards from the end using -1, -2, etc. Think of it like: Looking at the caboose of a train: it's car -1.",
@@ -118,7 +118,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Append `\"Code\"` with `tasks.append(\"Code\")`.",
       "Print `tasks`."
     ],
-    "initialCode": "# Step 1: Create variable 'tasks' and set it to [\"Email\"]\n# TODO: Write code below\n\n# Step 2: Append '\"Code\"' with 'tasks.append(\"Code\")'\n# TODO: Write code below\n\n# Step 3: Print 'tasks'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "tasks = [\"Email\"]\ntasks.append(\"Code\")\nprint(tasks)\n",
     "hints": [
       "Concept: Add new elements to the very end of an existing list with .append(item). Think of it like: Adding a new box to the back of a delivery truck.",
@@ -162,7 +162,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Pop last item: `used_item = inventory.pop()`.",
       "Print `used_item`."
     ],
-    "initialCode": "# Step 1: Create variable 'inventory' and set it to [\"Sword\", \"Shield\", \"Potion\"]\n# TODO: Write code below\n\n# Step 2: Pop last item: 'used_item = inventory.pop()'\n# TODO: Write code below\n\n# Step 3: Print 'used_item'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "inventory = [\"Sword\", \"Shield\", \"Potion\"]\nused_item = inventory.pop()\nprint(used_item)\n",
     "hints": [
       "Concept: Remove and return the last item (or an item at a specific index) using .pop(). Think of it like: Taking the top plate off a stack of clean plates.",
@@ -206,7 +206,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Slice middle items: `middle = letters[1:3]`.",
       "Print `middle`."
     ],
-    "initialCode": "# Step 1: Create variable 'letters' and set it to [\"a\", \"b\", \"c\", \"d\"]\n# TODO: Write code below\n\n# Step 2: Slice middle items: 'middle = letters[1:3]'\n# TODO: Write code below\n\n# Step 3: Print 'middle'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "letters = [\"a\", \"b\", \"c\", \"d\"]\nmiddle = letters[1:3]\nprint(middle)\n",
     "hints": [
       "Concept: Extract portions of a list into a brand new sublist using slice notation. Think of it like: Taking cards 2 through 4 from a deck of cards to form a hand.",
@@ -250,7 +250,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Find lowest: `lowest = min(prices)`.",
       "Print `lowest`."
     ],
-    "initialCode": "# Step 1: Create variable 'prices' and set it to [19, 99, 5, 45]\n# TODO: Write code below\n\n# Step 2: Find lowest: 'lowest = min(prices)'\n# TODO: Write code below\n\n# Step 3: Print 'lowest'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "prices = [19, 99, 5, 45]\nlowest = min(prices)\nprint(lowest)\n",
     "hints": [
       "Concept: Find the smallest or largest item in any sequence instantly. Think of it like: Scanning a price sheet to immediately spot the cheapest and most expensive items.",
@@ -294,7 +294,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Total points: `total = sum(points)`.",
       "Print `total`."
     ],
-    "initialCode": "# Step 1: Create variable 'points' and set it to [25, 50, 75]\n# TODO: Write code below\n\n# Step 2: Total points: 'total = sum(points)'\n# TODO: Write code below\n\n# Step 3: Print 'total'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "points = [25, 50, 75]\ntotal = sum(points)\nprint(total)\n",
     "hints": [
       "Concept: Sum all numeric elements in a list with a single built-in function call. Think of it like: A cash register hitting the Subtotal button to add all scanned prices together.",
@@ -338,7 +338,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Sort in place with `scores.sort()`.",
       "Print `scores`."
     ],
-    "initialCode": "# Step 1: Create variable 'scores' and set it to [88, 72, 95, 60]\n# TODO: Write code below\n\n# Step 2: Sort in place with 'scores.sort()'\n# TODO: Write code below\n\n# Step 3: Print 'scores'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "scores = [88, 72, 95, 60]\nscores.sort()\nprint(scores)\n",
     "hints": [
       "Concept: Sort numbers and strings in ascending order using .sort() (in-place) or sorted() (returns new list). Think of it like: Alphabetizing books on a library shelf.",
@@ -382,7 +382,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Reverse it with `countdown.reverse()`.",
       "Print `countdown`."
     ],
-    "initialCode": "# Step 1: Create variable 'countdown' and set it to [1, 2, 3]\n# TODO: Write code below\n\n# Step 2: Reverse it with 'countdown.reverse()'\n# TODO: Write code below\n\n# Step 3: Print 'countdown'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "countdown = [1, 2, 3]\ncountdown.reverse()\nprint(countdown)\n",
     "hints": [
       "Concept: Invert the order of items in a list or string. Think of it like: Running a video tape in reverse rewind.",
@@ -425,7 +425,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Create `default_flags = [False] * 4`.",
       "Print `default_flags`."
     ],
-    "initialCode": "# Step 1: Create variable 'default_flags' and set it to [False] * 4\n# TODO: Write code below\n\n# Step 2: Print 'default_flags'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "default_flags = [False] * 4\nprint(default_flags)\n",
     "hints": [
       "Concept: Combine lists with + and repeat items with * replication. Think of it like: Cloning 5 blank questionnaire forms instantly: `['blank'] * 5`.",
@@ -469,7 +469,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Count tens: `num_tens = scores.count(10)`.",
       "Print `num_tens`."
     ],
-    "initialCode": "# Step 1: Create variable 'scores' and set it to [10, 20, 10, 30, 10]\n# TODO: Write code below\n\n# Step 2: Count tens: 'num_tens = scores.count(10)'\n# TODO: Write code below\n\n# Step 3: Print 'num_tens'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "scores = [10, 20, 10, 30, 10]\nnum_tens = scores.count(10)\nprint(num_tens)\n",
     "hints": [
       "Concept: Find how many times an element appears with .count() and locate its index with .index(). Think of it like: Counting how many Aces are in a hand of poker cards.",
@@ -513,7 +513,7 @@ export const pythonModule7Lessons: Lesson[] = [
       "Insert 2 at index 1: `ranks.insert(1, 2)`.",
       "Print `ranks`."
     ],
-    "initialCode": "# Step 1: Create variable 'ranks' and set it to [1, 3]\n# TODO: Write code below\n\n# Step 2: Insert 2 at index 1: 'ranks.insert(1, 2)'\n# TODO: Write code below\n\n# Step 3: Print 'ranks'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "ranks = [1, 3]\nranks.insert(1, 2)\nprint(ranks)\n",
     "hints": [
       "Concept: Insert elements into any index position and delete specific values by content. Think of it like: Inserting a bookmark at page 45 of a book, or erasing a typo.",

@@ -29,7 +29,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Create `async_state = \"active\"`.",
       "Print `async_state`."
     ],
-    "initialCode": "# Step 1: Create variable 'async_state' and set it to \"active\"\n# TODO: Write code below\n\n# Step 2: Print 'async_state'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "async_state = \"active\"\nprint(async_state)\n",
     "hints": [
       "Concept: Declare asynchronous coroutines that run concurrently using async def. Think of it like: A restaurant chef boiling water for pasta while chopping vegetables, rather than staring at the pot for 10 minutes.",
@@ -72,7 +72,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Create `result = \"success\"`.",
       "Print `result`."
     ],
-    "initialCode": "# Step 1: Create variable 'result' and set it to \"success\"\n# TODO: Write code below\n\n# Step 2: Print 'result'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "result = \"success\"\nprint(result)\n",
     "hints": [
       "Concept: Pause coroutine execution cleanly until an asynchronous I/O operation finishes. Think of it like: Waiting for an elevator: you step aside and let other people walk down the hallway until the doors open.",
@@ -116,7 +116,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Compute `total = sum(task_outputs)`.",
       "Print `total`."
     ],
-    "initialCode": "# Step 1: Create variable 'task_outputs' and set it to [100, 200]\n# TODO: Write code below\n\n# Step 2: Compute 'total = sum(task_outputs)'\n# TODO: Write code below\n\n# Step 3: Print 'total'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "task_outputs = [100, 200]\ntotal = sum(task_outputs)\nprint(total)\n",
     "hints": [
       "Concept: Run multiple asynchronous tasks concurrently and aggregate all their return values. Think of it like: Sending 5 letters in the mail simultaneously: they travel concurrently instead of waiting for the first letter to arrive before sending the second.",
@@ -161,7 +161,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Check if starts with \"DEV\": `is_dev = code.startswith(\"DEV\")`.",
       "Print `is_dev`."
     ],
-    "initialCode": "# Step 1: Create variable 'code' and set it to \"DEV-99\"\n# TODO: Write code below\n\n# Step 2: Check if starts with \"DEV\": 'is_dev = code.startswith(\"DEV\")'\n# TODO: Write code below\n\n# Step 3: Print 'is_dev'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "code = \"DEV-99\"\nis_dev = code.startswith(\"DEV\")\nprint(is_dev)\n",
     "hints": [
       "Concept: Search, validate, and extract string patterns using regular expressions. Think of it like: A metal detector set to beep only when it detects gold rings on a beach.",
@@ -205,7 +205,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Call `res = square(7)`.",
       "Print `res`."
     ],
-    "initialCode": "# Step 1: Define 'def square(n: int) -> int: return n * n'\ndef square(n: int) -> int:\n    # TODO: Implement function body\n    pass\n\n# Step 2: Call 'res = square(7)'\n# TODO: Write code below\n\n# Step 3: Print 'res'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def square(n: int) -> int:\n    return n * n\nres = square(7)\nprint(res)\n",
     "hints": [
       "Concept: Annotate variables, parameters, and return types with PEP 484 type hints. Think of it like: Labeling chemical bottles with their exact formula to prevent accidental mixing.",
@@ -250,7 +250,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Create token: `tok = create_token(42, \"admin\")`.",
       "Print `tok[\"role\"]`."
     ],
-    "initialCode": "# Step 1: Define 'def create_token(user_id, role): return {\"user_id\": user_id, \"role\": role, \"active\": True}'\ndef create_token(user_id, role):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Create token: 'tok = create_token(42, \"admin\")'\n# TODO: Write code below\n\n# Step 3: Print 'tok[\"role\"]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def create_token(user_id, role):\n    return {\"user_id\": user_id, \"role\": role, \"active\": True}\ntok = create_token(42, \"admin\")\nprint(tok[\"role\"])\n",
     "hints": [
       "Concept: Construct an authentication session token encoder tracking user ID, role, and expiration. Think of it like: A digital conference wristband that encodes the attendee's name and VIP lounge access privileges.",
@@ -296,7 +296,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Make 2 requests, then verify 3rd request returns `False`.",
       "Print `rl.request()`."
     ],
-    "initialCode": "# Step 1: Define 'class RateLimiter: def __init__(self, limit): self.limit = limit; self.count = 0; def request(self): if self.count < self.limit: self.count += 1; return True; return False'\nclass RateLimiter:\n    def __init__(self, limit):\n        # TODO: Implement method body\n        pass\n\n    def request(self):\n        # TODO: Implement method body\n        pass\n\n# Step 2: Create variable 'rl' and set it to RateLimiter(2)\n# TODO: Write code below\n\n# Step 3: Make 2 requests, then verify 3rd request returns 'False'\n# TODO: Write code below\n\n# Step 4: Print 'rl.request()'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "class RateLimiter:\n    def __init__(self, limit):\n        self.limit = limit\n        self.count = 0\n    def request(self):\n        if self.count < self.limit:\n            self.count += 1\n            return True\n        return False\nrl = RateLimiter(2)\nrl.request()\nrl.request()\nblocked = rl.request()\nprint(blocked)\n",
     "hints": [
       "Concept: Implement a token bucket rate limiter class preventing server denial of service. Think of it like: An hourglass timer at an amusement park: only 5 visitors can enter the ride per minute.",
@@ -341,7 +341,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Register a handler `bus = EventBus(); bus.on(\"score\", lambda s: s + 10)`.",
       "Emit `res = bus.emit(\"score\", 50)` and print `res[0]`."
     ],
-    "initialCode": "# Step 1: Define 'class EventBus: def __init__(self): self.events = {}; def on(self, event, fn): self.events.setdefault(event, []).append(fn); def emit(self, event, data): return [fn(data) for fn in self.events.get(event, [])]'\nclass EventBus:\n    def __init__(self):\n        # TODO: Implement method body\n        pass\n\n    def on(self, event, fn):\n        # TODO: Implement method body\n        pass\n\n    def emit(self, event, data):\n        # TODO: Implement method body\n        pass\n\n# Step 2: Register a handler 'bus = EventBus(); bus.on(\"score\", lambda s: s + 10)'\n# TODO: Write code below\n\n# Step 3: Emit 'res = bus.emit(\"score\", 50)' and print 'res[0]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "class EventBus:\n    def __init__(self):\n        self.events = {}\n    def on(self, event, fn):\n        self.events.setdefault(event, []).append(fn)\n    def emit(self, event, data):\n        return [fn(data) for fn in self.events.get(event, [])]\nbus = EventBus()\nbus.on(\"score\", lambda s: s + 10)\nres = bus.emit(\"score\", 50)\nprint(res[0])\n",
     "hints": [
       "Concept: Build an event bus allowing detached microservices to publish and subscribe to named topics. Think of it like: A radio transmission tower: the station broadcasts music to whatever radio receivers happen to be tuned to 98.5 FM.",
@@ -385,7 +385,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Instantiate `b1 = Block(1, \"Deposit 100\", \"0xGENESIS\")`.",
       "Print `b1.prev_hash`."
     ],
-    "initialCode": "# Step 1: Define 'class Block: def __init__(self, idx, data, prev_hash): self.idx = idx; self.data = data; self.prev_hash = prev_hash'\nclass Block:\n    def __init__(self, idx, data, prev_hash):\n        # TODO: Implement method body\n        pass\n\n# Step 2: Instantiate 'b1 = Block(1, \"Deposit 100\", \"0xGENESIS\")'\n# TODO: Write code below\n\n# Step 3: Print 'b1.prev_hash'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "class Block:\n    def __init__(self, idx, data, prev_hash):\n        self.idx = idx\n        self.data = data\n        self.prev_hash = prev_hash\nb1 = Block(1, \"Deposit 100\", \"0xGENESIS\")\nprint(b1.prev_hash)\n",
     "hints": [
       "Concept: Construct an immutable chain of blocks where each entry references the previous block's hash signature. Think of it like: A notary journal where every new legal page has a unique stamp referencing the seal of the preceding page.",
@@ -430,7 +430,7 @@ export const pythonModule16Lessons: Lesson[] = [
       "Create engine, record 10, 20, 30.",
       "Get `res = engine.summary()` and print `res[\"avg\"]`."
     ],
-    "initialCode": "# Step 1: Define 'class AnalyticsEngine: def __init__(self): self.metrics = []; def record(self, v): self.metrics.append(v); def summary(self): return {\"count\": len(self.metrics), \"total\": sum(self.metrics), \"avg\": sum(self.metrics)/len(self.metrics)}'\nclass AnalyticsEngine:\n    def __init__(self):\n        # TODO: Implement method body\n        pass\n\n    def record(self, v):\n        # TODO: Implement method body\n        pass\n\n    def summary(self):\n        # TODO: Implement method body\n        pass\n\n# Step 2: Create engine, record 10, 20, 30\n# TODO: Write code below\n\n# Step 3: Get 'res = engine.summary()' and print 'res[\"avg\"]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "class AnalyticsEngine:\n    def __init__(self):\n        self.metrics = []\n    def record(self, v):\n        self.metrics.append(v)\n    def summary(self):\n        return {\n            \"count\": len(self.metrics),\n            \"total\": sum(self.metrics),\n            \"avg\": sum(self.metrics) / len(self.metrics)\n        }\nengine = AnalyticsEngine()\nengine.record(10)\nengine.record(20)\nengine.record(30)\nres = engine.summary()\nprint(res[\"avg\"])\n",
     "hints": [
       "Concept: Construct an end-to-end analytics engine aggregating user metrics, outlier detection, and summary reports. Think of it like: The central analytics dashboard at a global tech company computing real-time revenue, active users, and platform health.",

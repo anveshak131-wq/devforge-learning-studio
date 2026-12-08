@@ -30,7 +30,7 @@ export const pythonModule10Lessons: Lesson[] = [
       "Double them using `doubles = [x * 2 for x in [1, 2, 3]]`.",
       "Print `doubles`."
     ],
-    "initialCode": "# Step 1: Create a list of numbers '[1, 2, 3]'\n# TODO: Write code below\n\n# Step 2: Double them using 'doubles = [x * 2 for x in [1, 2, 3]]'\n# TODO: Write code below\n\n# Step 3: Print 'doubles'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "doubles = [x * 2 for x in [1, 2, 3]]\nprint(doubles)\n",
     "hints": [
       "Concept: Construct new lists concisely in a single line using [expr for item in iterable]. Think of it like: An automated stamping machine: feed raw metal sheets in and it outputs stamped coins in one fluid line.",
@@ -73,7 +73,7 @@ export const pythonModule10Lessons: Lesson[] = [
       "Filter numbers >= 10: `big_nums = [x for x in [5, 12, 8, 25] if x >= 10]`.",
       "Print `big_nums`."
     ],
-    "initialCode": "# Step 1: Filter numbers >= 10: 'big_nums = [x for x in [5, 12, 8, 25] if x >= 10]'\n# TODO: Write code below\n\n# Step 2: Print 'big_nums'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "big_nums = [x for x in [5, 12, 8, 25] if x >= 10]\nprint(big_nums)\n",
     "hints": [
       "Concept: Filter elements directly inside a list comprehension using trailing if conditions. Think of it like: A coin sorter: only quarters pass into the coin tube; dimes and pennies drop into the reject tray.",
@@ -117,7 +117,7 @@ export const pythonModule10Lessons: Lesson[] = [
       "Convert to uppercase: `loud_names = [n.upper() for n in names]`.",
       "Print `loud_names`."
     ],
-    "initialCode": "# Step 1: Create variable 'names' and set it to [\"alice\", \"bob\"]\n# TODO: Write code below\n\n# Step 2: Convert to uppercase: 'loud_names = [n.upper() for n in names]'\n# TODO: Write code below\n\n# Step 3: Print 'loud_names'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "names = [\"alice\", \"bob\"]\nloud_names = [n.upper() for n in names]\nprint(loud_names)\n",
     "hints": [
       "Concept: Apply string functions across entire lists in one clean expression. Think of it like: Running an entire batch of text files through an automatic spell checker.",
@@ -160,7 +160,7 @@ export const pythonModule10Lessons: Lesson[] = [
       "Create square lookup: `square_map = {x: x ** 2 for x in [2, 4]}`.",
       "Print `square_map[4]`."
     ],
-    "initialCode": "# Step 1: Create square lookup: 'square_map = {x: x ** 2 for x in [2, 4]}'\n# TODO: Write code below\n\n# Step 2: Print 'square_map[4]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "square_map = {x: x ** 2 for x in [2, 4]}\nprint(square_map[4])\n",
     "hints": [
       "Concept: Generate key-value mappings dynamically using {key_expr: val_expr for x in iterable}. Think of it like: Creating an index catalog of products and prices with an automated macro.",
@@ -203,7 +203,7 @@ export const pythonModule10Lessons: Lesson[] = [
       "Extract lengths: `unique_lens = {len(x) for x in [\"cat\", \"dog\", \"bird\"]}`.",
       "Print `unique_lens`."
     ],
-    "initialCode": "# Step 1: Extract lengths: 'unique_lens = {len(x) for x in [\"cat\", \"dog\", \"bird\"]}'\n# TODO: Write code below\n\n# Step 2: Print 'unique_lens'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "unique_lens = {len(x) for x in [\"cat\", \"dog\", \"bird\"]}\nprint(unique_lens)\n",
     "hints": [
       "Concept: Construct unique sets dynamically with comprehension syntax using curly braces {expr for ...}. Think of it like: Filtering an ingredient list down to unique dietary categories.",
@@ -247,7 +247,7 @@ export const pythonModule10Lessons: Lesson[] = [
       "Flatten with `flat = [x for row in matrix for x in row]`.",
       "Print `flat`."
     ],
-    "initialCode": "# Step 1: Create variable 'matrix' and set it to [[1, 2], [3, 4]]\n# TODO: Write code below\n\n# Step 2: Flatten with 'flat = [x for row in matrix for x in row]'\n# TODO: Write code below\n\n# Step 3: Print 'flat'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "matrix = [[1, 2], [3, 4]]\nflat = [x for row in matrix for x in row]\nprint(flat)\n",
     "hints": [
       "Concept: Flatten 2D matrices into single flat lists in one expressive line. Think of it like: Emptying a 6-egg carton into a single flat frying pan.",

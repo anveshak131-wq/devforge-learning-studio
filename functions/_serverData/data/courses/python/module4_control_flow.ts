@@ -30,7 +30,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "Create `result = \"pass\"`.",
       "If `score >= 50:`, print `result`."
     ],
-    "initialCode": "# Step 1: Create variable 'score' and set it to 80\n# TODO: Write code below\n\n# Step 2: Create variable 'result' and set it to \"pass\"\n# TODO: Write code below\n\n# Step 3: If 'score >= 50:', print 'result'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "score = 80\nresult = \"pass\"\nif score >= 50:\n    print(result)\n",
     "hints": [
       "Concept: Execute blocks of code conditionally using the if statement and 4-space indentation. Think of it like: A railroad switch track: the train only takes the branch if the switch lever is set to ON.",
@@ -74,7 +74,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "If `coins >= 5: outcome = \"ride\"` else: `outcome = \"need more\"`.",
       "Print `outcome`."
     ],
-    "initialCode": "# Step 1: Create variable 'coins' and set it to 3\n# TODO: Write code below\n\n# Step 2: If 'coins >= 5: outcome = \"ride\"' else: 'outcome = \"need more\"'\n# TODO: Write code below\n\n# Step 3: Print 'outcome'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "coins = 3\nif coins >= 5:\n    outcome = \"ride\"\nelse:\n    outcome = \"need more\"\nprint(outcome)\n",
     "hints": [
       "Concept: Provide a default fallback branch that executes when the if condition evaluates to False. Think of it like: A traffic fork: if you have the toll pass take Express, else take the Standard lane.",
@@ -118,7 +118,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "If `battery > 50: level = \"high\"`, elif `battery > 20: level = \"medium\"`, else: `level = \"low\"`.",
       "Print `level`."
     ],
-    "initialCode": "# Step 1: Create variable 'battery' and set it to 15\n# TODO: Write code below\n\n# Step 2: If 'battery > 50: level = \"high\"', elif 'battery > 20: level = \"medium\"', else: 'level = \"low\"'\n# TODO: Write code below\n\n# Step 3: Print 'level'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "battery = 15\nif battery > 50:\n    level = \"high\"\nelif battery > 20:\n    level = \"medium\"\nelse:\n    level = \"low\"\nprint(level)\n",
     "hints": [
       "Concept: Chain multiple mutually exclusive checks using elif (short for else if). Think of it like: A traffic light: Green means Go, elif Yellow means Slow, else Red means Stop.",
@@ -163,7 +163,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "If `has_ticket:` and if `has_id:`, set `admitted = True`.",
       "Print `admitted`."
     ],
-    "initialCode": "# Step 1: Create variable 'has_ticket' and set it to True\n# TODO: Write code below\n\n# Step 2: Create variable 'has_id' and set it to True\n# TODO: Write code below\n\n# Step 3: If 'has_ticket:' and if 'has_id:', set 'admitted = True'\n# TODO: Write code below\n\n# Step 4: Print 'admitted'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "has_ticket = True\nhas_id = True\nadmitted = False\nif has_ticket:\n    if has_id:\n        admitted = True\nprint(admitted)\n",
     "hints": [
       "Concept: Place if statements inside other if blocks for hierarchical decision making. Think of it like: Entering a secure building: first pass the lobby gate, THEN scan your badge at the executive floor elevator.",
@@ -207,7 +207,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "If `cart:`, set `has_items = True` else: `has_items = False`.",
       "Print `has_items`."
     ],
-    "initialCode": "# Step 1: Create variable 'cart' and set it to []\n# TODO: Write code below\n\n# Step 2: If 'cart:', set 'has_items = True' else: 'has_items = False'\n# TODO: Write code below\n\n# Step 3: Print 'has_items'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "cart = []\nif cart:\n    has_items = True\nelse:\n    has_items = False\nprint(has_items)\n",
     "hints": [
       "Concept: Understand what evaluates to False in Python (0, '', None, [], {}) vs True. Think of it like: An empty wallet is falsy; a wallet with even a single coin is truthy.",
@@ -251,7 +251,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "Create `verdict = \"pass\" if score >= 60 else \"fail\"`.",
       "Print `verdict`."
     ],
-    "initialCode": "# Step 1: Create variable 'score' and set it to 75\n# TODO: Write code below\n\n# Step 2: Create variable 'verdict' and set it to \"pass\" if score >= 60 else \"fail\"\n# TODO: Write code below\n\n# Step 3: Print 'verdict'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "score = 75\nverdict = \"pass\" if score >= 60 else \"fail\"\nprint(verdict)\n",
     "hints": [
       "Concept: Assign variables with concise one-line conditionals: value_if_true if cond else value_if_false. Think of it like: A fast decision: 'umbrella if raining else sunglasses'.",
@@ -295,7 +295,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "Check if within 9 to 17: `is_work_hour = 9 <= hour <= 17`.",
       "Print `is_work_hour`."
     ],
-    "initialCode": "# Step 1: Create variable 'hour' and set it to 14\n# TODO: Write code below\n\n# Step 2: Check if within 9 to 17: 'is_work_hour = 9 <= hour <= 17'\n# TODO: Write code below\n\n# Step 3: Print 'is_work_hour'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "hour = 14\nis_work_hour = 9 <= hour <= 17\nprint(is_work_hour)\n",
     "hints": [
       "Concept: Chain multiple numerical comparisons naturally like in standard mathematics. Think of it like: Reading a thermometer comfort zone: 68 <= temp <= 74.",
@@ -340,7 +340,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "Check `can_edit = role in allowed`.",
       "Print `can_edit`."
     ],
-    "initialCode": "# Step 1: Create variable 'allowed' and set it to [\"admin\", \"editor\"]\n# TODO: Write code below\n\n# Step 2: Create variable 'role' and set it to \"guest\"\n# TODO: Write code below\n\n# Step 3: Check 'can_edit = role in allowed'\n# TODO: Write code below\n\n# Step 4: Print 'can_edit'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "allowed = [\"admin\", \"editor\"]\nrole = \"guest\"\ncan_edit = role in allowed\nprint(can_edit)\n",
     "hints": [
       "Concept: Check if an item exists or does not exist inside a list, tuple, or string. Think of it like: Checking a guest list: 'Is Alex on the list? Yes. Is Mallory on the banned list?'",
@@ -385,7 +385,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "Check if None: `is_missing = payload is None`.",
       "Print `is_missing`."
     ],
-    "initialCode": "# Step 1: Create variable 'payload' and set it to None\n# TODO: Write code below\n\n# Step 2: Check if None: 'is_missing = payload is None'\n# TODO: Write code below\n\n# Step 3: Print 'is_missing'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "payload = None\nis_missing = payload is None\nprint(is_missing)\n",
     "hints": [
       "Concept: Understand the difference between identical memory location (is) and value equality (==). Think of it like: Two identical paperback books: they have the same text (==), but they are not the same physical copy (is).",
@@ -429,7 +429,7 @@ export const pythonModule4Lessons: Lesson[] = [
       "Create `state = \"done\"`.",
       "Print `state`."
     ],
-    "initialCode": "# Step 1: Write an if statement with 'pass': 'if 5 > 2: pass'\n# TODO: Write code below\n\n# Step 2: Create variable 'state' and set it to \"done\"\n# TODO: Write code below\n\n# Step 3: Print 'state'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "if 5 > 2:\n    pass\nstate = \"done\"\nprint(state)\n",
     "hints": [
       "Concept: Use pass as a syntactic placeholder where code is required but no action is needed. Think of it like: A 'Pardon Our Dust / Under Construction' sign occupying an empty storefront.",

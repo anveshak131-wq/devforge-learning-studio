@@ -29,7 +29,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Create `mode = \"r\"`.",
       "Print `mode`."
     ],
-    "initialCode": "# Step 1: Create variable 'mode' and set it to \"r\"\n# TODO: Write code below\n\n# Step 2: Print 'mode'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "mode = \"r\"\nprint(mode)\n",
     "hints": [
       "Concept: Learn the standard file access modes in Python: read ('r'), write ('w'), and append ('a'). Think of it like: A physical guestbook: reading it (r), tearing out all pages to start fresh (w), or writing a new name on the next blank line (a).",
@@ -72,7 +72,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Create `is_closed = True`.",
       "Print `is_closed`."
     ],
-    "initialCode": "# Step 1: Create variable 'is_closed' and set it to True\n# TODO: Write code below\n\n# Step 2: Print 'is_closed'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "is_closed = True\nprint(is_closed)\n",
     "hints": [
       "Concept: Use the with statement to automatically close and clean up file handles and resources. Think of it like: An automatic self-closing door: no matter how you leave the room, the door shuts and locks securely behind you.",
@@ -115,7 +115,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Create `lines = [\"user1\", \"user2\"]`.",
       "Print `len(lines)`."
     ],
-    "initialCode": "# Step 1: Create variable 'lines' and set it to [\"user1\", \"user2\"]\n# TODO: Write code below\n\n# Step 2: Print 'len(lines)'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "lines = [\"user1\", \"user2\"]\nprint(len(lines))\n",
     "hints": [
       "Concept: Process text files line-by-line efficiently using list of lines. Think of it like: Reading a grocery list item by item down the page.",
@@ -158,7 +158,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Create `log = \"Status: OK\"`.",
       "Print `log`."
     ],
-    "initialCode": "# Step 1: Create variable 'log' and set it to \"Status: OK\"\n# TODO: Write code below\n\n# Step 2: Print 'log'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "log = \"Status: OK\"\nprint(log)\n",
     "hints": [
       "Concept: Output formatted strings into file buffers with .write(text). Think of it like: Pressing ink into paper with a typewriter.",
@@ -201,7 +201,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Create `record = {\"active\": True, \"id\": 42}`.",
       "Print `record[\"id\"]`."
     ],
-    "initialCode": "# Step 1: Create variable 'record' and set it to {\"active\": True, \"id\": 42}\n# TODO: Write code below\n\n# Step 2: Print 'record[\"id\"]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "record = {\"active\": True, \"id\": 42}\nprint(record[\"id\"])\n",
     "hints": [
       "Concept: Convert Python dictionaries and lists into universal JSON string representation. Think of it like: Translating an English speech into Esperanto so anyone in the world can understand it.",
@@ -244,7 +244,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Create `res = {\"token\": \"abc-123\", \"ok\": True}`.",
       "Print `res[\"token\"]`."
     ],
-    "initialCode": "# Step 1: Create variable 'res' and set it to {\"token\": \"abc-123\", \"ok\": True}\n# TODO: Write code below\n\n# Step 2: Print 'res[\"token\"]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "res = {\"token\": \"abc-123\", \"ok\": True}\nprint(res[\"token\"])\n",
     "hints": [
       "Concept: Parse JSON strings into native Python dictionaries and lists. Think of it like: Unpacking a flat-packed desk delivered from IKEA into actual wooden furniture.",
@@ -287,7 +287,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Create `row = \"Alice,Engineering,Lead\".split(\",\")`.",
       "Print `row[1]`."
     ],
-    "initialCode": "# Step 1: Create variable 'row' and set it to \"Alice,Engineering,Lead\".split(\",\")\n# TODO: Write code below\n\n# Step 2: Print 'row[1]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "row = \"Alice,Engineering,Lead\".split(\",\")\nprint(row[1])\n",
     "hints": [
       "Concept: Parse comma-separated values into structured rows of data. Think of it like: Reading columns of an Excel spreadsheet row by row.",
@@ -330,7 +330,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Define `class Lock: def __enter__(self): return \"locked\"; def __exit__(self, a, b, c): pass`.",
       "Create `l = Lock()` and print `l.__enter__()`."
     ],
-    "initialCode": "# Step 1: Define 'class Lock: def __enter__(self): return \"locked\"; def __exit__(self, a, b, c): pass'\nclass Lock:\n    def __enter__(self):\n        # TODO: Implement method body\n        pass\n\n    def __exit__(self, a, b, c):\n        # TODO: Implement method body\n        pass\n\n# Step 2: Create 'l = Lock()' and print 'l.__enter__()'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "class Lock:\n    def __enter__(self):\n        return \"locked\"\n    def __exit__(self, a, b, c):\n        pass\nl = Lock()\nprint(l.__enter__())\n",
     "hints": [
       "Concept: Equip custom classes with context manager superpowers using __enter__ and __exit__ methods. Think of it like: Entering a museum (getting your hand stamped) and exiting (returning audio headphones at the door).",
@@ -374,7 +374,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Check if ends with `.py`: `is_py = filename.endswith(\".py\")`.",
       "Print `is_py`."
     ],
-    "initialCode": "# Step 1: Create variable 'filename' and set it to \"app.py\"\n# TODO: Write code below\n\n# Step 2: Check if ends with '.py': 'is_py = filename.endswith(\".py\")'\n# TODO: Write code below\n\n# Step 3: Print 'is_py'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "filename = \"app.py\"\nis_py = filename.endswith(\".py\")\nprint(is_py)\n",
     "hints": [
       "Concept: Join and manage filesystem paths cleanly across Windows, macOS, and Linux. Think of it like: Writing down turn-by-turn driving directions to a destination address.",
@@ -418,7 +418,7 @@ export const pythonModule13Lessons: Lesson[] = [
       "Count JS files: `js_count = sum(1 for f in files if f.endswith(\".js\"))`.",
       "Print `js_count`."
     ],
-    "initialCode": "# Step 1: Create variable 'files' and set it to [\"index.html\", \"style.css\", \"app.js\", \"test.js\"]\n# TODO: Write code below\n\n# Step 2: Count JS files: 'js_count = sum(1 for f in files if f.endswith(\".js\"))'\n# TODO: Write code below\n\n# Step 3: Print 'js_count'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "files = [\"index.html\", \"style.css\", \"app.js\", \"test.js\"]\njs_count = sum(1 for f in files if f.endswith(\".js\"))\nprint(js_count)\n",
     "hints": [
       "Concept: Scan a collection of filenames, categorize by extension, and compute file counts. Think of it like: An office manager organizing a cabinet by sorting documents into PDF, DOC, and TXT folders.",

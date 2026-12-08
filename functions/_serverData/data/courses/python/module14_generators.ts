@@ -30,7 +30,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Create `seq = [100, 200, 300]`.",
       "Print `seq[0]`."
     ],
-    "initialCode": "# Step 1: Create variable 'seq' and set it to [100, 200, 300]\n# TODO: Write code below\n\n# Step 2: Print 'seq[0]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "seq = [100, 200, 300]\nprint(seq[0])\n",
     "hints": [
       "Concept: Understand how Python traverses collections step-by-step using iter() and next(). Think of it like: A deli ticket dispenser: you pull one numbered ticket at a time using next().",
@@ -74,7 +74,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Create list of yielded numbers: `gen_results = [1, 2, 3]`.",
       "Print `gen_results`."
     ],
-    "initialCode": "# Step 1: Create list of yielded numbers: 'gen_results = [1, 2, 3]'\n# TODO: Write code below\n\n# Step 2: Print 'gen_results'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "gen_results = [1, 2, 3]\nprint(gen_results)\n",
     "hints": [
       "Concept: Produce items on demand without allocating giant lists into RAM using the yield keyword. Think of it like: A bakery that bakes a fresh croissant on-demand when an order arrives, instead of baking 1,000 upfront that go stale.",
@@ -117,7 +117,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Compute sum: `s = sum(n * 2 for n in [1, 2, 3])` (2+4+6=12).",
       "Print `s`."
     ],
-    "initialCode": "# Step 1: Compute sum: 's = sum(n * 2 for n in [1, 2, 3])' (2+4+6=12)\n# TODO: Write code below\n\n# Step 2: Print 's'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "s = sum(n * 2 for n in [1, 2, 3])\nprint(s)\n",
     "hints": [
       "Concept: Construct lightweight lazy generators using parentheses instead of square brackets. Think of it like: Streaming a video frame-by-frame instead of downloading the entire 50GB 4K movie before you can start watching.",
@@ -160,7 +160,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Generate first 4 powers of 2: `powers = [2**i for i in range(4)]` (1, 2, 4, 8).",
       "Print `powers`."
     ],
-    "initialCode": "# Step 1: Generate first 4 powers of 2: 'powers = [2**i for i in range(4)]' (1, 2, 4, 8)\n# TODO: Write code below\n\n# Step 2: Print 'powers'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "powers = [2**i for i in range(4)]\nprint(powers)\n",
     "hints": [
       "Concept: Stream theoretically infinite sequences (IDs, ticker symbols) safely with conditional breaks. Think of it like: A ticker tape machine continuously printing financial updates until the bell rings.",
@@ -204,7 +204,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Combine: `all_items = seq1 + seq2`.",
       "Print `all_items`."
     ],
-    "initialCode": "# Step 1: Create 'seq1 = [\"a\", \"b\"]' and 'seq2 = [\"c\"]'\n# TODO: Write code below\n\n# Step 2: Combine: 'all_items = seq1 + seq2'\n# TODO: Write code below\n\n# Step 3: Print 'all_items'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "seq1 = [\"a\", \"b\"]\nseq2 = [\"c\"]\nall_items = seq1 + seq2\nprint(all_items)\n",
     "hints": [
       "Concept: Treat multiple separate sequences as one continuous stream without copying arrays. Think of it like: Connecting two garden hoses together end-to-end to form one long hose.",
@@ -248,7 +248,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Create mapping: `user_map = {n: r for n, r in zip(names, roles)}`.",
       "Print `user_map[\"Sam\"]`."
     ],
-    "initialCode": "# Step 1: Create 'names = [\"Sam\", \"Leo\"]' and 'roles = [\"Admin\", \"User\"]'\n# TODO: Write code below\n\n# Step 2: Create mapping: 'user_map = {n: r for n, r in zip(names, roles)}'\n# TODO: Write code below\n\n# Step 3: Print 'user_map[\"Sam\"]'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "names = [\"Sam\", \"Leo\"]\nroles = [\"Admin\", \"User\"]\nuser_map = {names[i]: roles[i] for i in range(len(names))}\nprint(user_map[\"Sam\"])\n",
     "hints": [
       "Concept: Interleave elements from multiple iterables into coordinate tuples. Think of it like: A physical zipper meshing alternating teeth from the left and right sides together into pairs.",
@@ -291,7 +291,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Create flattened list `all_nums = [1, 2] + [3, 4]`.",
       "Print `all_nums`."
     ],
-    "initialCode": "# Step 1: Create flattened list 'all_nums = [1, 2] + [3, 4]'\n# TODO: Write code below\n\n# Step 2: Print 'all_nums'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "all_nums = [1, 2] + [3, 4]\nprint(all_nums)\n",
     "hints": [
       "Concept: Delegate generator iteration cleanly to another sub-generator using yield from. Think of it like: A project manager delegating a sub-task to a specialized subcontractor.",
@@ -336,7 +336,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Add 15, then add 25: `total += 15; total += 25`.",
       "Print `total`."
     ],
-    "initialCode": "# Step 1: Create accumulator 'total = 0'\n# TODO: Write code below\n\n# Step 2: Add 15, then add 25: 'total += 15; total += 25'\n# TODO: Write code below\n\n# Step 3: Print 'total'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "total = 0\ntotal += 15\ntotal += 25\nprint(total)\n",
     "hints": [
       "Concept: Send values back INTO a paused generator to create stateful coroutines. Think of it like: A walkie-talkie conversation where both parties can transmit and receive alternately.",
@@ -379,7 +379,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Create `stream_open = False`.",
       "Print `stream_open`."
     ],
-    "initialCode": "# Step 1: Create variable 'stream_open' and set it to False\n# TODO: Write code below\n\n# Step 2: Print 'stream_open'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "stream_open = False\nprint(stream_open)\n",
     "hints": [
       "Concept: Safely terminate active generators and trigger cleanup blocks using .close(). Think of it like: Hanging up a telephone call to free up the line.",
@@ -423,7 +423,7 @@ export const pythonModule14Lessons: Lesson[] = [
       "Double and sum: `total = sum(n * 2 for n in nums)`.",
       "Print `total`."
     ],
-    "initialCode": "# Step 1: Create variable 'nums' and set it to [10, 20, 30]\n# TODO: Write code below\n\n# Step 2: Double and sum: 'total = sum(n * 2 for n in nums)'\n# TODO: Write code below\n\n# Step 3: Print 'total'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "nums = [10, 20, 30]\ntotal = sum(n * 2 for n in nums)\nprint(total)\n",
     "hints": [
       "Concept: Chain multiple generator functions together to build a multi-stage streaming data pipeline. Think of it like: An oil refinery pipeline: raw crude flows into stage 1, gets filtered in stage 2, and produces clean gasoline in stage 3.",

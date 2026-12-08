@@ -30,7 +30,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Calculate length: `count = len(username)`.",
       "Print `count`."
     ],
-    "initialCode": "# Step 1: Create variable 'username' and set it to \"coder101\"\n# TODO: Write code below\n\n# Step 2: Calculate length: 'count = len(username)'\n# TODO: Write code below\n\n# Step 3: Print 'count'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "username = \"coder101\"\ncount = len(username)\nprint(count)\n",
     "hints": [
       "Concept: Measure character counts in any string using the universal len() function. Think of it like: A Twitter character counter showing how long your tweet is.",
@@ -75,7 +75,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Create `receipt = f\"{item}: ${price}\"`.",
       "Print `receipt`."
     ],
-    "initialCode": "# Step 1: Create variable 'item' and set it to \"Coffee\"\n# TODO: Write code below\n\n# Step 2: Create variable 'price' and set it to 4\n# TODO: Write code below\n\n# Step 3: Create variable 'receipt' and set it to f\"{item}: ${price}\"\n# TODO: Write code below\n\n# Step 4: Print 'receipt'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "item = \"Coffee\"\nprice = 4\nreceipt = f\"{item}: ${price}\"\nprint(receipt)\n",
     "hints": [
       "Concept: Inject variables and expressions directly into text using prefixed f-strings f\"{var}\". Think of it like: A fill-in-the-blank greeting card where curly braces hold the recipient's name.",
@@ -119,7 +119,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Convert to uppercase: `loud_city = raw_city.upper()`.",
       "Print `loud_city`."
     ],
-    "initialCode": "# Step 1: Create variable 'raw_city' and set it to \"London\"\n# TODO: Write code below\n\n# Step 2: Convert to uppercase: 'loud_city = raw_city.upper()'\n# TODO: Write code below\n\n# Step 3: Print 'loud_city'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "raw_city = \"London\"\nloud_city = raw_city.upper()\nprint(loud_city)\n",
     "hints": [
       "Concept: Normalize string casing for case-insensitive matching. Think of it like: Toggling Caps Lock on a keyboard.",
@@ -163,7 +163,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Clean it: `clean_input = dirty_input.strip()`.",
       "Print `clean_input`."
     ],
-    "initialCode": "# Step 1: Create variable 'dirty_input' and set it to \"   devforge   \"\n# TODO: Write code below\n\n# Step 2: Clean it: 'clean_input = dirty_input.strip()'\n# TODO: Write code below\n\n# Step 3: Print 'clean_input'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "dirty_input = \"   devforge   \"\nclean_input = dirty_input.strip()\nprint(clean_input)\n",
     "hints": [
       "Concept: Trim accidental leading and trailing whitespace from user input. Think of it like: Clipping overgrown hedges along the boundaries of a lawn.",
@@ -207,7 +207,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Check if `\"https\"` is in url: `is_secure = \"https\" in url`.",
       "Print `is_secure`."
     ],
-    "initialCode": "# Step 1: Create variable 'url' and set it to \"https://google.com\"\n# TODO: Write code below\n\n# Step 2: Check if '\"https\"' is in url: 'is_secure = \"https\" in url'\n# TODO: Write code below\n\n# Step 3: Print 'is_secure'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "url = \"https://google.com\"\nis_secure = \"https\" in url\nprint(is_secure)\n",
     "hints": [
       "Concept: Check if a piece of text exists inside a larger string using the in keyword. Think of it like: Using Ctrl+F in a document to see if a word appears.",
@@ -251,7 +251,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Replace `\"USER\"` with `\"Anvesh\"`: `personalized = template.replace(\"USER\", \"Anvesh\")`.",
       "Print `personalized`."
     ],
-    "initialCode": "# Step 1: Create variable 'template' and set it to \"Hello USER\"\n# TODO: Write code below\n\n# Step 2: Replace '\"USER\"' with '\"Anvesh\"': 'personalized = template.replace(\"USER\", \"Anvesh\")'\n# TODO: Write code below\n\n# Step 3: Print 'personalized'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "template = \"Hello USER\"\npersonalized = template.replace(\"USER\", \"Anvesh\")\nprint(personalized)\n",
     "hints": [
       "Concept: Substitute occurrences of a word with another using .replace(old, new). Think of it like: Find-and-replace in a word processor.",
@@ -295,7 +295,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Split by comma: `techs = csv_line.split(\",\")`.",
       "Print `techs`."
     ],
-    "initialCode": "# Step 1: Create variable 'csv_line' and set it to \"HTML,CSS,JS\"\n# TODO: Write code below\n\n# Step 2: Split by comma: 'techs = csv_line.split(\",\")'\n# TODO: Write code below\n\n# Step 3: Print 'techs'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "csv_line = \"HTML,CSS,JS\"\ntechs = csv_line.split(\",\")\nprint(techs)\n",
     "hints": [
       "Concept: Break down sentences into words or parse CSV values using .split(). Think of it like: Cutting a loaf of bread into individual slices.",
@@ -339,7 +339,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Join with hyphens: `slug = \"-\".join(words)`.",
       "Print `slug`."
     ],
-    "initialCode": "# Step 1: Create variable 'words' and set it to [\"learn\", \"python\", \"now\"]\n# TODO: Write code below\n\n# Step 2: Join with hyphens: 'slug = \"-\".join(words)'\n# TODO: Write code below\n\n# Step 3: Print 'slug'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "words = [\"learn\", \"python\", \"now\"]\nslug = \"-\".join(words)\nprint(slug)\n",
     "hints": [
       "Concept: Glues list elements together with a delimiter using delimiter.join(list). Think of it like: Stringing beads onto a necklace chain.",
@@ -384,7 +384,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Get last letter: `last = lang[-1]`.",
       "Print `first + last`."
     ],
-    "initialCode": "# Step 1: Create variable 'lang' and set it to \"Python\"\n# TODO: Write code below\n\n# Step 2: Get first letter: 'first = lang[0]'\n# TODO: Write code below\n\n# Step 3: Get last letter: 'last = lang[-1]'\n# TODO: Write code below\n\n# Step 4: Print 'first + last'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "lang = \"Python\"\nfirst = lang[0]\nlast = lang[-1]\nprint(first + last)\n",
     "hints": [
       "Concept: Access characters by zero-based index or from the end with negative indices like -1. Think of it like: Reading a calendar from Monday (day 0) or checking yesterday relative to tomorrow.",
@@ -428,7 +428,7 @@ export const pythonModule3Lessons: Lesson[] = [
       "Slice the name: `name = domain[0:6]`.",
       "Print `name`."
     ],
-    "initialCode": "# Step 1: Create variable 'domain' and set it to \"github.com\"\n# TODO: Write code below\n\n# Step 2: Slice the name: 'name = domain[0:6]'\n# TODO: Write code below\n\n# Step 3: Print 'name'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "domain = \"github.com\"\nname = domain[0:6]\nprint(name)\n",
     "hints": [
       "Concept: Extract substrings with slice notation [start:stop] without mutating original string. Think of it like: Cutting a slice of pizza from 12 o'clock to 3 o'clock.",

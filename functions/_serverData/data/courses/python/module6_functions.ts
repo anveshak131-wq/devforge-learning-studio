@@ -29,7 +29,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Define `def welcome(): print(\"Welcome!\")`.",
       "Call `welcome()`."
     ],
-    "initialCode": "# Step 1: Define 'def welcome(): print(\"Welcome!\")'\ndef welcome():\n    # TODO: Implement function body\n    pass\n\n# Step 2: Call 'welcome()'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def welcome():\n    print(\"Welcome!\")\nwelcome()\n",
     "hints": [
       "Concept: Package reusable blocks of logic into named functions using def function_name():. Think of it like: Creating a recipe card: you write down the steps once, and cook it whenever you want.",
@@ -72,7 +72,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Define `def say_name(name): print(\"I am \" + name)`.",
       "Call `say_name(\"DevForge\")`."
     ],
-    "initialCode": "# Step 1: Define 'def say_name(name): print(\"I am \" + name)'\ndef say_name(name):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Call 'say_name(\"DevForge\")'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def say_name(name):\n    print(\"I am \" + name)\nsay_name(\"DevForge\")\n",
     "hints": [
       "Concept: Accept inputs to make functions dynamic and customizable. Think of it like: A blender: the recipe takes whatever fruit (argument) you drop in.",
@@ -116,7 +116,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Compute `total = multiply(6, 7)`.",
       "Print `total`."
     ],
-    "initialCode": "# Step 1: Define 'def multiply(a, b): return a * b'\ndef multiply(a, b):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Compute 'total = multiply(6, 7)'\n# TODO: Write code below\n\n# Step 3: Print 'total'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def multiply(a, b):\n    return a * b\ntotal = multiply(6, 7)\nprint(total)\n",
     "hints": [
       "Concept: Send computed values back to the caller using the return keyword. Think of it like: A soda vending machine: you insert coins, and it returns a cold drink into your hands.",
@@ -160,7 +160,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Call `msg = greet_user()`.",
       "Print `msg`."
     ],
-    "initialCode": "# Step 1: Define 'def greet_user(name=\"Guest\"): return \"Hi, \" + name'\ndef greet_user(name=\"Guest\"):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Call 'msg = greet_user()'\n# TODO: Write code below\n\n# Step 3: Print 'msg'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def greet_user(name=\"Guest\"):\n    return \"Hi, \" + name\nmsg = greet_user()\nprint(msg)\n",
     "hints": [
       "Concept: Supply fallback values that apply when arguments are omitted. Think of it like: Ordering coffee: if you don't specify whole milk vs oat milk, the cafe defaults to whole milk.",
@@ -204,7 +204,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Call with keyword args: `btn = make_tag(text=\"Click\", tag=\"button\")`.",
       "Print `btn`."
     ],
-    "initialCode": "# Step 1: Define 'def make_tag(tag, text): return f\"<{tag}>{text}</{tag}>\"'\ndef make_tag(tag, text):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Call with keyword args: 'btn = make_tag(text=\"Click\", tag=\"button\")'\n# TODO: Write code below\n\n# Step 3: Print 'btn'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def make_tag(tag, text):\n    return f\"<{tag}>{text}</{tag}>\"\nbtn = make_tag(text=\"Click\", tag=\"button\")\nprint(btn)\n",
     "hints": [
       "Concept: Pass arguments by explicit parameter name in any order: fn(key=val). Think of it like: Labeling shipping boxes clearly so it doesn't matter which order they get stacked into the truck.",
@@ -248,7 +248,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Define `def calc(base): return base + bonus`.",
       "Assign `payout = calc(50)` and print it."
     ],
-    "initialCode": "# Step 1: Create global 'bonus = 10'\n# TODO: Write code below\n\n# Step 2: Define 'def calc(base): return base + bonus'\ndef calc(base):\n    # TODO: Implement function body\n    pass\n\n# Step 3: Assign 'payout = calc(50)' and print it\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "bonus = 10\ndef calc(base):\n    return base + bonus\npayout = calc(50)\nprint(payout)\n",
     "hints": [
       "Concept: Understand how variables defined inside functions are isolated from the outside world. Think of it like: A private notebook inside your backpack (local) versus the whiteboard at the front of the classroom (global).",
@@ -291,7 +291,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Define function with docstring: `def add(a, b): \"\"\"Adds numbers.\"\"\" return a + b`.",
       "Call `res = add(10, 5)` and print `res`."
     ],
-    "initialCode": "# Step 1: Define function with docstring: 'def add(a, b): \"\"\"Adds numbers.\"\"\" return a + b'\ndef add(a, b):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Call 'res = add(10, 5)' and print 'res'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def add(a, b):\n    \"\"\"Adds numbers.\"\"\"\n    return a + b\nres = add(10, 5)\nprint(res)\n",
     "hints": [
       "Concept: Document your functions using triple-quoted docstrings. Think of it like: The instruction manual booklet included inside an electronics product box.",
@@ -335,7 +335,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Compute `val = square(6)`.",
       "Print `val`."
     ],
-    "initialCode": "# Step 1: Define 'square = lambda x: x ** 2'\n# TODO: Write code below\n\n# Step 2: Compute 'val = square(6)'\n# TODO: Write code below\n\n# Step 3: Print 'val'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "square = lambda x: x ** 2\nval = square(6)\nprint(val)\n",
     "hints": [
       "Concept: Construct small, disposable inline functions using the lambda keyword: lambda x: x * 2. Think of it like: A disposable sticky note for a quick note, rather than a bound textbook.",
@@ -380,7 +380,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Unpack `score, rank = get_stats()`.",
       "Print `score`."
     ],
-    "initialCode": "# Step 1: Define 'def get_stats(): return 10, 20'\ndef get_stats():\n    # TODO: Implement function body\n    pass\n\n# Step 2: Unpack 'score, rank = get_stats()'\n# TODO: Write code below\n\n# Step 3: Print 'score'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def get_stats():\n    return 10, 20\nscore, rank = get_stats()\nprint(score)\n",
     "hints": [
       "Concept: Return two or more results from a function separated by commas. Think of it like: A fast food combo meal: one order returns both a burger and fries in the same bag.",
@@ -424,7 +424,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Pass a doubler: `res = run_fn(lambda x: x * 2, 8)`.",
       "Print `res`."
     ],
-    "initialCode": "# Step 1: Define 'def run_fn(fn, val): return fn(val)'\n# TODO: Write code below\n\n# Step 2: Pass a doubler: 'res = run_fn(lambda x: x * 2, 8)'\n# TODO: Write code below\n\n# Step 3: Print 'res'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def run_fn(fn, val):\n    return fn(val)\nres = run_fn(lambda x: x * 2, 8)\nprint(res)\n",
     "hints": [
       "Concept: Pass functions into other functions as first-class citizens. Think of it like: Handing an instruction sheet to an assistant: 'Execute this procedure on whatever package arrives.'",
@@ -469,7 +469,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Call `name = get_full_name(\"Guido\", \"Rossum\")`.",
       "Print `name`."
     ],
-    "initialCode": "# Step 1: Write a pure function 'def get_full_name(f, l): return f + \" \" + l'\ndef get_full_name(f, l):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Call 'name = get_full_name(\"Guido\", \"Rossum\")'\n# TODO: Write code below\n\n# Step 3: Print 'name'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def get_full_name(f, l):\n    return f + \" \" + l\nname = get_full_name(\"Guido\", \"Rossum\")\nprint(name)\n",
     "hints": [
       "Concept: Write deterministic pure functions that only depend on arguments and avoid external mutations. Think of it like: A pocket calculator: pressing 5 + 5 always outputs 10 and never changes your bank account.",
@@ -514,7 +514,7 @@ export const pythonModule6Lessons: Lesson[] = [
       "Calculate `total = sum_to_zero(3)` (3 + 2 + 1 + 0 = 6).",
       "Print `total`."
     ],
-    "initialCode": "# Step 1: Define 'def sum_to_zero(n): if n <= 0: return 0; return n + sum_to_zero(n - 1)'\ndef sum_to_zero(n):\n    # TODO: Implement function body\n    pass\n\n# Step 2: Calculate 'total = sum_to_zero(3)' (3 + 2 + 1 + 0 = 6)\n# TODO: Write code below\n\n# Step 3: Print 'total'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "def sum_to_zero(n):\n    if n <= 0:\n        return 0\n    return n + sum_to_zero(n - 1)\ntotal = sum_to_zero(3)\nprint(total)\n",
     "hints": [
       "Concept: Solve problems by having a function call itself with a terminating base case. Think of it like: Russian nesting Matryoshka dolls: opening one doll reveals a smaller doll until you reach the solid baby doll at the center.",

@@ -29,7 +29,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "Create `colors = [\"red\", \"green\", \"blue\"]`.",
       "Loop through colors with `for color in colors:` and print each."
     ],
-    "initialCode": "# Step 1: Create variable 'colors' and set it to [\"red\", \"green\", \"blue\"]\n# TODO: Write code below\n\n# Step 2: Loop through colors with 'for color in colors:' and print each\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "colors = [\"red\", \"green\", \"blue\"]\nfor color in colors:\n    print(color)\n",
     "hints": [
       "Concept: Loop directly through each element in a list without manual index counters. Think of it like: Dealing cards one-by-one from a deck to each player at the table.",
@@ -72,7 +72,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "Loop 4 times using `range(4)`.",
       "Print each number `i`."
     ],
-    "initialCode": "# Step 1: Loop 4 times using 'range(4)'\n# TODO: Write code below\n\n# Step 2: Print each number 'i'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "for i in range(4):\n    print(i)\n",
     "hints": [
       "Concept: Generate numeric sequences starting from 0 up to stop (exclusive). Think of it like: Counting laps around a track from lap 0 to lap 4.",
@@ -115,7 +115,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "Loop from 1 to 6 with `for i in range(1, 6):`.",
       "Print each `i`."
     ],
-    "initialCode": "# Step 1: Loop from 1 to 6 with 'for i in range(1, 6):'\n# TODO: Write code below\n\n# Step 2: Print each 'i'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "for i in range(1, 6):\n    print(i)\n",
     "hints": [
       "Concept: Specify custom starting points and skip steps in range generation. Think of it like: Skipping every other step while taking the stairs: 1, 3, 5, 7.",
@@ -158,7 +158,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "Create `counter = 1`.",
       "While `counter <= 3:`, print `counter` and increment `counter += 1`."
     ],
-    "initialCode": "# Step 1: Create variable 'counter' and set it to 1\n# TODO: Write code below\n\n# Step 2: While 'counter <= 3:', print 'counter' and increment 'counter += 1'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "counter = 1\nwhile counter <= 3:\n    print(counter)\n    counter += 1\n",
     "hints": [
       "Concept: Execute statements repeatedly as long as a boolean condition remains True. Think of it like: Driving a car: keep driving WHILE the gas tank is not empty.",
@@ -202,7 +202,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "If number is 3, set `target = 3` and `break`.",
       "Print `target`."
     ],
-    "initialCode": "# Step 1: Loop through '[1, 2, 3, 4]'\n# TODO: Write code below\n\n# Step 2: If number is 3, set 'target = 3' and 'break'\n# TODO: Write code below\n\n# Step 3: Print 'target'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "target = 0\nfor num in [1, 2, 3, 4]:\n    if num == 3:\n        target = num\n        break\nprint(target)\n",
     "hints": [
       "Concept: Terminate and break out of a loop immediately when a target condition is met. Think of it like: Finding your car keys in a drawer: once you find them, you stop searching immediately.",
@@ -246,7 +246,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "Loop `range(6)`: if `i % 2 == 0: continue`, else `odds.append(i)`.",
       "Print `odds`."
     ],
-    "initialCode": "# Step 1: Create variable 'odds' and set it to []\n# TODO: Write code below\n\n# Step 2: Loop 'range(6)': if 'i % 2 == 0: continue', else 'odds.append(i)'\n# TODO: Write code below\n\n# Step 3: Print 'odds'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "odds = []\nfor i in range(6):\n    if i % 2 == 0:\n        continue\n    odds.append(i)\nprint(odds)\n",
     "hints": [
       "Concept: Skip the rest of the current iteration and jump straight to the next cycle. Think of it like: Inspecting fruit at an orchard: if an apple has a blemish, toss it aside and continue to the next apple.",
@@ -289,7 +289,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "Create `langs = [\"Python\", \"JavaScript\"]`.",
       "Loop with `for idx, lang in enumerate(langs): print(f\"{idx}: {lang}\")`."
     ],
-    "initialCode": "# Step 1: Create variable 'langs' and set it to [\"Python\", \"JavaScript\"]\n# TODO: Write code below\n\n# Step 2: Loop with 'for idx, lang in enumerate(langs): print(f\"{idx}: {lang}\")'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "langs = [\"Python\", \"JavaScript\"]\nfor idx, lang in enumerate(langs):\n    print(f\"{idx}: {lang}\")\n",
     "hints": [
       "Concept: Access both the item index and its value simultaneously using enumerate(collection). Think of it like: Printing a numbered leaderboard: each runner gets their finishing rank number alongside their name.",
@@ -333,7 +333,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "Loop through word and count letters: `count = 0; for c in word: count += 1`.",
       "Print `count`."
     ],
-    "initialCode": "# Step 1: Create variable 'word' and set it to \"Python\"\n# TODO: Write code below\n\n# Step 2: Loop through word and count letters: 'count = 0; for c in word: count += 1'\n# TODO: Write code below\n\n# Step 3: Print 'count'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "word = \"Python\"\ncount = 0\nfor c in word:\n    count += 1\nprint(count)\n",
     "hints": [
       "Concept: Iterate directly over strings to inspect or transform individual characters. Think of it like: Reading a book letter by letter with a magnifying glass.",
@@ -377,7 +377,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "For `x` in `[5, 10, 15]: total += x`.",
       "Print `total`."
     ],
-    "initialCode": "# Step 1: Create variable 'total' and set it to 0\n# TODO: Write code below\n\n# Step 2: For 'x' in '[5, 10, 15]: total += x'\n# TODO: Write code below\n\n# Step 3: Print 'total'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "total = 0\nfor x in [5, 10, 15]:\n    total += x\nprint(total)\n",
     "hints": [
       "Concept: Build running totals or aggregated strings by accumulating results across loop iterations. Think of it like: A piggy bank: you start with $0 and drop in a coin on every day of the week.",
@@ -421,7 +421,7 @@ export const pythonModule5Lessons: Lesson[] = [
       "For `r` in `range(2)` and for `c` in `range(3)`: `grid.append(f\"{r}-{c}\")`.",
       "Print `len(grid)`."
     ],
-    "initialCode": "# Step 1: Create variable 'grid' and set it to []\n# TODO: Write code below\n\n# Step 2: For 'r' in 'range(2)' and for 'c' in 'range(3)': 'grid.append(f\"{r}-{c}\")'\n# TODO: Write code below\n\n# Step 3: Print 'len(grid)'\n# TODO: Write code below\n",
+    "initialCode": "# Write your Python solution below\n# TODO: Write code below\n",
     "solutionCode": "grid = []\nfor r in range(2):\n    for c in range(3):\n        grid.append(f\"{r}-{c}\")\nprint(len(grid))\n",
     "hints": [
       "Concept: Loop within loops to traverse 2D grids, tables, and nested data structures. Think of it like: A clock: the minute hand must complete 60 ticks for every single tick of the hour hand.",
