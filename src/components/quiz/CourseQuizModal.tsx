@@ -25,13 +25,17 @@ interface CourseQuizModalProps {
   quiz: CourseQuiz | null;
   onClose: () => void;
   onViewCertificate?: (trackId: string) => void;
+  onContinueAfterQuiz?: () => void;
+  continueButtonLabel?: string;
 }
 
 export const CourseQuizModal: React.FC<CourseQuizModalProps> = ({
   isOpen,
   quiz,
   onClose,
-  onViewCertificate
+  onViewCertificate,
+  onContinueAfterQuiz,
+  continueButtonLabel
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
@@ -540,12 +544,36 @@ export const CourseQuizModal: React.FC<CourseQuizModalProps> = ({
                 )}
               </div>
 
-              <button
-                onClick={onClose}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition"
-              >
-                Back to Course
-              </button>
+              <div className="flex items-center space-x-2">
+                {onContinueAfterQuiz ? (
+                  <>
+                    <button
+                      onClick={onClose}
+                      className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition border border-slate-700"
+                    >
+                      Stay Here
+                    </button>
+                    <button
+                      onClick={onContinueAfterQuiz}
+                      className={`px-4 py-2 rounded-xl text-white text-xs font-bold flex items-center space-x-1.5 transition ${
+                        result?.passed
+                          ? 'bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-500/20'
+                          : 'bg-indigo-600 hover:bg-indigo-500'
+                      }`}
+                    >
+                      <span>{result?.passed ? (continueButtonLabel || 'Continue to Next Module') : 'Skip & Continue'}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    onClick={onClose}
+                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition"
+                  >
+                    Back to Course
+                  </button>
+                )}
+              </div>
             </>
           )}
         </div>

@@ -41,6 +41,9 @@ import { YouTubePlayer } from '../video/YouTubePlayer';
 import { LectureMediaViewer } from '../media/LectureMediaViewer';
 import { AuthService } from '../../services/authService';
 import { CourseStorageService } from '../../services/courseStorageService';
+import { QuizService } from '../../services/quizService';
+import { CourseQuiz } from '../../types/quiz';
+import { CourseQuizModal } from '../quiz/CourseQuizModal';
 import { getLessonMediaStatus } from '../../utils/slides';
 
 interface LessonWorkspaceProps {
@@ -72,6 +75,8 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
   const [loadingLessonContent, setLoadingLessonContent] = useState(false);
   const [serverAccessDenied, setServerAccessDenied] = useState(false);
   const [coursePurchased, setCoursePurchased] = useState(() => PaymentService.isCoursePurchased(track.id, currentUser));
+  const [pendingCheckpointQuiz, setPendingCheckpointQuiz] = useState<CourseQuiz | null>(null);
+  const [isCheckpointModalOpen, setIsCheckpointModalOpen] = useState(false);
 
   useEffect(() => {
     setCoursePurchased(PaymentService.isCoursePurchased(track.id, currentUser));
@@ -352,10 +357,24 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
   const progressPercent = trackProgress.progressPercent;
   const allTestsPassed = testResults && testResults.length > 0 && testResults.every(t => t.passed);
 
+  // Trigger module assessment when completing the last lesson of a module that has an un-passed checkpoint
+  const isLastLessonInModule = Boolean(nextLesson && nextLesson.category !== lesson.category);
+  const moduleCheckpoint = isLastLessonInModule
+    ? QuizService.getModuleCheckpoint(track.id, lesson.category)
+    : undefined;
+  const moduleCheckpointBest = moduleCheckpoint ? QuizService.getBestAttempt(moduleCheckpoint.id) : null;
+  const needsModuleCheckpoint = Boolean(moduleCheckpoint && (!moduleCheckpointBest || !moduleCheckpointBest.passed));
+
   const handleSubmitAndProceed = () => {
     // Award XP on first completion and record completed contentVersion
     const nextStats = ProgressStorage.markLessonComplete(lesson.id, lesson.xp, lesson.contentVersion || 1);
     onStatsUpdate(nextStats);
+
+    if (needsModuleCheckpoint && moduleCheckpoint) {
+      setPendingCheckpointQuiz(moduleCheckpoint);
+      setIsCheckpointModalOpen(true);
+      return;
+    }
 
     if (nextLesson) {
       onNavigateLesson(nextLesson.id);
@@ -1170,16 +1189,33 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
             <div className="p-4 rounded-xl bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border border-emerald-500/40 space-y-2.5 shadow-xl animate-in fade-in duration-300">
               <div className="flex items-center space-x-2 text-emerald-300 text-xs font-bold">
                 <Sparkles className="w-4 h-4 text-emerald-400" />
-                <span>Awesome work! You passed this lesson!</span>
+                <span>
+                  {needsModuleCheckpoint
+                    ? `Module Complete! Ready for ${moduleCheckpoint?.title}`
+                    : 'Awesome work! You passed this lesson!'}
+                </span>
               </div>
               <p className="text-xs text-slate-300">
-                Ready to advance? Click submit below to record <strong>+{lesson.xp} XP</strong> and unlock {nextLesson.title}.
+                {needsModuleCheckpoint ? (
+                  <>
+                    Click submit below to record <strong>+{lesson.xp} XP</strong> and take the{' '}
+                    <strong>{moduleCheckpoint?.title}</strong> assessment before advancing to {nextLesson.title}.
+                  </>
+                ) : (
+                  <>
+                    Ready to advance? Click submit below to record <strong>+{lesson.xp} XP</strong> and unlock {nextLesson.title}.
+                  </>
+                )}
               </p>
               <button
                 onClick={handleSubmitAndProceed}
                 className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs flex items-center justify-center space-x-2 shadow-lg shadow-emerald-600/30 transition transform hover:scale-[1.01]"
               >
-                <span>Submit & Continue to {nextLesson.title} (+{lesson.xp} XP)</span>
+                <span>
+                  {needsModuleCheckpoint
+                    ? `Submit & Start Module Assessment (+${lesson.xp} XP)`
+                    : `Submit & Continue to ${nextLesson.title} (+${lesson.xp} XP)`}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -1220,7 +1256,13 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
               onVerify={handleVerify}
               onSubmitAndProceed={handleSubmitAndProceed}
               isReadyToSubmit={isReadyToSubmit}
-              submitLabel={nextLesson ? `Submit & Next (+${lesson.xp} XP)` : `Submit & Claim Certificate (+${lesson.xp} XP)`}
+              submitLabel={
+                needsModuleCheckpoint
+                  ? `Submit & Start Assessment (+${lesson.xp} XP)`
+                  : nextLesson
+                  ? `Submit & Next (+${lesson.xp} XP)`
+                  : `Submit & Claim Certificate (+${lesson.xp} XP)`
+              }
               onReset={handleReset}
               isRunning={isRunning}
               isVerifying={isVerifying}
@@ -1252,7 +1294,14 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
                 onClick={handleSubmitAndProceed}
                 className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-400 text-white font-extrabold text-xs flex items-center justify-center space-x-2 shadow-lg shadow-emerald-500/30 transition transform hover:scale-[1.02] active:scale-[0.98] shrink-0"
               >
-                <span>{nextLesson ? 'Submit & Next Lesson' : 'Submit & Claim Certificate'} (+{lesson.xp} XP)</span>
+                <span>
+                  {needsModuleCheckpoint
+                    ? 'Submit & Start Module Assessment'
+                    : nextLesson
+                    ? 'Submit & Next Lesson'
+                    : 'Submit & Claim Certificate'}{' '}
+                  (+{lesson.xp} XP)
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -1271,6 +1320,26 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
         </div>
       </div>
       )}
+
+      {/* Module Checkpoint Assessment Modal triggered automatically at module completion */}
+      <CourseQuizModal
+        isOpen={isCheckpointModalOpen}
+        quiz={pendingCheckpointQuiz}
+        continueButtonLabel={nextLesson ? `Continue to ${nextLesson.title}` : undefined}
+        onContinueAfterQuiz={() => {
+          setIsCheckpointModalOpen(false);
+          setPendingCheckpointQuiz(null);
+          onStatsUpdate(ProgressStorage.getStats());
+          if (nextLesson) {
+            onNavigateLesson(nextLesson.id);
+          }
+        }}
+        onClose={() => {
+          setIsCheckpointModalOpen(false);
+          setPendingCheckpointQuiz(null);
+          onStatsUpdate(ProgressStorage.getStats());
+        }}
+      />
     </div>
   );
 };
