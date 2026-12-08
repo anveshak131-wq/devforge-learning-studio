@@ -229,9 +229,14 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         }
       }
 
+      const isAdmin = Boolean(session.isSuperAdmin);
+      if (isAdmin) {
+        status.cooldownEndsAt = null;
+      }
+
       await Promise.all(writes);
       updatedStatus = status;
-      updatedEligibility = evaluateExamEligibility(status);
+      updatedEligibility = evaluateExamEligibility(status, isAdmin);
     }
 
     const user = session.user;

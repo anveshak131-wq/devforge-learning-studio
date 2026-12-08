@@ -28,6 +28,7 @@ export type SecuredExamTrackId = (typeof SECURED_EXAM_TRACK_IDS)[number];
 export interface ExamEligibility {
   canStart: boolean;
   reason: 'ready' | 'needs_payment' | 'cooldown_active' | 'max_attempts_reached';
+  isUnlimitedAdmin?: boolean;
   remainingCooldownSeconds?: number;
   remainingPassSeconds?: number;
   currentAttemptNumber: number;
@@ -249,7 +250,21 @@ export class ExamEngine {
     };
   }
 
-  static evaluateStatus(status: TrackExamStatus): ExamEligibility {
+  static evaluateStatus(
+    status: TrackExamStatus,
+    isAdmin = AuthService.isAuthorizedAdmin()
+  ): ExamEligibility {
+    if (isAdmin) {
+      return {
+        canStart: true,
+        reason: 'ready',
+        isUnlimitedAdmin: true,
+        currentAttemptNumber: (status.attemptsCount || 0) + 1,
+        bestScore: status.bestScore,
+        bestGrade: status.bestGrade,
+      };
+    }
+
     const now = Date.now();
 
     if (status.attemptsCount >= MAX_EXAM_ATTEMPTS) {

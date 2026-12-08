@@ -103,8 +103,9 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         );
       }
 
+      const isAdmin = Boolean(session.isSuperAdmin);
       const status = await loadServerExamStatus(env, user, trackId);
-      const eligibility = evaluateExamEligibility(status);
+      const eligibility = evaluateExamEligibility(status, isAdmin);
 
       if (!eligibility.canStart) {
         return JSON_RESPONSE(
@@ -126,13 +127,15 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
       attemptNumber = status.attemptsCount + 1;
 
-      // Reserve attempt, start cooldown, and consume retake pass atomically at exam start
+      // Reserve attempt, start cooldown (students only), and consume retake pass atomically at exam start
       const now = Date.now();
       status.attemptsCount = attemptNumber;
       status.lastAttemptAt = new Date(now).toISOString();
-      status.cooldownEndsAt = new Date(now + COOLDOWN_HOURS * 60 * 60 * 1000).toISOString();
+      status.cooldownEndsAt = isAdmin
+        ? null
+        : new Date(now + COOLDOWN_HOURS * 60 * 60 * 1000).toISOString();
 
-      if (attemptNumber > 1 && status.activeRetakePass) {
+      if (!isAdmin && attemptNumber > 1 && status.activeRetakePass) {
         status.activeRetakePass = { ...status.activeRetakePass, used: true };
       }
 
@@ -141,7 +144,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       ];
 
       // Mark activeRetakePass used on user/session records so /api/auth/me doesn't re-hydrate it
-      if (attemptNumber > 1 && user.activeRetakePass && !user.activeRetakePass.used) {
+      if (!isAdmin && attemptNumber > 1 && user.activeRetakePass && !user.activeRetakePass.used) {
         user.activeRetakePass = { ...user.activeRetakePass, used: true };
         if (session.token) {
           writes.push(

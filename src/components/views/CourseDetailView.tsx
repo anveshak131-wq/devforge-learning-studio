@@ -403,7 +403,11 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
                   {finalExam.subtitle || 'Pass with 70%+ to unlock and stamp your official assessment score onto your verified certificate.'}
                 </p>
                 <div className="pt-1 flex flex-wrap items-center gap-3 text-[11px] text-slate-400 font-mono">
-                  <span>Attempts: {examStatus.attemptsCount} / {examStatus.maxAttempts}</span>
+                  <span>
+                    {AuthService.isAuthorizedAdmin(currentUser)
+                      ? `Attempts: ${examStatus.attemptsCount} (Unlimited • Admin)`
+                      : `Attempts: ${examStatus.attemptsCount} / ${examStatus.maxAttempts}`}
+                  </span>
                   <span>•</span>
                   <span>Checkpoints: {quizProgress.completedCount}/{Math.max(1, trackQuizzes.length - 1)} Completed</span>
                   {quizProgress.averageScore > 0 && <span>• Checkpoint Avg: {quizProgress.averageScore}%</span>}

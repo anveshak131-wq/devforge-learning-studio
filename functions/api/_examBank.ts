@@ -374,15 +374,30 @@ export async function loadServerExamStatus(
   return status;
 }
 
-export function evaluateExamEligibility(status: ServerExamStatus): {
+export function evaluateExamEligibility(
+  status: ServerExamStatus,
+  isAdminBypass = false
+): {
   canStart: boolean;
   reason: 'ready' | 'needs_payment' | 'cooldown_active' | 'max_attempts_reached';
+  isUnlimitedAdmin?: boolean;
   remainingCooldownSeconds?: number;
   remainingPassSeconds?: number;
   currentAttemptNumber: number;
   bestScore: number | null;
   bestGrade: string | null;
 } {
+  if (isAdminBypass) {
+    return {
+      canStart: true,
+      reason: 'ready',
+      isUnlimitedAdmin: true,
+      currentAttemptNumber: (status.attemptsCount || 0) + 1,
+      bestScore: status.bestScore,
+      bestGrade: status.bestGrade,
+    };
+  }
+
   const now = Date.now();
 
   if (status.attemptsCount >= MAX_EXAM_ATTEMPTS) {

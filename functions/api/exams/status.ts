@@ -62,13 +62,15 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       );
     }
 
+    const isAdmin = Boolean(session.isSuperAdmin);
     const status = await loadServerExamStatus(env, session.user, trackId);
-    const eligibility = evaluateExamEligibility(status);
+    const eligibility = evaluateExamEligibility(status, isAdmin);
 
     return JSON_RESPONSE(
       {
         success: true,
         authenticated: true,
+        isAdmin,
         status,
         eligibility,
       },

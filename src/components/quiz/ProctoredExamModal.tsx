@@ -543,15 +543,27 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
             </div>
 
             {/* Attempt Status Banner */}
+            {(() => {
+              const isAdminUser = Boolean(eligibility.isUnlimitedAdmin || AuthService.isAuthorizedAdmin());
+              return (
+                <>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs">
               <div>
                 <div className="text-slate-500 text-[10px] uppercase font-mono mb-0.5">Attempt Status</div>
                 <div className="font-bold text-white flex items-center space-x-1.5">
                   <Award className="w-4 h-4 text-amber-400" />
-                  <span>Attempt {eligibility.currentAttemptNumber} of {MAX_EXAM_ATTEMPTS}</span>
+                  <span>
+                    {isAdminUser
+                      ? `Attempt #${eligibility.currentAttemptNumber} (Unlimited)`
+                      : `Attempt ${eligibility.currentAttemptNumber} of ${MAX_EXAM_ATTEMPTS}`}
+                  </span>
                 </div>
                 <div className="text-[10px] text-slate-400">
-                  {eligibility.currentAttemptNumber === 1 ? '1st Attempt Free' : `Retake (${RETAKE_FEE_INR} INR)`}
+                  {isAdminUser
+                    ? 'Admin Access • No 6h Cooldown'
+                    : eligibility.currentAttemptNumber === 1
+                    ? '1st Attempt Free'
+                    : `Retake (${RETAKE_FEE_INR} INR)`}
                 </div>
               </div>
 
@@ -575,8 +587,8 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
               </div>
             </div>
 
-            {/* Cooldown or Payment Required Alerts */}
-            {eligibility.reason === 'cooldown_active' && (
+            {/* Cooldown or Payment Required Alerts (Students Only) */}
+            {!isAdminUser && eligibility.reason === 'cooldown_active' && (
               <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start space-x-3 text-xs text-amber-200">
                 <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div className="space-y-1">
@@ -589,7 +601,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
               </div>
             )}
 
-            {eligibility.reason === 'needs_payment' && (
+            {!isAdminUser && eligibility.reason === 'needs_payment' && (
               <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div className="flex items-start space-x-3">
                   <CreditCard className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
@@ -612,7 +624,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
               </div>
             )}
 
-            {eligibility.reason === 'max_attempts_reached' && (
+            {!isAdminUser && eligibility.reason === 'max_attempts_reached' && (
               <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center space-x-3 text-xs text-rose-200">
                 <AlertTriangle className="w-5 h-5 text-rose-400 shrink-0" />
                 <div>
@@ -623,6 +635,9 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
                 </div>
               </div>
             )}
+                </>
+              );
+            })()}
 
             {/* Rules & Integrity Checklist */}
             <div className="space-y-3">
