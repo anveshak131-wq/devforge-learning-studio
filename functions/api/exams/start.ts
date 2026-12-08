@@ -55,7 +55,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     if (!isValidExamTrack(trackId)) {
       return JSON_RESPONSE(
-        { success: false, error: 'Invalid trackId. Must be "python" or "sql".' },
+        { success: false, error: `Invalid trackId "${trackId}". This track does not have a proctored exam bank.` },
         400,
         request
       );

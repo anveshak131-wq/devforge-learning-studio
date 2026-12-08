@@ -1,10 +1,22 @@
 import { CourseQuiz } from '../../types/quiz';
 import { PYTHON_QUIZZES } from './pythonQuizzes';
 import { SQL_QUIZZES } from './sqlQuizzes';
+import { JAVASCRIPT_QUIZZES } from './javascriptQuizzes';
+import { TYPESCRIPT_QUIZZES } from './typescriptQuizzes';
+import { DSA_QUIZZES } from './dsaQuizzes';
+import { REACT_QUIZZES } from './reactQuizzes';
+import { NODEJS_QUIZZES } from './nodejsQuizzes';
+import { JAVA_QUIZZES } from './javaQuizzes';
 
 export const ALL_QUIZZES: CourseQuiz[] = [
   ...PYTHON_QUIZZES,
-  ...SQL_QUIZZES
+  ...SQL_QUIZZES,
+  ...JAVASCRIPT_QUIZZES,
+  ...TYPESCRIPT_QUIZZES,
+  ...DSA_QUIZZES,
+  ...REACT_QUIZZES,
+  ...NODEJS_QUIZZES,
+  ...JAVA_QUIZZES,
 ];
 
 export function getQuizzesForTrack(trackId: string): CourseQuiz[] {
@@ -23,11 +35,9 @@ export function getFinalExamForTrack(trackId: string): CourseQuiz | undefined {
 
 export function getModuleCheckpointQuiz(trackId: string, moduleCategory: string): CourseQuiz | undefined {
   const cleanId = trackId.toLowerCase();
-  // Exact or partial category match (e.g. "Module 1")
   return ALL_QUIZZES.find(q => {
     if (q.trackId.toLowerCase() !== cleanId || q.kind !== 'module_checkpoint') return false;
     if (q.moduleCategory && q.moduleCategory.toLowerCase() === moduleCategory.toLowerCase()) return true;
-    // Check if both start with e.g. "Module 1:"
     const qModMatch = q.moduleCategory?.match(/Module\s*(\d+)/i);
     const catModMatch = moduleCategory.match(/Module\s*(\d+)/i);
     if (qModMatch && catModMatch && qModMatch[1] === catModMatch[1]) return true;

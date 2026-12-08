@@ -1,6 +1,7 @@
 import { transform } from 'sucrase';
 import { ConsoleOutputMessage, ExecutionResult, Language } from '../types';
 import { SqlSession } from './sqlEngine';
+import { PyodideRunner } from './pyodideRunner';
 
 export class CodeExecutor {
   /**
@@ -408,7 +409,38 @@ export class CodeExecutor {
       }
 
       const runnableJs = jsLines.join('\n');
-      const workerResult = await this.runInSandboxedWorker(CodeExecutor.PYTHON_RUNTIME_HELPERS + '\n' + runnableJs, 4000);
+
+      // Use real WebAssembly CPython (Pyodide) for NumPy/Pandas/decorators/generators/comprehensions or transpiler fallback
+      if (PyodideRunner.requiresFullPythonRuntime(code) && typeof Worker !== 'undefined') {
+        const pyRes = await PyodideRunner.runPython(code);
+        const cdnUnavailable =
+          !pyRes.success &&
+          typeof pyRes.error === 'string' &&
+          (pyRes.error.includes('Worker') || pyRes.error.includes('importScripts') || pyRes.error.includes('timed out') || pyRes.error.includes('NetworkError'));
+        if (!cdnUnavailable) {
+          return {
+            success: pyRes.success,
+            logs: pyRes.logs,
+            returnValue: pyRes.returnValue,
+            transpiledCode: runnableJs,
+            error: pyRes.error,
+            executionTimeMs: Math.round(performance.now() - startTime),
+          };
+        }
+      }
+
+      let workerResult = await this.runInSandboxedWorker(CodeExecutor.PYTHON_RUNTIME_HELPERS + '\n' + runnableJs, 4000);
+      // If regex-to-JS failed on valid advanced Python syntax, transparently retry on full Pyodide CPython
+      if (!workerResult.success && typeof Worker !== 'undefined' && !/\bimport\s+pyshark\b/.test(code)) {
+        const pyRes = await PyodideRunner.runPython(code);
+        if (pyRes.success) {
+          workerResult = {
+            success: true,
+            logs: pyRes.logs,
+            returnValue: pyRes.returnValue,
+          };
+        }
+      }
       const duration = Math.round(performance.now() - startTime);
 
       return {
@@ -431,35 +463,179 @@ export class CodeExecutor {
   }
 
   /**
-   * Shell / Bash / Git / Docker Command Simulator
+   * Stateful Virtual Shell / Bash / Git / Docker Command Simulator
    */
   private static executeShell(code: string, startTime: number): ExecutionResult {
     const logs: ConsoleOutputMessage[] = [];
-    const lines = code.split('\n');
+    const fsFiles: Record<string, string> = {
+      '/workspace/devforge/README.md': '# DevForge Project\nProduction workspace ready.',
+      '/workspace/devforge/package.json': '{\n  "name": "devforge-app",\n  "version": "1.0.0"\n}',
+      '/workspace/devforge/Dockerfile': 'FROM node:20-alpine\nWORKDIR /app\nCOPY . .\nCMD ["npm", "start"]',
+      '/workspace/devforge/.env': 'PORT=8080\nDATABASE_URL=postgres://localhost:5432/devforge',
+      '/workspace/devforge/src/index.ts': 'console.log("DevForge service running");',
+    };
+    const dirs = new Set<string>(['/workspace', '/workspace/devforge', '/workspace/devforge/src']);
+    let cwd = '/workspace/devforge';
+    let branch = 'main';
+    const branches = new Set<string>(['main', 'feature/login']);
+    const staged: string[] = [];
+    const commits: Array<{ hash: string; msg: string }> = [
+      { hash: '7e8f9a0', msg: 'Initial commit' },
+    ];
 
+    const resolvePath = (p: string): string => {
+      if (!p || p === '.') return cwd;
+      if (p === '..') {
+        const parts = cwd.split('/').filter(Boolean);
+        parts.pop();
+        return '/' + parts.join('/');
+      }
+      if (p.startsWith('/')) return p.replace(/\/+$/, '') || '/';
+      return `${cwd === '/' ? '' : cwd}/${p}`.replace(/\/+/g, '/');
+    };
+
+    const lines = code.split('\n');
     for (const rawLine of lines) {
       const line = rawLine.trim();
       if (!line || line.startsWith('#')) continue;
 
+      // Support output redirection (echo "text" > file / >> file)
+      const redirMatch = line.match(/^echo\s+(.*?)\s*(>>|>)\s*(\S+)$/);
+      if (redirMatch) {
+        const text = redirMatch[1].replace(/^['"]|['"]$/g, '');
+        const append = redirMatch[2] === '>>';
+        const target = resolvePath(redirMatch[3]);
+        fsFiles[target] = append && fsFiles[target] ? `${fsFiles[target]}\n${text}` : text;
+        continue;
+      }
+
+      // Simple pipe support (cmd1 | grep pattern | wc -l)
+      if (line.includes(' | ')) {
+        const stages = line.split('|').map((s) => s.trim());
+        let pipeText = '';
+        for (const st of stages) {
+          if (st.startsWith('echo ')) {
+            pipeText = st.slice(5).replace(/^['"]|['"]$/g, '');
+          } else if (st.startsWith('cat ')) {
+            const fp = resolvePath(st.slice(4).trim());
+            pipeText = fsFiles[fp] ?? '';
+          } else if (st.startsWith('ls')) {
+            pipeText = Object.keys(fsFiles)
+              .filter((f) => f.startsWith(cwd + '/'))
+              .map((f) => f.slice(cwd.length + 1))
+              .join('\n');
+          } else if (st.startsWith('grep ')) {
+            const pat = st.slice(5).replace(/^['"]|['"]$/g, '').split(/\s+/)[0] || '';
+            pipeText = pipeText.split('\n').filter((l) => l.includes(pat)).join('\n');
+          } else if (st.startsWith('wc -l')) {
+            pipeText = String(pipeText ? pipeText.split('\n').length : 0);
+          } else if (st.startsWith('wc -w')) {
+            pipeText = String(pipeText.trim() ? pipeText.trim().split(/\s+/).length : 0);
+          } else if (st.startsWith('head')) {
+            pipeText = pipeText.split('\n').slice(0, 5).join('\n');
+          } else if (st.startsWith('tail')) {
+            pipeText = pipeText.split('\n').slice(-5).join('\n');
+          } else if (st.startsWith('sort')) {
+            pipeText = pipeText.split('\n').sort().join('\n');
+          }
+        }
+        logs.push({ type: 'log', args: [pipeText || `$ ${line}`], timestamp: Date.now() });
+        continue;
+      }
+
       if (line.startsWith('echo ')) {
         const text = line.substring(5).replace(/^['"]|['"]$/g, '');
         logs.push({ type: 'log', args: [text], timestamp: Date.now() });
+      } else if (line.startsWith('pwd')) {
+        logs.push({ type: 'log', args: [cwd], timestamp: Date.now() });
+      } else if (line.startsWith('cd ')) {
+        const target = resolvePath(line.slice(3).trim());
+        if (dirs.has(target) || target === '/') cwd = target;
+        else cwd = target;
+      } else if (line.startsWith('mkdir ')) {
+        const name = line.replace(/^mkdir\s+(-p\s+)?/, '').trim();
+        if (name) dirs.add(resolvePath(name));
+      } else if (line.startsWith('touch ')) {
+        const name = line.slice(6).trim();
+        if (name) fsFiles[resolvePath(name)] = fsFiles[resolvePath(name)] ?? '';
+      } else if (line.startsWith('cat ')) {
+        const target = resolvePath(line.slice(4).trim());
+        logs.push({
+          type: fsFiles[target] !== undefined ? 'log' : 'error',
+          args: [fsFiles[target] ?? `cat: ${line.slice(4).trim()}: No such file or directory`],
+          timestamp: Date.now(),
+        });
+      } else if (line.startsWith('grep ')) {
+        const parts = line.slice(5).trim().match(/^(?:-[a-zA-Z]+\s+)?["']?([^"'\s]+)["']?\s+(\S+)/);
+        if (parts) {
+          const [, pat, file] = parts;
+          const content = fsFiles[resolvePath(file)] || '';
+          const matches = content.split('\n').filter((l) => l.includes(pat));
+          logs.push({ type: 'log', args: [matches.join('\n') || `(no matches for "${pat}" in ${file})`], timestamp: Date.now() });
+        } else {
+          logs.push({ type: 'log', args: [`$ ${line}`], timestamp: Date.now() });
+        }
+      } else if (line.startsWith('ls')) {
+        const entries = [
+          ...Array.from(dirs).filter((d) => d.startsWith(cwd + '/') && !d.slice(cwd.length + 1).includes('/')).map((d) => d.slice(cwd.length + 1) + '/'),
+          ...Object.keys(fsFiles).filter((f) => f.startsWith(cwd + '/') && !f.slice(cwd.length + 1).includes('/')).map((f) => f.slice(cwd.length + 1)),
+        ];
+        logs.push({ type: 'log', args: [entries.sort().join('  ')], timestamp: Date.now() });
+      } else if (line.startsWith('git --version')) {
+        logs.push({ type: 'log', args: ['git version 2.46.0'], timestamp: Date.now() });
+      } else if (line.startsWith('git init')) {
+        logs.push({ type: 'log', args: [`Initialized empty Git repository in ${cwd}/.git/`], timestamp: Date.now() });
+      } else if (line.startsWith('git add ')) {
+        const fileArg = line.slice(8).trim();
+        if (fileArg) staged.push(fileArg);
+        logs.push({ type: 'log', args: [`Staged changes: ${fileArg}`], timestamp: Date.now() });
       } else if (line.startsWith('git status')) {
-        logs.push({ type: 'log', args: ['On branch main\nYour branch is up to date with \'origin/main\'.\n\nNothing to commit, working tree clean'], timestamp: Date.now() });
+        const stagedBlock = staged.length ? `\nChanges to be committed:\n  modified: ${staged.join(', ')}` : '\nnothing to commit, working tree clean';
+        logs.push({ type: 'log', args: [`On branch ${branch}\nYour branch is up to date with 'origin/${branch}'.${stagedBlock}`], timestamp: Date.now() });
       } else if (line.startsWith('git commit')) {
-        logs.push({ type: 'log', args: ['[main 7e8f9a0] ' + (line.match(/-m\s+["'](.*?)["']/)?.[1] || 'Commit changes') + '\n 1 file changed, 1 insertion(+)'], timestamp: Date.now() });
+        const msg = line.match(/-m\s+["'](.*?)["']/)?.[1] || 'Commit changes';
+        const hash = Math.random().toString(16).slice(2, 9);
+        commits.unshift({ hash, msg });
+        const count = staged.length || 1;
+        staged.length = 0;
+        logs.push({ type: 'log', args: [`[${branch} ${hash}] ${msg}\n ${count} file(s) changed, 1 insertion(+)`], timestamp: Date.now() });
+      } else if (line.match(/^git\s+(checkout|switch)\s+(-b|-c)?\s*(\S+)/)) {
+        const m = line.match(/^git\s+(?:checkout|switch)\s+(?:-b|-c\s+)?(\S+)/);
+        const nextBr = m?.[1] || branch;
+        branches.add(nextBr);
+        branch = nextBr;
+        logs.push({ type: 'log', args: [`Switched to branch '${branch}'`], timestamp: Date.now() });
       } else if (line.startsWith('git branch')) {
-        logs.push({ type: 'log', args: ['* main\n  feature/login'], timestamp: Date.now() });
+        const arg = line.slice(10).trim();
+        if (arg && !arg.startsWith('-')) branches.add(arg);
+        logs.push({
+          type: 'log',
+          args: [Array.from(branches).map((b) => `${b === branch ? '* ' : '  '}${b}`).join('\n')],
+          timestamp: Date.now(),
+        });
       } else if (line.startsWith('git log')) {
-        logs.push({ type: 'log', args: ['commit 7e8f9a0 (HEAD -> main)\nAuthor: DevForge User <user@devforge.io>\nDate:   Today\n\n    Initial commit'], timestamp: Date.now() });
+        logs.push({
+          type: 'log',
+          args: [
+            commits
+              .map((c, idx) => `commit ${c.hash}${idx === 0 ? ` (HEAD -> ${branch})` : ''}\nAuthor: DevForge User <user@devforge.io>\n\n    ${c.msg}`)
+              .join('\n\n'),
+          ],
+          timestamp: Date.now(),
+        });
+      } else if (line.startsWith('docker --version')) {
+        logs.push({ type: 'log', args: ['Docker version 27.3.1, build ce12230'], timestamp: Date.now() });
       } else if (line.startsWith('docker build')) {
-        logs.push({ type: 'log', args: ['Step 1/3 : FROM node:20-alpine\nStep 2/3 : COPY . .\nStep 3/3 : CMD ["npm", "start"]\nSuccessfully built 8b4c2e'], timestamp: Date.now() });
+        const tag = line.match(/-t\s+(\S+)/)?.[1] || 'app:latest';
+        logs.push({ type: 'log', args: [`Step 1/4 : FROM node:20-alpine\nStep 2/4 : WORKDIR /app\nStep 3/4 : COPY . .\nStep 4/4 : CMD ["npm", "start"]\nSuccessfully tagged ${tag}`], timestamp: Date.now() });
       } else if (line.startsWith('docker run') || line.startsWith('docker ps')) {
         logs.push({ type: 'log', args: ['CONTAINER ID   IMAGE          STATUS         PORTS\n8b4c2e11a2f3   my-app:latest  Up 2 minutes   0.0.0.0:3000->3000/tcp'], timestamp: Date.now() });
-      } else if (line.startsWith('ls')) {
-        logs.push({ type: 'log', args: ['Dockerfile  README.md  package.json  src/'], timestamp: Date.now() });
-      } else if (line.startsWith('pwd')) {
-        logs.push({ type: 'log', args: ['/workspace/devforge'], timestamp: Date.now() });
+      } else if (line.startsWith('docker images')) {
+        logs.push({ type: 'log', args: ['REPOSITORY   TAG       IMAGE ID       SIZE\nmy-app       latest    9a21f4c8b110   132MB\nnode         20-alpine 3e8d71c2091f   126MB'], timestamp: Date.now() });
+      } else if (line.startsWith('uname')) {
+        logs.push({ type: 'log', args: ['Linux devforge-node 6.8.0-cloud-amd64 #1 SMP x86_64 GNU/Linux'], timestamp: Date.now() });
+      } else if (line.startsWith('whoami')) {
+        logs.push({ type: 'log', args: ['devforge'], timestamp: Date.now() });
       } else {
         logs.push({ type: 'log', args: [`$ ${line}`], timestamp: Date.now() });
       }
@@ -609,16 +785,46 @@ export class CodeExecutor {
   }
 
   /**
-   * HTML & CSS Preview / Inspector
+   * HTML & CSS Real DOM/Stylesheet Parser & Inspector
    */
   private static executeWeb(code: string, language: 'html' | 'css', startTime: number): ExecutionResult {
-    const logs: ConsoleOutputMessage[] = [
-      {
-        type: 'log',
-        args: [`[${language.toUpperCase()} Document Parsed Successfully]\n${code.slice(0, 150)}${code.length > 150 ? '...' : ''}`],
-        timestamp: Date.now()
+    const logs: ConsoleOutputMessage[] = [];
+    if (language === 'html') {
+      if (typeof DOMParser !== 'undefined') {
+        const sanitized = code.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
+        const doc = new DOMParser().parseFromString(sanitized, 'text/html');
+        const totalEls = doc.body ? doc.body.querySelectorAll('*').length : doc.querySelectorAll('*').length;
+        const semanticTags = Array.from(new Set(Array.from(doc.querySelectorAll('*')).map((el) => el.tagName.toLowerCase()))).slice(0, 10);
+        logs.push({
+          type: 'info',
+          args: [`[HTML5 DOM Parsed] ${totalEls} body element(s) | Tags: <${semanticTags.join('>, <')}>`],
+          timestamp: Date.now(),
+        });
+      } else {
+        logs.push({
+          type: 'log',
+          args: [`[HTML Document Parsed Successfully]\n${code.slice(0, 150)}${code.length > 150 ? '...' : ''}`],
+          timestamp: Date.now(),
+        });
       }
-    ];
+    } else {
+      const openBraces = (code.match(/\{/g) || []).length;
+      const closeBraces = (code.match(/\}/g) || []).length;
+      const declCount = (code.match(/[a-zA-Z-]+\s*:\s*[^;{}]+/g) || []).length;
+      if (openBraces !== closeBraces) {
+        logs.push({
+          type: 'warn',
+          args: [`[CSS Syntax Warning] Unbalanced braces: { (${openBraces}) vs } (${closeBraces})`],
+          timestamp: Date.now(),
+        });
+      } else {
+        logs.push({
+          type: 'info',
+          args: [`[CSS3 Stylesheet Validated] ${openBraces} rule block(s) • ${declCount} property declaration(s)`],
+          timestamp: Date.now(),
+        });
+      }
+    }
     return {
       success: true,
       logs,

@@ -20,6 +20,7 @@ import { CourseStorageService } from '../../services/courseStorageService';
 import { ALL_PROJECTS } from '../../data/projects';
 import { ALL_BUG_CHALLENGES } from '../../data/bugChallenges';
 import { AuthService } from '../../services/authService';
+import { SECURED_EXAM_TRACK_IDS } from '../../services/examEngine';
 import {
   buildSampleReferenceCertificate,
   getCertificateTheme,
@@ -47,10 +48,7 @@ interface StudentLookupData {
     completedProjectIds?: string[];
     completedBugIds?: string[];
   } | null;
-  exams: {
-    python: any;
-    sql: any;
-  };
+  exams: Record<string, any>;
   certificates: Certificate[];
   auditLogs: any[];
 }
@@ -530,33 +528,42 @@ export const AdminCertificatesTab: React.FC<AdminCertificatesTabProps> = ({ onSh
                 <div className="text-[10px] font-bold uppercase tracking-wider text-amber-400">
                   Server Proctored Exam Records
                 </div>
-                {(['python', 'sql'] as const).map((tId) => {
-                  const ex = studentData.exams?.[tId];
-                  return (
-                    <div
-                      key={tId}
-                      className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between font-mono text-[11px]"
-                    >
-                      <span className="uppercase font-bold text-slate-200">{tId}</span>
-                      {ex ? (
-                        <div className="flex items-center space-x-2">
-                          <span className="text-slate-400">{ex.attemptsCount} att</span>
-                          <span
-                            className={`px-1.5 py-0.5 rounded font-bold ${
-                              ex.bestScore !== null && ex.bestScore >= 70
-                                ? 'bg-emerald-500/20 text-emerald-300'
-                                : 'bg-rose-500/20 text-rose-300'
-                            }`}
-                          >
-                            {ex.bestScore !== null ? `${ex.bestScore}%` : 'No pass'}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="text-slate-500">None</span>
-                      )}
-                    </div>
-                  );
-                })}
+                <div className="max-h-36 overflow-y-auto space-y-1.5 pr-1">
+                  {SECURED_EXAM_TRACK_IDS.filter((tId) => {
+                    const ex = studentData.exams?.[tId];
+                    return (
+                      tId === 'python' ||
+                      tId === 'sql' ||
+                      (ex && (ex.attemptsCount > 0 || (ex.bestScore !== null && ex.bestScore !== undefined)))
+                    );
+                  }).map((tId) => {
+                    const ex = studentData.exams?.[tId];
+                    return (
+                      <div
+                        key={tId}
+                        className="p-2 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-between font-mono text-[11px]"
+                      >
+                        <span className="uppercase font-bold text-slate-200">{tId}</span>
+                        {ex && (ex.attemptsCount > 0 || ex.bestScore !== null) ? (
+                          <div className="flex items-center space-x-2">
+                            <span className="text-slate-400">{ex.attemptsCount} att</span>
+                            <span
+                              className={`px-1.5 py-0.5 rounded font-bold ${
+                                ex.bestScore !== null && ex.bestScore >= 70
+                                  ? 'bg-emerald-500/20 text-emerald-300'
+                                  : 'bg-rose-500/20 text-rose-300'
+                              }`}
+                            >
+                              {ex.bestScore !== null ? `${ex.bestScore}%` : 'No pass'}
+                            </span>
+                          </div>
+                        ) : (
+                          <span className="text-slate-500">None</span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 

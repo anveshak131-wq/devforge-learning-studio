@@ -2064,7 +2064,7 @@ export const HTML_TRACK: Track = {
       {
         "id": "html-49-tc-1",
         "description": "Verifies correct implementation for Nested Multi-Level Lists",
-        "testFn": "code.includes('<ul>') && code.count('<ul>') >= 2"
+        "testFn": "code.includes('<ul>') && (code.match(/<ul\\b/gi) || []).length >= 2"
       }
     ]
   },
@@ -2148,7 +2148,7 @@ export const HTML_TRACK: Track = {
       {
         "id": "html-51-tc-1",
         "description": "Verifies correct implementation for Multiple Terms and Descriptions in <dl>",
-        "testFn": "code.includes('<dt>') && code.count('<dt>') >= 2"
+        "testFn": "code.includes('<dt>') && (code.match(/<dt\\b/gi) || []).length >= 2"
       }
     ]
   },
@@ -3660,7 +3660,7 @@ export const HTML_TRACK: Track = {
       {
         "id": "html-87-tc-1",
         "description": "Verifies correct implementation for Nested Data Tables",
-        "testFn": "code.includes('<table>') && code.count('<table>') >= 2"
+        "testFn": "code.includes('<table>') && (code.match(/<table\\b/gi) || []).length >= 2"
       }
     ]
   },

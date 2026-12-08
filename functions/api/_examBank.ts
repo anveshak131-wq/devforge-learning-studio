@@ -1,6 +1,12 @@
 import { Env } from './_auth';
 import { PYTHON_EXAM_BANK } from './_examBankPython';
 import { SQL_EXAM_BANK } from './_examBankSql';
+import { JAVASCRIPT_EXAM_BANK } from './_examBankJs';
+import { TYPESCRIPT_EXAM_BANK } from './_examBankTs';
+import { DSA_EXAM_BANK } from './_examBankDsa';
+import { REACT_EXAM_BANK } from './_examBankReact';
+import { NODE_EXAM_BANK } from './_examBankNode';
+import { JAVA_EXAM_BANK } from './_examBankJava';
 import {
   ExamBankOverrides,
   QuizQuestion,
@@ -8,18 +14,157 @@ import {
   ServerExamStatus,
 } from './_examBankTypes';
 
-export type ExamTrackId = 'python' | 'sql';
+export const EXAM_TRACK_IDS = [
+  'python',
+  'sql',
+  'javascript',
+  'typescript',
+  'dsa',
+  'react',
+  'nodejs',
+  'java',
+] as const;
+
+export type ExamTrackId = (typeof EXAM_TRACK_IDS)[number];
+
+export interface ExamTrackDomainRule {
+  name: string;
+  fullCount: number;
+  warmupCount: number;
+}
+
+export interface ExamTrackConfig {
+  id: ExamTrackId;
+  label: string;
+  officialTitle: string;
+  idPrefix: string;
+  codeLanguage: string;
+  seedBank: QuizQuestion[];
+  domains: ExamTrackDomainRule[];
+}
+
+export const EXAM_TRACK_CONFIG: Record<ExamTrackId, ExamTrackConfig> = {
+  python: {
+    id: 'python',
+    label: 'Python',
+    officialTitle: 'Python Core & Modern Engineering',
+    idPrefix: 'py',
+    codeLanguage: 'python',
+    seedBank: PYTHON_EXAM_BANK,
+    domains: [
+      { name: 'Syntax, Types & Operators', fullCount: 5, warmupCount: 1 },
+      { name: 'Control Flow, Loops & Conditionals', fullCount: 5, warmupCount: 1 },
+      { name: 'Functions, Scope, Lambdas & Recursion', fullCount: 5, warmupCount: 1 },
+      { name: 'Data Structures, Comprehensions & Slicing', fullCount: 5, warmupCount: 2 },
+    ],
+  },
+  sql: {
+    id: 'sql',
+    label: 'SQL',
+    officialTitle: 'SQL Database Systems & Data Modeling',
+    idPrefix: 'sql',
+    codeLanguage: 'sql',
+    seedBank: SQL_EXAM_BANK,
+    domains: [
+      { name: 'Foundations, DDL/DML & Filtering', fullCount: 6, warmupCount: 2 },
+      { name: 'Aggregations, GROUP BY & Analytical Clauses', fullCount: 7, warmupCount: 2 },
+      { name: 'Multi-Table JOINs, Subqueries & Set Operations', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  javascript: {
+    id: 'javascript',
+    label: 'JavaScript',
+    officialTitle: 'JavaScript Mastery & Asynchronous Architecture',
+    idPrefix: 'js',
+    codeLanguage: 'javascript',
+    seedBank: JAVASCRIPT_EXAM_BANK,
+    domains: [
+      { name: 'Core Syntax, Scope, Closures & Types', fullCount: 6, warmupCount: 2 },
+      { name: 'Arrays, Objects, OOP & Modern Data Structures', fullCount: 7, warmupCount: 2 },
+      { name: 'Asynchronous JavaScript, Event Loop & Engineering Architecture', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  typescript: {
+    id: 'typescript',
+    label: 'TypeScript',
+    officialTitle: 'TypeScript Engineering & Type-Level Design',
+    idPrefix: 'ts',
+    codeLanguage: 'typescript',
+    seedBank: TYPESCRIPT_EXAM_BANK,
+    domains: [
+      { name: 'Core Type System, Interfaces & Narrowing', fullCount: 6, warmupCount: 2 },
+      { name: 'Generics, Constraints, Keyof & Utility Types', fullCount: 7, warmupCount: 2 },
+      { name: 'Type-Level Programming, OOP & Enterprise Patterns', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  dsa: {
+    id: 'dsa',
+    label: 'DSA',
+    officialTitle: 'Data Structures & Algorithms Mastery',
+    idPrefix: 'dsa',
+    codeLanguage: 'javascript',
+    seedBank: DSA_EXAM_BANK,
+    domains: [
+      { name: 'Complexity, Arrays, Two Pointers & Sliding Window', fullCount: 6, warmupCount: 2 },
+      { name: 'Linked Lists, Stacks, Queues, Trees & Heaps', fullCount: 7, warmupCount: 2 },
+      { name: 'Backtracking, Graphs & Dynamic Programming', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  react: {
+    id: 'react',
+    label: 'React',
+    officialTitle: 'React 19 Frontend Systems & Architecture',
+    idPrefix: 'react',
+    codeLanguage: 'typescript',
+    seedBank: REACT_EXAM_BANK,
+    domains: [
+      { name: 'JSX, Props, State & Reconciliation', fullCount: 6, warmupCount: 2 },
+      { name: 'Effects, Refs, Context & Reducers', fullCount: 7, warmupCount: 2 },
+      { name: 'Performance, Custom Hooks & React 19 Architecture', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  nodejs: {
+    id: 'nodejs',
+    label: 'Node.js',
+    officialTitle: 'Node.js Backend & Distributed Systems Engineering',
+    idPrefix: 'node',
+    codeLanguage: 'javascript',
+    seedBank: NODE_EXAM_BANK,
+    domains: [
+      { name: 'Node.js Runtime, Events, Buffers & Streams', fullCount: 6, warmupCount: 2 },
+      { name: 'HTTP Servers, Express.js & File System APIs', fullCount: 7, warmupCount: 2 },
+      { name: 'Concurrency, Databases, Caching & Production Security', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  java: {
+    id: 'java',
+    label: 'Java',
+    officialTitle: 'Java Enterprise & JVM Concurrency Architecture',
+    idPrefix: 'java',
+    codeLanguage: 'java',
+    seedBank: JAVA_EXAM_BANK,
+    domains: [
+      { name: 'Core Java, JVM Memory, OOP, Records & Exceptions', fullCount: 6, warmupCount: 2 },
+      { name: 'Collections Framework, Generics & Functional Streams', fullCount: 7, warmupCount: 2 },
+      { name: 'Concurrency, Virtual Threads & Enterprise Spring Architecture', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+};
 
 export const MAX_EXAM_ATTEMPTS = 3;
 export const COOLDOWN_HOURS = 6;
 export const RETAKE_PASS_HOURS = 72;
 
 export function isValidExamTrack(trackId: string): trackId is ExamTrackId {
-  return trackId === 'python' || trackId === 'sql';
+  return Object.prototype.hasOwnProperty.call(EXAM_TRACK_CONFIG, trackId);
+}
+
+export function getExamTrackMeta(trackId: ExamTrackId): ExamTrackConfig {
+  return EXAM_TRACK_CONFIG[trackId];
 }
 
 function getSeedBank(trackId: ExamTrackId): QuizQuestion[] {
-  return trackId === 'python' ? PYTHON_EXAM_BANK : SQL_EXAM_BANK;
+  return EXAM_TRACK_CONFIG[trackId].seedBank;
 }
 
 function getOverridesKey(trackId: ExamTrackId): string {
@@ -93,75 +238,25 @@ export function buildDynamicExamFromPool(
   trackId: ExamTrackId,
   isWarmupMock: boolean
 ): GeneratedExamPayload {
+  const meta = getExamTrackMeta(trackId);
+  const configuredDomains = meta.domains;
+  const domainNames = new Set(configuredDomains.map((d) => d.name));
+
   let selectedQuestions: QuizQuestion[] = [];
+  for (const rule of configuredDomains) {
+    const bucket = pool.filter((q) => q.domain === rule.name);
+    const take = isWarmupMock ? rule.warmupCount : rule.fullCount;
+    selectedQuestions.push(...shuffleArray(bucket).slice(0, take));
+  }
 
-  if (trackId === 'python') {
-    const d1 = pool.filter((q) => q.domain === 'Syntax, Types & Operators');
-    const d2 = pool.filter((q) => q.domain === 'Control Flow, Loops & Conditionals');
-    const d3 = pool.filter((q) => q.domain === 'Functions, Scope, Lambdas & Recursion');
-    const d4 = pool.filter((q) => q.domain === 'Data Structures, Comprehensions & Slicing');
-    const other = pool.filter(
-      (q) =>
-        q.domain !== 'Syntax, Types & Operators' &&
-        q.domain !== 'Control Flow, Loops & Conditionals' &&
-        q.domain !== 'Functions, Scope, Lambdas & Recursion' &&
-        q.domain !== 'Data Structures, Comprehensions & Slicing'
-    );
-
-    if (isWarmupMock) {
-      selectedQuestions = [
-        ...shuffleArray(d1).slice(0, 1),
-        ...shuffleArray(d2).slice(0, 1),
-        ...shuffleArray(d3).slice(0, 1),
-        ...shuffleArray(d4).slice(0, 2),
-      ];
-    } else {
-      selectedQuestions = [
-        ...shuffleArray(d1).slice(0, 5),
-        ...shuffleArray(d2).slice(0, 5),
-        ...shuffleArray(d3).slice(0, 5),
-        ...shuffleArray(d4).slice(0, 5),
-      ];
-      // Include newly added custom-domain questions if admin added any
-      if (other.length > 0 && selectedQuestions.length > 0) {
-        const extra = shuffleArray(other).slice(0, Math.min(2, other.length));
-        selectedQuestions = shuffleArray([
-          ...extra,
-          ...selectedQuestions.slice(0, Math.max(0, 20 - extra.length)),
-        ]);
-      }
-    }
-  } else {
-    const d1 = pool.filter((q) => q.domain === 'Foundations, DDL/DML & Filtering');
-    const d2 = pool.filter((q) => q.domain === 'Aggregations, GROUP BY & Analytical Clauses');
-    const d3 = pool.filter((q) => q.domain === 'Multi-Table JOINs, Subqueries & Set Operations');
-    const other = pool.filter(
-      (q) =>
-        q.domain !== 'Foundations, DDL/DML & Filtering' &&
-        q.domain !== 'Aggregations, GROUP BY & Analytical Clauses' &&
-        q.domain !== 'Multi-Table JOINs, Subqueries & Set Operations'
-    );
-
-    if (isWarmupMock) {
-      selectedQuestions = [
-        ...shuffleArray(d1).slice(0, 2),
-        ...shuffleArray(d2).slice(0, 2),
-        ...shuffleArray(d3).slice(0, 1),
-      ];
-    } else {
-      selectedQuestions = [
-        ...shuffleArray(d1).slice(0, 6),
-        ...shuffleArray(d2).slice(0, 7),
-        ...shuffleArray(d3).slice(0, 7),
-      ];
-      if (other.length > 0 && selectedQuestions.length > 0) {
-        const extra = shuffleArray(other).slice(0, Math.min(2, other.length));
-        selectedQuestions = shuffleArray([
-          ...extra,
-          ...selectedQuestions.slice(0, Math.max(0, 20 - extra.length)),
-        ]);
-      }
-    }
+  // Include newly added custom-domain questions if admin added any
+  const other = pool.filter((q) => !q.domain || !domainNames.has(q.domain));
+  if (!isWarmupMock && other.length > 0 && selectedQuestions.length > 0) {
+    const extra = shuffleArray(other).slice(0, Math.min(2, other.length));
+    selectedQuestions = shuffleArray([
+      ...extra,
+      ...selectedQuestions.slice(0, Math.max(0, 20 - extra.length)),
+    ]);
   }
 
   // Fallback fill if a domain had fewer items due to admin edits
@@ -214,14 +309,13 @@ export function buildDynamicExamFromPool(
     };
   });
 
-  const isPy = trackId === 'python';
   return {
     questions: sanitizedQuestions,
     answerKey,
     timeLimitSeconds: isWarmupMock ? 180 : 1500,
     title: isWarmupMock
-      ? `${isPy ? 'Python' : 'SQL'} Warm-Up Mock Test`
-      : `${isPy ? 'Python' : 'SQL'} Official Certification Exam`,
+      ? `${meta.label} Warm-Up Mock Test`
+      : `${meta.label} Official Certification Exam`,
     subtitle: isWarmupMock
       ? '5 Sample Questions • 3 Minutes • Zero-stress interface practice'
       : '20 Proctored Questions • 25 Minutes • Passing Mark: 70%',

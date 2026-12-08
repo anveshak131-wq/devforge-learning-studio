@@ -5331,7 +5331,7 @@ export const GOLANG_TRACK: Track = {
       "Type the exercise solution into the editor.",
       "Click 'Check Answer' to verify your solution."
     ],
-    "initialCode": "package main\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n  got := 2 + 3\n  want := 5\n  if got != want {\n    t.Errorf(\"got %d, want %d\", got, want)\n  }\n}\n\nfunc main() {}",
+    "initialCode": "package main\n\nimport \"testing\"\n\n// TODO: Implement TestAdd(t *testing.T) below\n\nfunc main() {}",
     "solutionCode": "package main\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n  got := 2 + 3\n  want := 5\n  if got != want {\n    t.Errorf(\"got %d, want %d\", got, want)\n  }\n}\n\nfunc main() {}",
     "hints": [
       "Write:\npackage main\n\nimport \"testing\"\n\nfunc TestAdd(t *testing.T) {\n  got := 2 + 3\n  want := 5\n  if got != want {\n    t.Errorf(\"got %d, want %d\", got, want)\n  }\n}\n\nfunc main() {}"
@@ -5373,7 +5373,7 @@ export const GOLANG_TRACK: Track = {
       "Type the exercise solution into the editor.",
       "Click 'Check Answer' to verify your solution."
     ],
-    "initialCode": "package main\n\nimport \"testing\"\n\nfunc TestTable(t *testing.T) {\n  tests := []struct {\n    name string\n    in   int\n    want int\n  }{\n    {\"positive\", 2, 4},\n    {\"zero\", 0, 0},\n  }\n  for _, tt := range tests {\n    _ = tt\n  }\n}\n\nfunc main() {}",
+    "initialCode": "package main\n\nimport \"testing\"\n\n// TODO: Implement TestTable(t *testing.T) with a table-driven test slice below\n\nfunc main() {}",
     "solutionCode": "package main\n\nimport \"testing\"\n\nfunc TestTable(t *testing.T) {\n  tests := []struct {\n    name string\n    in   int\n    want int\n  }{\n    {\"positive\", 2, 4},\n    {\"zero\", 0, 0},\n  }\n  for _, tt := range tests {\n    _ = tt\n  }\n}\n\nfunc main() {}",
     "hints": [
       "Write:\npackage main\n\nimport \"testing\"\n\nfunc TestTable(t *testing.T) {\n  tests := []struct {\n    name string\n    in   int\n    want int\n  }{\n    {\"positive\", 2, 4},\n    {\"zero\", 0, 0},\n  }\n  for _, tt := range tests {\n    _ = tt\n  }\n}\n\nfunc main() {}"
@@ -5415,7 +5415,7 @@ export const GOLANG_TRACK: Track = {
       "Type the exercise solution into the editor.",
       "Click 'Check Answer' to verify your solution."
     ],
-    "initialCode": "package main\n\nimport \"testing\"\n\nfunc TestSub(t *testing.T) {\n  t.Run(\"case A\", func(t *testing.T) {\n    if 1 != 1 { t.Fail() }\n  })\n}\n\nfunc main() {}",
+    "initialCode": "package main\n\nimport \"testing\"\n\n// TODO: Implement TestSub(t *testing.T) using t.Run(...) subtests below\n\nfunc main() {}",
     "solutionCode": "package main\n\nimport \"testing\"\n\nfunc TestSub(t *testing.T) {\n  t.Run(\"case A\", func(t *testing.T) {\n    if 1 != 1 { t.Fail() }\n  })\n}\n\nfunc main() {}",
     "hints": [
       "Write:\npackage main\n\nimport \"testing\"\n\nfunc TestSub(t *testing.T) {\n  t.Run(\"case A\", func(t *testing.T) {\n    if 1 != 1 { t.Fail() }\n  })\n}\n\nfunc main() {}"
@@ -5457,7 +5457,7 @@ export const GOLANG_TRACK: Track = {
       "Type the exercise solution into the editor.",
       "Click 'Check Answer' to verify your solution."
     ],
-    "initialCode": "package main\n\nimport \"testing\"\n\nfunc BenchmarkOperation(b *testing.B) {\n  for i := 0; i < b.N; i++ {\n    _ = 1 + 1\n  }\n}\n\nfunc main() {}",
+    "initialCode": "package main\n\nimport \"testing\"\n\n// TODO: Implement BenchmarkOperation(b *testing.B) below\n\nfunc main() {}",
     "solutionCode": "package main\n\nimport \"testing\"\n\nfunc BenchmarkOperation(b *testing.B) {\n  for i := 0; i < b.N; i++ {\n    _ = 1 + 1\n  }\n}\n\nfunc main() {}",
     "hints": [
       "Write:\npackage main\n\nimport \"testing\"\n\nfunc BenchmarkOperation(b *testing.B) {\n  for i := 0; i < b.N; i++ {\n    _ = 1 + 1\n  }\n}\n\nfunc main() {}"
@@ -5499,7 +5499,7 @@ export const GOLANG_TRACK: Track = {
       "Type the exercise solution into the editor.",
       "Click 'Check Answer' to verify your solution."
     ],
-    "initialCode": "package main\n\nimport \"testing\"\n\nfunc FuzzReverse(f *testing.F) {\n  f.Add(\"hello\")\n  f.Fuzz(func(t *testing.T, orig string) {\n    _ = orig\n  })\n}\n\nfunc main() {}",
+    "initialCode": "package main\n\nimport \"testing\"\n\n// TODO: Implement FuzzReverse(f *testing.F) below\n\nfunc main() {}",
     "solutionCode": "package main\n\nimport \"testing\"\n\nfunc FuzzReverse(f *testing.F) {\n  f.Add(\"hello\")\n  f.Fuzz(func(t *testing.T, orig string) {\n    _ = orig\n  })\n}\n\nfunc main() {}",
     "hints": [
       "Write:\npackage main\n\nimport \"testing\"\n\nfunc FuzzReverse(f *testing.F) {\n  f.Add(\"hello\")\n  f.Fuzz(func(t *testing.T, orig string) {\n    _ = orig\n  })\n}\n\nfunc main() {}"
@@ -5667,7 +5667,7 @@ export const GOLANG_TRACK: Track = {
       "Type the exercise solution into the editor.",
       "Click 'Check Answer' to verify your solution."
     ],
-    "initialCode": "package main\n\nimport \"testing\"\n\nfunc TestProductionSuite(t *testing.T) {\n  t.Log(\"All systems verified\")\n}\n\nfunc main() {}",
+    "initialCode": "package main\n\nimport \"testing\"\n\n// TODO: Implement TestProductionSuite(t *testing.T) below\n\nfunc main() {}",
     "solutionCode": "package main\n\nimport \"testing\"\n\nfunc TestProductionSuite(t *testing.T) {\n  t.Log(\"All systems verified\")\n}\n\nfunc main() {}",
     "hints": [
       "Write:\npackage main\n\nimport \"testing\"\n\nfunc TestProductionSuite(t *testing.T) {\n  t.Log(\"All systems verified\")\n}\n\nfunc main() {}"

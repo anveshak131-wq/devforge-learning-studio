@@ -4953,7 +4953,7 @@ export const RUST_TRACK: Track = {
       "Type the exercise solution into the editor.",
       "Click 'Check Answer' to verify your solution."
     ],
-    "initialCode": "fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let n: i32 = \"100\".parse()?;\n    println!(\"Parsed in main: {}\", n);\n    Ok(())\n}",
+    "initialCode": "// Step 1: Write main() returning Result<(), Box<dyn std::error::Error>>\n// TODO: Write code below\n",
     "solutionCode": "fn main() -> Result<(), Box<dyn std::error::Error>> {\n    let n: i32 = \"100\".parse()?;\n    println!(\"Parsed in main: {}\", n);\n    Ok(())\n}",
     "hints": [
       "Write:\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let n: i32 = \"100\".parse()?;\n    println!(\"Parsed in main: {}\", n);\n    Ok(())\n}"

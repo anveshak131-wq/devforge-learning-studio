@@ -12,6 +12,19 @@ const EXAM_STATUS_KEY = 'devforge_exam_status_v2';
 export const MAX_EXAM_ATTEMPTS = 3;
 export const RETAKE_FEE_INR = 49;
 
+export const SECURED_EXAM_TRACK_IDS = [
+  'python',
+  'sql',
+  'javascript',
+  'typescript',
+  'dsa',
+  'react',
+  'nodejs',
+  'java',
+] as const;
+
+export type SecuredExamTrackId = (typeof SECURED_EXAM_TRACK_IDS)[number];
+
 export interface ExamEligibility {
   canStart: boolean;
   reason: 'ready' | 'needs_payment' | 'cooldown_active' | 'max_attempts_reached';
@@ -23,11 +36,15 @@ export interface ExamEligibility {
 }
 
 export class ExamEngine {
+  static isSecuredExamTrack(trackId: string): trackId is SecuredExamTrackId {
+    return (SECURED_EXAM_TRACK_IDS as readonly string[]).includes(String(trackId || '').toLowerCase().trim());
+  }
+
   /**
    * Fetch authoritative exam status & eligibility from Cloudflare Edge KV.
    */
   static async fetchServerStatus(
-    trackId: 'python' | 'sql'
+    trackId: string
   ): Promise<{
     authenticated: boolean;
     status: TrackExamStatus;
@@ -66,7 +83,7 @@ export class ExamEngine {
    * Question banks and answer keys stay strictly on the server and are never sent to the browser.
    */
   static async startServerExam(
-    trackId: 'python' | 'sql',
+    trackId: string,
     isWarmupMock = false
   ): Promise<{
     success: boolean;
@@ -118,7 +135,7 @@ export class ExamEngine {
    */
   static async submitServerExam(params: {
     examSessionId: string;
-    trackId: 'python' | 'sql';
+    trackId: string;
     userAnswers: Record<string, number>;
     focusViolations: number;
     candidateName: string;

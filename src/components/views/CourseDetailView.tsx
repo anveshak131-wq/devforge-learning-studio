@@ -112,7 +112,7 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
   const [examStatus, setExamStatus] = useState(() => ExamEngine.getTrackExamStatus(track.id));
 
   useEffect(() => {
-    if (track.id === 'python' || track.id === 'sql') {
+    if (ExamEngine.isSecuredExamTrack(track.id)) {
       ExamEngine.fetchServerStatus(track.id).then(({ status }) => {
         setExamStatus(status);
       });
@@ -414,7 +414,7 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
             <div className="shrink-0 w-full md:w-auto flex flex-col sm:flex-row items-center gap-2">
               <button
                 onClick={() => {
-                  if (track.id === 'python' || track.id === 'sql') {
+                  if (ExamEngine.isSecuredExamTrack(track.id)) {
                     setIsProctoredModalOpen(true);
                   } else {
                     handleOpenQuiz(finalExam);
@@ -659,11 +659,11 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
         onViewCertificate={onViewCertificate}
       />
 
-      {/* Proctored 300-Question Final Certification Exam */}
-      {(track.id === 'python' || track.id === 'sql') && (
+      {/* Proctored Final Certification Exam */}
+      {ExamEngine.isSecuredExamTrack(track.id) && (
         <ProctoredExamModal
           isOpen={isProctoredModalOpen}
-          trackId={track.id as 'python' | 'sql'}
+          trackId={track.id}
           courseTitle={track.title}
           onClose={() => {
             setIsProctoredModalOpen(false);

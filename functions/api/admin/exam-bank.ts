@@ -1,7 +1,9 @@
 import { Env, verifyAdminSession } from '../_auth';
 import {
+  EXAM_TRACK_IDS,
   ExamTrackId,
   getExamBankOverrides,
+  getExamTrackMeta,
   getMergedExamBank,
   isValidExamTrack,
   saveExamBankOverrides,
@@ -58,10 +60,11 @@ function sanitizeAdminQuestion(
   }
 
   const rawId = String(raw.id || fallbackId || '').trim();
+  const meta = getExamTrackMeta(trackId);
   const id =
     rawId && /^[A-Za-z0-9_-]{2,64}$/.test(rawId)
       ? rawId
-      : `${trackId === 'python' ? 'py' : 'sql'}-custom-${crypto.randomUUID().slice(0, 8)}`;
+      : `${meta.idPrefix}-custom-${crypto.randomUUID().slice(0, 8)}`;
 
   const type: QuizQuestionType = VALID_TYPES.includes(raw.type) ? raw.type : 'conceptual';
   const difficulty =
@@ -79,7 +82,7 @@ function sanitizeAdminQuestion(
     explanation: String(raw.explanation || '').trim(),
     domain: String(raw.domain || 'Core Principles').trim(),
     difficulty,
-    codeLanguage: raw.codeLanguage ? String(raw.codeLanguage).trim() : trackId,
+    codeLanguage: raw.codeLanguage ? String(raw.codeLanguage).trim() : meta.codeLanguage,
     ...(raw.codeSnippet ? { codeSnippet: String(raw.codeSnippet) } : {}),
     ...(raw.skillCategory ? { skillCategory: String(raw.skillCategory).trim() } : {}),
   };
@@ -120,17 +123,15 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     const url = new URL(request.url);
     const track = (url.searchParams.get('track') || 'all').toLowerCase().trim();
 
-    if (track === 'python' || track === 'sql') {
+    if (isValidExamTrack(track)) {
       const questions = await getMergedExamBank(env, track);
       return JSON_RESPONSE({ success: true, track, questions }, 200, request);
     }
 
-    const [python, sql] = await Promise.all([
-      getMergedExamBank(env, 'python'),
-      getMergedExamBank(env, 'sql'),
-    ]);
-
-    return JSON_RESPONSE({ success: true, python, sql }, 200, request);
+    const pools = await Promise.all(
+      EXAM_TRACK_IDS.map(async (tid) => [tid, await getMergedExamBank(env, tid)] as const)
+    );
+    return JSON_RESPONSE({ success: true, ...Object.fromEntries(pools) }, 200, request);
   } catch (err: any) {
     return JSON_RESPONSE(
       { success: false, error: err?.message || 'Failed to load exam bank.' },
@@ -176,7 +177,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     if (!isValidExamTrack(trackId)) {
       return JSON_RESPONSE(
-        { success: false, error: 'Invalid trackId. Must be "python" or "sql".' },
+        { success: false, error: `Invalid trackId "${trackId}". Supported tracks: ${EXAM_TRACK_IDS.join(', ')}.` },
         400,
         request
       );

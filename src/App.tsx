@@ -304,10 +304,11 @@ export function App() {
   };
 
   const issueAndShowCertificate = async (track: Track, user: UserType) => {
+    await ProgressStorage.pushToCloud().catch(() => false);
     const skills = track.lessons.map(l => l.title);
     const serverCert = await AuthService.issueCertificateOnServer(track.id, track.title, track.language, skills);
     if (!serverCert) {
-      alert('Unable to issue verified certificate. Please ensure you are logged in and have completed course enrollment requirements.');
+      alert('Unable to issue verified certificate. Please ensure you have completed all course/exam requirements and are enrolled.');
       return;
     }
     setActiveCertificate(serverCert);

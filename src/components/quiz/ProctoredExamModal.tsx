@@ -32,7 +32,7 @@ import { PaymentService } from '../../services/paymentService';
 
 interface ProctoredExamModalProps {
   isOpen: boolean;
-  trackId: 'python' | 'sql';
+  trackId: string;
   courseTitle: string;
   onClose: () => void;
   onViewCertificate?: () => void;

@@ -1,6 +1,6 @@
 import { Env, resolveCanonicalUser, verifyAdminSession } from '../_auth';
 import { CERT_AUDIT_KV_KEY, loadUserCertificatesFromKv, normalizeCertificateType } from '../_certUtils';
-import { loadServerExamStatus } from '../_examBank';
+import { EXAM_TRACK_IDS, loadServerExamStatus } from '../_examBank';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -105,13 +105,18 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       );
     }
 
-    const [progress, pyExam, sqlExam, certificates, promoList] = await Promise.all([
+    const [progress, examEntries, certificates, promoList] = await Promise.all([
       env.DEVFORGE_KV.get(`progress:${student.id}`, { type: 'json' }).catch(() => null),
-      loadServerExamStatus(env, student, 'python').catch(() => null),
-      loadServerExamStatus(env, student, 'sql').catch(() => null),
+      Promise.all(
+        EXAM_TRACK_IDS.map(async (tid) => [
+          tid,
+          await loadServerExamStatus(env, student, tid).catch(() => null),
+        ] as const)
+      ),
       loadUserCertificatesFromKv(env, student),
       env.DEVFORGE_KV.get('devforge_promo_access_v1', { type: 'json' }).catch(() => []),
     ]);
+    const exams = Object.fromEntries(examEntries);
 
     const cleanEmail = String(student.email || '').toLowerCase().trim();
     const isPromoListed =
@@ -145,10 +150,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
           earnedCertificateIds: Array.isArray(student.earnedCertificateIds) ? student.earnedCertificateIds : [],
         },
         progress: progress || null,
-        exams: {
-          python: pyExam,
-          sql: sqlExam,
-        },
+        exams,
         certificates: certificates.map((c) => ({
           ...c,
           certificateType: normalizeCertificateType(c.certificateType),

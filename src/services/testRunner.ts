@@ -20,7 +20,103 @@ export class TestRunner {
       return this.runSqlTests(code, testCases, sqlSession);
     }
 
+    if (language === 'html' || language === 'css') {
+      return this.runWebDomCssTests(code, language, testCases);
+    }
+
     return this.runJsTsTests(code, language, testCases);
+  }
+
+  /**
+   * Real browser DOMParser + sandboxed no-script iframe CSSOM verification for HTML/CSS,
+   * while remaining 100% compatible with existing string-based assertions.
+   */
+  private static async runWebDomCssTests(
+    code: string,
+    language: 'html' | 'css',
+    testCases: TestCase[]
+  ): Promise<TestResultItem[]> {
+    const execResult = await CodeExecutor.executeCode(code, language);
+    const sanitized = code.replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '');
+
+    let parsedDoc: Document | null = null;
+    if (typeof DOMParser !== 'undefined' && language === 'html') {
+      parsedDoc = new DOMParser().parseFromString(sanitized, 'text/html');
+    }
+
+    let iframe: HTMLIFrameElement | null = null;
+    let iframeWin: Window | null = null;
+
+    if (typeof document !== 'undefined') {
+      try {
+        iframe = document.createElement('iframe');
+        // Security: allow-same-origin WITHOUT allow-scripts guarantees zero JS execution inside sandbox
+        iframe.setAttribute('sandbox', 'allow-same-origin');
+        iframe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:800px;height:600px;opacity:0;pointer-events:none;';
+        iframe.srcdoc =
+          language === 'html'
+            ? sanitized
+            : `<!doctype html><html><head><style>${sanitized}</style></head><body><div class="container box card nav sticky-nav"><h1 id="title">Title</h1><p class="text">Body</p><button class="btn">Click</button></div></body></html>`;
+        document.body.appendChild(iframe);
+        await new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, 150);
+          iframe!.onload = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+        });
+        iframeWin = iframe.contentWindow;
+      } catch {
+        iframeWin = null;
+      }
+    }
+
+    const activeDoc = iframeWin?.document || parsedDoc;
+    const qs = (sel: string) => activeDoc?.querySelector(sel) || null;
+    const qsa = (sel: string) => (activeDoc ? Array.from(activeDoc.querySelectorAll(sel)) : []);
+    const tagCount = (tag: string) => (activeDoc ? activeDoc.getElementsByTagName(tag).length : 0);
+    const computedStyle = (sel: string): CSSStyleDeclaration | null => {
+      if (!iframeWin || !iframeWin.document) return null;
+      const el = iframeWin.document.querySelector(sel);
+      return el ? iframeWin.getComputedStyle(el) : null;
+    };
+
+    const results: TestResultItem[] = [];
+    try {
+      for (const tc of testCases) {
+        try {
+          const fn = new Function(
+            'code',
+            'logs',
+            'doc',
+            'qs',
+            'qsa',
+            'tagCount',
+            'computedStyle',
+            `return (${tc.testFn});`
+          );
+          const passed = Boolean(fn(code, execResult.logs, activeDoc, qs, qsa, tagCount, computedStyle));
+          results.push({
+            id: tc.id,
+            description: tc.description,
+            passed,
+            error: passed ? undefined : (tc.expectedMessage || `Goal not yet satisfied: ${tc.description}`),
+          });
+        } catch (err: any) {
+          results.push({
+            id: tc.id,
+            description: tc.description,
+            passed: false,
+            error: err?.message || tc.expectedMessage || `Goal not yet satisfied: ${tc.description}`,
+          });
+        }
+      }
+    } finally {
+      if (iframe && iframe.parentNode) {
+        iframe.parentNode.removeChild(iframe);
+      }
+    }
+    return results;
   }
 
   private static async runSqlTests(

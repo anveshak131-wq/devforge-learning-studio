@@ -33,8 +33,19 @@ import {
   CheckCheck
 } from 'lucide-react';
 import { QuizQuestion, TrackExamStatus } from '../../types/quiz';
-import { ExamEngine } from '../../services/examEngine';
+import { ExamEngine, SECURED_EXAM_TRACK_IDS, SecuredExamTrackId } from '../../services/examEngine';
 import { StudentCRMService } from '../../services/studentCRMService';
+
+const EXAM_TRACK_DISPLAY: Record<SecuredExamTrackId, { badge: string; name: string; prefix: string; codeLanguage: string }> = {
+  python: { badge: '🐍', name: 'Python', prefix: 'py', codeLanguage: 'python' },
+  sql: { badge: '🐬', name: 'SQL', prefix: 'sql', codeLanguage: 'sql' },
+  javascript: { badge: '🟨', name: 'JavaScript', prefix: 'js', codeLanguage: 'javascript' },
+  typescript: { badge: '🔷', name: 'TypeScript', prefix: 'ts', codeLanguage: 'typescript' },
+  dsa: { badge: '🧠', name: 'DSA', prefix: 'dsa', codeLanguage: 'javascript' },
+  react: { badge: '⚛️', name: 'React', prefix: 'react', codeLanguage: 'typescript' },
+  nodejs: { badge: '🟩', name: 'Node.js', prefix: 'node', codeLanguage: 'javascript' },
+  java: { badge: '☕', name: 'Java', prefix: 'java', codeLanguage: 'java' },
+};
 
 interface AdminExamStudioTabProps {
   onShowToast: (text: string, type?: 'success' | 'error' | 'info') => void;
@@ -55,12 +66,11 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
   // Sub-tabs: 'questions' | 'ai_copilot' | 'analytics' | 'disputes' | 'radar' | 'settings'
   const [subTab, setSubTab] = useState<'questions' | 'ai_copilot' | 'analytics' | 'disputes' | 'radar' | 'settings'>('questions');
 
-  // Track Selector: 'python' | 'sql'
-  const [selectedTrack, setSelectedTrack] = useState<'python' | 'sql'>('python');
+  // Track Selector across all secured flagship tracks
+  const [selectedTrack, setSelectedTrack] = useState<SecuredExamTrackId>('python');
 
   // Server-loaded question pools (strictly admin-only via /api/admin/exam-bank)
-  const [pythonPool, setPythonPool] = useState<QuizQuestion[]>([]);
-  const [sqlPool, setSqlPool] = useState<QuizQuestion[]>([]);
+  const [poolsByTrack, setPoolsByTrack] = useState<Record<string, QuizQuestion[]>>({});
   const [loadingBank, setLoadingBank] = useState<boolean>(true);
   const [bankError, setBankError] = useState<string | null>(null);
   const [savingQuestion, setSavingQuestion] = useState<boolean>(false);
@@ -82,8 +92,11 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
           setLoadingBank(false);
           return;
         }
-        setPythonPool(Array.isArray(data.python) ? data.python : []);
-        setSqlPool(Array.isArray(data.sql) ? data.sql : []);
+        const nextPools: Record<string, QuizQuestion[]> = {};
+        for (const tid of SECURED_EXAM_TRACK_IDS) {
+          nextPools[tid] = Array.isArray(data[tid]) ? data[tid] : [];
+        }
+        setPoolsByTrack(nextPools);
       } catch (err: any) {
         if (active) setBankError(err?.message || 'Network error loading question bank.');
       } finally {
@@ -151,7 +164,11 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
   const [cooldownHours, setCooldownHours] = useState<number>(6);
   const [retakeFeeInr, setRetakeFeeInr] = useState<number>(49);
 
-  const currentPool = selectedTrack === 'python' ? pythonPool : sqlPool;
+  const currentPool = poolsByTrack[selectedTrack] || [];
+  const totalQuestionCount = SECURED_EXAM_TRACK_IDS.reduce(
+    (sum, tid) => sum + (poolsByTrack[tid]?.length || 0),
+    0
+  );
 
   // Extract unique domains
   const availableDomains = useMemo(() => {
@@ -212,10 +229,8 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
         return;
       }
 
-      if (selectedTrack === 'python') {
-        setPythonPool(Array.isArray(data.questions) ? data.questions : pythonPool);
-      } else {
-        setSqlPool(Array.isArray(data.questions) ? data.questions : sqlPool);
+      if (Array.isArray(data.questions)) {
+        setPoolsByTrack((prev) => ({ ...prev, [selectedTrack]: data.questions }));
       }
       onShowToast(
         data.message ||
@@ -254,10 +269,8 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
         onShowToast(data.error || 'Failed to delete question.', 'error');
         return;
       }
-      if (selectedTrack === 'python') {
-        setPythonPool(Array.isArray(data.questions) ? data.questions : pythonPool);
-      } else {
-        setSqlPool(Array.isArray(data.questions) ? data.questions : sqlPool);
+      if (Array.isArray(data.questions)) {
+        setPoolsByTrack((prev) => ({ ...prev, [selectedTrack]: data.questions }));
       }
       onShowToast(data.message || `Deleted question ${questionId}.`, 'info');
     } catch (err: any) {
@@ -284,7 +297,8 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
     setIsGenerating(true);
     setTimeout(() => {
       const generated: QuizQuestion[] = [];
-      const prefix = selectedTrack === 'python' ? 'py' : 'sql';
+      const trackInfo = EXAM_TRACK_DISPLAY[selectedTrack];
+      const prefix = trackInfo.prefix;
       const startIdx = currentPool.length + 1;
 
       for (let i = 0; i < copilotCount; i++) {
@@ -304,7 +318,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
             explanation:
               'The list comprehension filters for even numbers (2, 4) and doubles each element (2*2=4, 4*2=8), yielding [4, 8].',
           });
-        } else {
+        } else if (selectedTrack === 'sql') {
           generated.push({
             id,
             trackId: 'sql',
@@ -323,6 +337,24 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
             correctOptionIndex: 0,
             explanation:
               'The query aggregates by department and then evaluates the window function RANK() over the aggregated counts, assigning sequential ranks with ties.',
+          });
+        } else {
+          generated.push({
+            id,
+            trackId: selectedTrack,
+            domain: copilotTopic,
+            difficulty: copilotDifficulty,
+            type: 'conceptual',
+            prompt: `Which architectural best practice applies to ${copilotTopic} in production ${trackInfo.name} systems?`,
+            codeLanguage: trackInfo.codeLanguage,
+            options: [
+              `Design around explicit contracts, predictable state boundaries, and deterministic error handling for ${copilotTopic}`,
+              'Bypass type/runtime checks globally to reduce boilerplate',
+              'Duplicate mutable shared state across components/threads',
+              'Swallow all errors silently in production handlers',
+            ],
+            correctOptionIndex: 0,
+            explanation: `Robust ${trackInfo.name} engineering pairs clear contracts with explicit validation and isolation.`,
           });
         }
       }
@@ -350,11 +382,10 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
         onShowToast(data.error || 'Failed to persist generated question.', 'error');
         return;
       }
-      if (selectedTrack === 'python') {
-        setPythonPool(Array.isArray(data.questions) ? data.questions : [q, ...pythonPool]);
-      } else {
-        setSqlPool(Array.isArray(data.questions) ? data.questions : [q, ...sqlPool]);
-      }
+      setPoolsByTrack((prev) => ({
+        ...prev,
+        [selectedTrack]: Array.isArray(data.questions) ? data.questions : [q, ...(prev[selectedTrack] || [])],
+      }));
       setGeneratedDrafts((prev) => prev.filter((item) => item.id !== q.id));
       onShowToast(`Inserted question #${q.id} into live ${selectedTrack.toUpperCase()} bank!`, 'success');
     } catch (err: any) {
@@ -385,7 +416,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
             <div className="font-bold text-white flex items-center space-x-2">
               <span>Exam & Quiz Engineering Studio</span>
               <span className="px-2 py-0.2 rounded-full text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                Master 300 Pool
+                Master {totalQuestionCount || 660} Pool
               </span>
             </div>
             <p className="text-[11px] text-slate-400">
@@ -403,7 +434,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Bank & Answers ({pythonPool.length + sqlPool.length})</span>
+            <span>Bank & Answers ({totalQuestionCount})</span>
           </button>
 
           <button
@@ -467,40 +498,31 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
           <div className="p-4 border-b border-slate-800 bg-slate-900/40 space-y-3 shrink-0">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               {/* Track Selector */}
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={() => {
-                    setSelectedTrack('python');
-                    setSelectedDomain('all');
-                  }}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition border ${
-                    selectedTrack === 'python'
-                      ? 'bg-emerald-600/20 text-emerald-300 border-emerald-500/40 shadow-sm'
-                      : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white hover:bg-slate-800'
-                  }`}
-                >
-                  <span>🐍 Python Master Pool</span>
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-emerald-500/20 text-emerald-300">
-                    {pythonPool.length}
-                  </span>
-                </button>
-
-                <button
-                  onClick={() => {
-                    setSelectedTrack('sql');
-                    setSelectedDomain('all');
-                  }}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition border ${
-                    selectedTrack === 'sql'
-                      ? 'bg-cyan-600/20 text-cyan-300 border-cyan-500/40 shadow-sm'
-                      : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white hover:bg-slate-800'
-                  }`}
-                >
-                  <span>🐬 SQL Master Pool</span>
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-cyan-500/20 text-cyan-300">
-                    {sqlPool.length}
-                  </span>
-                </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {SECURED_EXAM_TRACK_IDS.map((tid) => {
+                  const meta = EXAM_TRACK_DISPLAY[tid];
+                  const count = poolsByTrack[tid]?.length || 0;
+                  const active = selectedTrack === tid;
+                  return (
+                    <button
+                      key={tid}
+                      onClick={() => {
+                        setSelectedTrack(tid);
+                        setSelectedDomain('all');
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-1.5 transition border ${
+                        active
+                          ? 'bg-indigo-600/25 text-indigo-200 border-indigo-500/50 shadow-sm'
+                          : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white hover:bg-slate-800'
+                      }`}
+                    >
+                      <span>{meta.badge} {meta.name}</span>
+                      <span className="px-1.5 py-0.2 rounded-full text-[10px] font-mono bg-slate-800 text-slate-300">
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
 
               {/* Action Buttons */}
@@ -515,7 +537,8 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
 
                 <button
                   onClick={() => {
-                    const newId = `${selectedTrack === 'python' ? 'py' : 'sql'}-eb-${currentPool.length + 1}`;
+                    const meta = EXAM_TRACK_DISPLAY[selectedTrack];
+                    const newId = `${meta.prefix}-eb-${currentPool.length + 1}`;
                     setEditingQuestion({
                       id: newId,
                       trackId: selectedTrack,
@@ -524,7 +547,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
                       type: 'output_prediction',
                       prompt: '',
                       codeSnippet: '',
-                      codeLanguage: selectedTrack,
+                      codeLanguage: meta.codeLanguage,
                       options: ['', '', '', ''],
                       correctOptionIndex: 0,
                       explanation: '',
@@ -755,11 +778,12 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
                 <label className="text-[11px] text-slate-300 font-semibold">Track</label>
                 <select
                   value={selectedTrack}
-                  onChange={(e) => setSelectedTrack(e.target.value as any)}
+                  onChange={(e) => setSelectedTrack(e.target.value as SecuredExamTrackId)}
                   className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white"
                 >
-                  <option value="python">Python</option>
-                  <option value="sql">SQL</option>
+                  {SECURED_EXAM_TRACK_IDS.map((tid) => (
+                    <option key={tid} value={tid}>{EXAM_TRACK_DISPLAY[tid].name}</option>
+                  ))}
                 </select>
               </div>
 

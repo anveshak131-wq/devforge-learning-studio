@@ -41,7 +41,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     const trackId = (url.searchParams.get('track') || '').toLowerCase().trim();
     if (!isValidExamTrack(trackId)) {
       return JSON_RESPONSE(
-        { success: false, error: 'Invalid track parameter. Must be "python" or "sql".' },
+        { success: false, error: `Invalid track parameter "${trackId}".` },
         400,
         request
       );

@@ -12,6 +12,7 @@ import {
   verifyCertificateSignature,
 } from './_certUtils';
 import { isValidExamTrack, loadServerExamStatus } from './_examBank';
+import { ALL_TRACKS } from '../_serverData/data/courses';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from './_rateLimiter';
 
 const TOTAL_BUG_CHALLENGES = 6;
@@ -279,6 +280,34 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           }
           if (examStatus.bestScore !== null) {
             scoreNum = examStatus.bestScore;
+          }
+        } else if (!isSuperAdmin) {
+          const matchedTrack = ALL_TRACKS.find(
+            (t) => t.id.toLowerCase() === cleanTrackId || t.slug.toLowerCase() === cleanTrackId
+          );
+          if (matchedTrack && matchedTrack.lessons.length > 0) {
+            const [progress, deletedLessons] = await Promise.all([
+              env.DEVFORGE_KV.get(`progress:${sessionUser.id}`, { type: 'json' }).catch(() => null),
+              env.DEVFORGE_KV.get('devforge_deleted_lessons_v1', { type: 'json' }).catch(() => []),
+            ]);
+            const deletedSet = new Set<string>(Array.isArray(deletedLessons) ? deletedLessons : []);
+            const requiredLessonIds = matchedTrack.lessons
+              .filter((l) => !deletedSet.has(l.id))
+              .map((l) => l.id);
+            const completedSet = new Set<string>(
+              Array.isArray(progress?.completedLessonIds) ? progress.completedLessonIds : []
+            );
+            const completedTrackCount = requiredLessonIds.filter((id) => completedSet.has(id)).length;
+            if (requiredLessonIds.length > 0 && completedTrackCount < requiredLessonIds.length) {
+              return JSON_RESPONSE(
+                {
+                  success: false,
+                  error: `Course completion requirement not met: Complete all ${requiredLessonIds.length} topics in "${trackTitle}" (${completedTrackCount}/${requiredLessonIds.length} completed) before claiming this certificate.`,
+                },
+                403,
+                request
+              );
+            }
           }
         }
       } else if (certificateType === 'project') {

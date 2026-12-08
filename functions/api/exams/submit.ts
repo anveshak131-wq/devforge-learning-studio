@@ -2,6 +2,7 @@ import { getAuthenticatedSession, Env } from '../_auth';
 import {
   evaluateExamEligibility,
   getExamStatusKvKey,
+  getExamTrackMeta,
   isValidExamTrack,
   loadServerExamStatus,
 } from '../_examBank';
@@ -246,10 +247,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       candidateEmail: cleanEmail,
       serialNumber: serial,
       trackId,
-      trackTitle:
-        trackId === 'python'
-          ? 'Python Core & Modern Engineering'
-          : 'SQL Database Systems & Data Modeling',
+      trackTitle: getExamTrackMeta(trackId).officialTitle,
       attemptNumber,
       completedAt: result.completedAt,
       scorePercent,
