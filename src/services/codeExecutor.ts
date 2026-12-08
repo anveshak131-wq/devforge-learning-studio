@@ -148,17 +148,182 @@ export class CodeExecutor {
     };
   }
 
+  static readonly PYTHON_RUNTIME_HELPERS = `
+    if (!Array.prototype.append) Array.prototype.append = function(x) { this.push(x); };
+    if (!String.prototype.lower) String.prototype.lower = function() { return this.toLowerCase(); };
+    if (!String.prototype.upper) String.prototype.upper = function() { return this.toUpperCase(); };
+    if (!String.prototype.strip) String.prototype.strip = function() { return this.trim(); };
+    if (!String.prototype.startswith) String.prototype.startswith = function(s) { return this.startsWith(s); };
+    if (!String.prototype.endswith) String.prototype.endswith = function(s) { return this.endsWith(s); };
+    if (!String.prototype.join) String.prototype.join = function(arr) { return Array.from(arr).join(this); };
+    function __pyIn(needle, haystack) {
+      if (typeof haystack === 'string') return haystack.includes(needle);
+      if (Array.isArray(haystack)) return haystack.includes(needle);
+      if (haystack instanceof Set || haystack instanceof Map) return haystack.has(needle);
+      if (haystack && typeof haystack === 'object') return needle in haystack;
+      return false;
+    }
+    function __pyIdx(target, idx) {
+      if (typeof target === 'string' || Array.isArray(target)) {
+        return idx < 0 ? target[target.length + idx] : target[idx];
+      }
+      return target?.[idx];
+    }
+    function __pySlice(target, start, end) {
+      return target.slice(start === null ? 0 : start, end === null ? undefined : end);
+    }
+    function type(v) {
+      if (v === null || v === undefined) return "<class 'NoneType'>";
+      if (typeof v === 'boolean') return "<class 'bool'>";
+      if (typeof v === 'number') return Number.isInteger(v) ? "<class 'int'>" : "<class 'float'>";
+      if (typeof v === 'string') return "<class 'str'>";
+      if (Array.isArray(v)) return "<class 'list'>";
+      if (v instanceof Set) return "<class 'set'>";
+      if (typeof v === 'function') return "<class 'function'>";
+      return "<class 'dict'>";
+    }
+    function int(v) {
+      if (typeof v === 'boolean') return v ? 1 : 0;
+      const n = typeof v === 'number' ? Math.trunc(v) : parseInt(String(v).trim(), 10);
+      if (Number.isNaN(n)) throw new Error("ValueError: invalid literal for int(): '" + v + "'");
+      return n;
+    }
+    function float(v) {
+      if (typeof v === 'boolean') return v ? 1.0 : 0.0;
+      const n = Number(v);
+      if (Number.isNaN(n)) throw new Error("ValueError: could not convert string to float: '" + v + "'");
+      return n;
+    }
+    function str(v) {
+      if (v === true) return 'True';
+      if (v === false) return 'False';
+      if (v === null || v === undefined) return 'None';
+      if (Array.isArray(v)) return JSON.stringify(v);
+      return String(v);
+    }
+    function bool(v) {
+      if (Array.isArray(v)) return v.length > 0;
+      if (v && typeof v === 'object' && v.constructor === Object) return Object.keys(v).length > 0;
+      return Boolean(v);
+    }
+    function len(v) {
+      if (typeof v === 'string' || Array.isArray(v)) return v.length;
+      if (v instanceof Set || v instanceof Map) return v.size;
+      if (v && typeof v === 'object') return Object.keys(v).length;
+      throw new Error("TypeError: object of type '" + typeof v + "' has no len()");
+    }
+    function range(start, stop, step) {
+      const a = step === undefined ? 1 : step;
+      if (a === 0) throw new Error('ValueError: range() arg 3 must not be zero');
+      const s = stop === undefined ? 0 : start;
+      const e = stop === undefined ? start : stop;
+      const out = [];
+      if (a > 0) { for (let i = s; i < e; i += a) out.push(i); }
+      else { for (let i = s; i > e; i += a) out.push(i); }
+      return out;
+    }
+    function round(n, digits) {
+      if (!digits) return Math.round(n);
+      const factor = Math.pow(10, digits);
+      return Math.round(n * factor) / factor;
+    }
+    function abs(n) { return Math.abs(n); }
+    function pow(a, b) { return Math.pow(a, b); }
+    function min(...args) {
+      const items = args.length === 1 && Array.isArray(args[0]) ? args[0] : args;
+      return Math.min(...items);
+    }
+    function max(...args) {
+      const items = args.length === 1 && Array.isArray(args[0]) ? args[0] : args;
+      return Math.max(...items);
+    }
+    function sum(arr, start = 0) {
+      return (Array.isArray(arr) ? arr : []).reduce((acc, x) => acc + x, start);
+    }
+    function sorted(arr, reverse = false) {
+      const copy = [...(Array.isArray(arr) ? arr : Array.from(arr))];
+      copy.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+      return reverse ? copy.reverse() : copy;
+    }
+    function list(v) { return v === undefined ? [] : Array.from(v); }
+    function tuple(v) { return v === undefined ? [] : Array.from(v); }
+    function set(v) { return new Set(v); }
+    function dict(v) { return v ? { ...v } : {}; }
+    function enumerate(arr, start = 0) { return Array.from(arr).map((v, i) => [i + start, v]); }
+    function zip(...arrays) {
+      const minLen = Math.min(...arrays.map(a => a.length));
+      return Array.from({ length: minLen }, (_, i) => arrays.map(a => a[i]));
+    }
+    function reversed(arr) { return [...Array.from(arr)].reverse(); }
+    function any(arr) { return Array.from(arr).some(Boolean); }
+    function all(arr) { return Array.from(arr).every(Boolean); }
+    function isinstance(v, t) {
+      if (t === int) return typeof v === 'number' && Number.isInteger(v);
+      if (t === float) return typeof v === 'number';
+      if (t === str) return typeof v === 'string';
+      if (t === bool) return typeof v === 'boolean';
+      if (t === list) return Array.isArray(v);
+      if (t === dict) return Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+      return false;
+    }
+  `;
+
+  /**
+   * Transform a Python code line while preserving string literals untouched.
+   */
+  private static transformPythonLine(rawTrimmed: string): string {
+    const tokens: string[] = [];
+    const masked = rawTrimmed.replace(/(f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*')/g, (match) => {
+      let replacement = match;
+      if (match.startsWith('f"') || match.startsWith("f'")) {
+        const inner = match.slice(2, -1).replace(/\{/g, '${');
+        replacement = '`' + inner + '`';
+      }
+      const placeholder = `__PY_STR_${tokens.length}__`;
+      tokens.push(replacement);
+      return placeholder;
+    });
+
+    // Strip inline Python comment (# ...) outside strings
+    const noComment = masked.replace(/#.*$/, '').trimEnd();
+
+    let converted = noComment
+      .replace(/\bprint\s*\(/g, 'customConsole.log(')
+      .replace(/\bTrue\b/g, 'true')
+      .replace(/\bFalse\b/g, 'false')
+      .replace(/\bNone\b/g, 'null')
+      .replace(/\bis\s+not\b/g, '!==')
+      .replace(/\bis\b/g, '===')
+      .replace(/\band\b/g, '&&')
+      .replace(/\bor\b/g, '||')
+      .replace(/\bnot\s+/g, '!')
+      .replace(/([a-zA-Z0-9_.)\]]+)\s*\/\/\s*([a-zA-Z0-9_.(\-]+)\b/g, 'Math.floor(($1) / ($2))')
+      .replace(/([a-zA-Z_][a-zA-Z0-9_]*)\[(-?\d*):(-?\d*)\]/g, (_, arr, s, e) => `__pySlice(${arr}, ${s === '' ? 'null' : s}, ${e === '' ? 'null' : e})`)
+      .replace(/([a-zA-Z_][a-zA-Z0-9_]*)\[(-\d+)\]/g, '__pyIdx($1, $2)');
+
+    if (!/^for\s+/.test(converted)) {
+      converted = converted
+        .replace(/([a-zA-Z0-9_.]+)\s+not\s+in\s+([a-zA-Z0-9_.]+)/g, '!__pyIn($1, $2)')
+        .replace(/([a-zA-Z0-9_.]+)\s+in\s+([a-zA-Z0-9_.]+)/g, '__pyIn($1, $2)');
+    }
+
+    tokens.forEach((strToken, i) => {
+      converted = converted.replace(`__PY_STR_${i}__`, () => strToken);
+    });
+    return converted;
+  }
+
   /**
    * Safe lightweight Python interpreter for key constructs, functions, loops, lists, dicts
    */
   private static async executePython(code: string, startTime: number): Promise<ExecutionResult> {
-    const logs: ConsoleOutputMessage[] = [];
     try {
       const lines = code.split('\n');
       const jsLines: string[] = [];
       const indentStack: number[] = [0];
+      const declaredVars = new Set<string>();
 
-      for (let line of lines) {
+      for (const line of lines) {
         const trimmed = line.trim();
         if (!trimmed) {
           jsLines.push('');
@@ -175,16 +340,7 @@ export class CodeExecutor {
           jsLines.push(' '.repeat(indentStack[indentStack.length - 1]) + '}');
         }
 
-        let converted = trimmed
-          .replace(/\bprint\s*\((.*?)\)/g, 'customConsole.log($1)')
-          .replace(/\bTrue\b/g, 'true')
-          .replace(/\bFalse\b/g, 'false')
-          .replace(/\bNone\b/g, 'null')
-          .replace(/\blen\s*\((.*?)\)/g, '($1).length')
-          .replace(/\brange\s*\((.*?)\)/g, 'Array.from({length: $1}, (_, i) => i)');
-
-        converted = converted.replace(/f"(.*?)"/g, (_, p1) => '`' + p1.replace(/\{/g, '${') + '`');
-        converted = converted.replace(/f\x27(.*?)\x27/g, (_, p1) => '`' + p1.replace(/\{/g, '${') + '`');
+        let converted = this.transformPythonLine(trimmed);
 
         if (converted.match(/^if\s+(.*?):$/)) {
           converted = converted.replace(/^if\s+(.*?):$/, 'if ($1) {');
@@ -199,9 +355,16 @@ export class CodeExecutor {
           converted = converted.replace(/^while\s+(.*?):$/, 'while ($1) {');
           indentStack.push(indent + 4);
         } else if (converted.match(/^for\s+([a-zA-Z0-9_]+)\s+in\s+(.*?):$/)) {
+          const m = converted.match(/^for\s+([a-zA-Z0-9_]+)\s+in\s+(.*?):$/);
+          if (m) declaredVars.add(m[1]);
           converted = converted.replace(/^for\s+([a-zA-Z0-9_]+)\s+in\s+(.*?):$/, 'for (const $1 of $2) {');
           indentStack.push(indent + 4);
         } else if (converted.match(/^def\s+([a-zA-Z0-9_]+)\s*\((.*?)\):$/)) {
+          const m = converted.match(/^def\s+([a-zA-Z0-9_]+)\s*\((.*?)\):$/);
+          if (m) {
+            declaredVars.add(m[1]);
+            m[2].split(',').map((p) => p.trim().split('=')[0].trim()).filter(Boolean).forEach((p) => declaredVars.add(p));
+          }
           converted = converted.replace(/^def\s+([a-zA-Z0-9_]+)\s*\((.*?)\):$/, 'function $1($2) {');
           indentStack.push(indent + 4);
         } else if (converted.match(/^class\s+([a-zA-Z0-9_]+)(?:\((.*?)\))?:$/)) {
@@ -216,15 +379,22 @@ export class CodeExecutor {
         } else if (converted === 'finally:') {
           converted = 'finally {';
           indentStack.push(indent + 4);
-        } else if (
-          converted.match(/^[a-zA-Z0-9_]+\s*=\s*.+/) &&
-          !converted.startsWith('let ') &&
-          !converted.startsWith('const ') &&
-          !converted.startsWith('var ')
-        ) {
-          converted = 'let ' + converted + ';';
         } else {
-          if (!converted.endsWith(';') && !converted.endsWith('{') && !converted.endsWith('}')) {
+          const assignMatch = converted.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*(.+)$/);
+          if (
+            assignMatch &&
+            !converted.startsWith('let ') &&
+            !converted.startsWith('const ') &&
+            !converted.startsWith('var ')
+          ) {
+            const varName = assignMatch[1];
+            if (!declaredVars.has(varName)) {
+              declaredVars.add(varName);
+              converted = 'let ' + converted + ';';
+            } else {
+              converted = converted + ';';
+            }
+          } else if (!converted.endsWith(';') && !converted.endsWith('{') && !converted.endsWith('}')) {
             converted = converted + ';';
           }
         }
@@ -238,14 +408,7 @@ export class CodeExecutor {
       }
 
       const runnableJs = jsLines.join('\n');
-      const pythonHelpers = `
-        if (!Array.prototype.append) Array.prototype.append = function(x) { this.push(x); };
-        if (!String.prototype.lower) String.prototype.lower = function() { return this.toLowerCase(); };
-        if (!String.prototype.upper) String.prototype.upper = function() { return this.toUpperCase(); };
-        if (!String.prototype.strip) String.prototype.strip = function() { return this.trim(); };
-      `;
-
-      const workerResult = await this.runInSandboxedWorker(pythonHelpers + '\n' + runnableJs, 4000);
+      const workerResult = await this.runInSandboxedWorker(CodeExecutor.PYTHON_RUNTIME_HELPERS + '\n' + runnableJs, 4000);
       const duration = Math.round(performance.now() - startTime);
 
       return {
