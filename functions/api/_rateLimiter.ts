@@ -154,22 +154,31 @@ export function checkRateLimit(request: Request, config: RateLimitConfig): RateL
 }
 
 /**
+ * Strict CORS Origin check:
+ * Only allows the exact production origin and local dev http://localhost:<port> / http://127.0.0.1:<port>.
+ */
+export function isAllowedCorsOrigin(origin: string | null): boolean {
+  if (!origin) return false;
+  if (origin === 'https://devforge-65f.pages.dev') return true;
+  if (/^http:\/\/localhost(:\d{1,5})?$/.test(origin)) return true;
+  if (/^http:\/\/127\.0\.0\.1(:\d{1,5})?$/.test(origin)) return true;
+  return false;
+}
+
+/**
  * Generates CORS headers compliant with W3C Fetch specification.
- * Eliminates invalid wildcard '*' + credentials 'true' combination.
+ * Only reflects exact allowlisted origins and never combines wildcard '*' with credentials.
  */
 export function getCorsHeaders(request?: Request): Record<string, string> {
   const origin = request ? request.headers.get('Origin') : null;
-  const isAllowedOrigin = origin && (
-    origin.endsWith('.pages.dev') ||
-    origin.includes('localhost') ||
-    origin.includes('127.0.0.1')
-  );
+  const allowed = isAllowedCorsOrigin(origin);
 
   return {
-    'Access-Control-Allow-Origin': isAllowedOrigin ? origin! : '*',
+    'Access-Control-Allow-Origin': allowed && origin ? origin : 'https://devforge-65f.pages.dev',
     'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-    ...(isAllowedOrigin ? { 'Access-Control-Allow-Credentials': 'true' } : {}),
+    ...(allowed ? { 'Access-Control-Allow-Credentials': 'true' } : {}),
+    'Vary': 'Origin',
     'Cache-Control': 'no-cache, no-store, must-revalidate',
   };
 }

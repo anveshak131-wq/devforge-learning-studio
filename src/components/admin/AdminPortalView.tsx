@@ -219,15 +219,25 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     return true;
   });
 
-  // Load selected lesson into form
+  // Load selected lesson into form (hydrating full server content for paid lessons)
   useEffect(() => {
-    const found = currentTrack.lessons.find(l => l.id === selectedLessonId);
-    if (found) {
-      setFormData(JSON.parse(JSON.stringify(found)));
-    } else if (filteredLessons.length > 0) {
-      setSelectedLessonId(filteredLessons[0].id);
-      setFormData(JSON.parse(JSON.stringify(filteredLessons[0])));
+    let active = true;
+    const found = currentTrack.lessons.find(l => l.id === selectedLessonId) || filteredLessons[0];
+    if (!found) return;
+    if (found.id !== selectedLessonId) {
+      setSelectedLessonId(found.id);
     }
+    setFormData(JSON.parse(JSON.stringify(found)));
+    if (found.requiresServerContent || !found.explanationMarkdown) {
+      CourseStorageService.fetchFullLesson(currentTrack.id, found.id).then(res => {
+        if (active && res.success && res.lesson) {
+          setFormData(JSON.parse(JSON.stringify(res.lesson)));
+        }
+      });
+    }
+    return () => {
+      active = false;
+    };
   }, [selectedLessonId, selectedTrackId]);
 
   // Handle Save

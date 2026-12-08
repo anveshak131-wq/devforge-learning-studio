@@ -340,99 +340,33 @@ export class AuthService {
   }
 
   /**
-   * Parse a Google JWT credential client-side (safe fallback)
-   */
-  private static parseJwt(token: string): any {
-    try {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(
-        atob(base64)
-          .split('')
-          .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
-      );
-      return JSON.parse(jsonPayload);
-    } catch {
-      return null;
-    }
-  }
-
-  /**
-   * Log in or Register via Google OAuth ID token
+   * Log in or Register via Google OAuth ID token (strictly verified on server)
    */
   static async loginWithGoogle(credential: string): Promise<{ success: boolean; user?: User; error?: string }> {
     try {
-      // 1. Try serverless Cloudflare Pages endpoint first
-      try {
-        const res = await fetch('/api/auth/google', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ credential }),
-        });
+      const res = await fetch('/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ credential }),
+      });
 
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.user) {
-            const user: User = data.user;
-            localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-            // Also sync in local users map
-            const users = this.getUsers();
-            users[user.email] = { user, passwordHash: 'google_oauth_managed' };
-            this.saveUsers(users);
-            return { success: true, user };
-          }
-        }
-      } catch (networkErr) {
-        console.warn('Backend /api/auth/google unreachable or in local dev preview, falling back to client JWT parser:', networkErr);
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.success && data.user) {
+        const user: User = data.user;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+        const users = this.getUsers();
+        users[user.email] = { user, passwordHash: 'google_oauth_managed' };
+        this.saveUsers(users);
+        return { success: true, user };
       }
 
-      // 2. Client-side fallback if /api/auth/google is not available (e.g. pure local Vite preview)
-      const payload = this.parseJwt(credential);
-      if (!payload || !payload.email) {
-        return { success: false, error: 'Could not decode Google token' };
-      }
-
-      const cleanEmail = payload.email.trim().toLowerCase();
-      const cleanName = payload.name || cleanEmail.split('@')[0];
-      const avatarUrl = payload.picture || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(cleanName)}`;
-
-      const users = this.getUsers();
-      let user: User;
-
-      const isSuperAdminEmail = SUPERADMIN_EMAILS.includes(cleanEmail as any);
-
-      if (users[cleanEmail]) {
-        user = {
-          ...users[cleanEmail].user,
-          fullName: cleanName,
-          avatarUrl,
-          googleId: payload.sub,
-          role: isSuperAdminEmail ? 'admin' : (users[cleanEmail].user.role || 'student'),
-          provider: 'google',
-        };
-      } else {
-        user = {
-          id: 'usr_g_' + (payload.sub ? payload.sub.slice(-8) : Math.random().toString(36).substring(2, 8)),
-          googleId: payload.sub,
-          email: cleanEmail,
-          fullName: cleanName,
-          role: isSuperAdminEmail ? 'admin' : 'student',
-          avatarUrl,
-          createdAt: new Date().toISOString(),
-          earnedCertificateIds: [],
-          purchasedCourses: isSuperAdminEmail ? ['all'] : [],
-          provider: 'google',
-        };
-      }
-
-      users[cleanEmail] = { user, passwordHash: 'google_oauth_managed' };
-      this.saveUsers(users);
-      localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-      return { success: true, user };
+      return {
+        success: false,
+        error: data.error || 'Server rejected Google authentication token.',
+      };
     } catch (err: any) {
-      return { success: false, error: err?.message || 'Google sign-in failed' };
+      return { success: false, error: err?.message || 'Unable to verify Google sign-in with server.' };
     }
   }
 
@@ -470,13 +404,13 @@ export class AuthService {
   /**
    * Exchange GitHub code for session user
    */
-  static async exchangeGitHubCode(code: string): Promise<{ success: boolean; user?: User; error?: string }> {
+  static async exchangeGitHubCode(code: string, state?: string): Promise<{ success: boolean; user?: User; error?: string }> {
     try {
       const res = await fetch('/api/auth/github', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ code }),
+        body: JSON.stringify({ code, state }),
       });
 
       if (res.ok) {

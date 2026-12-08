@@ -127,7 +127,9 @@ export function App() {
   // Check if direct URL requested viewing a specific payment receipt
   useEffect(() => {
     if (initialRoute.view === 'receipt' && initialRoute.payload?.receiptId) {
-      fetch(`/api/payment/receipt?id=${encodeURIComponent(initialRoute.payload.receiptId)}`)
+      fetch(`/api/payment/receipt?id=${encodeURIComponent(initialRoute.payload.receiptId)}`, {
+        credentials: 'include',
+      })
         .then(r => r.json())
         .then(data => {
           if (data.success && data.receipt) {

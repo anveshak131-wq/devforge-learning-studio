@@ -40,6 +40,7 @@ import { ProgressStorage } from '../../services/progressStorage';
 import { YouTubePlayer } from '../video/YouTubePlayer';
 import { LectureMediaViewer } from '../media/LectureMediaViewer';
 import { AuthService } from '../../services/authService';
+import { CourseStorageService } from '../../services/courseStorageService';
 import { getLessonMediaStatus } from '../../utils/slides';
 
 interface LessonWorkspaceProps {
@@ -57,7 +58,7 @@ interface LessonWorkspaceProps {
 
 export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
   track,
-  lesson,
+  lesson: propLesson,
   onNavigateLesson,
   onBackToTracks,
   userStats,
@@ -67,6 +68,49 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
   currentUser = null,
   onOpenAuth = () => {}
 }) => {
+  const [hydratedLesson, setHydratedLesson] = useState<Lesson | null>(null);
+  const [loadingLessonContent, setLoadingLessonContent] = useState(false);
+  const [serverAccessDenied, setServerAccessDenied] = useState(false);
+  const [coursePurchased, setCoursePurchased] = useState(() => PaymentService.isCoursePurchased(track.id, currentUser));
+
+  useEffect(() => {
+    setCoursePurchased(PaymentService.isCoursePurchased(track.id, currentUser));
+  }, [track.id, currentUser]);
+
+  const lesson = hydratedLesson && hydratedLesson.id === propLesson.id ? hydratedLesson : propLesson;
+  const currentIndex = track.lessons.findIndex(l => l.id === propLesson.id);
+  const isFreePreview = currentIndex < 3;
+  const isLocked = (!isFreePreview && !coursePurchased) || serverAccessDenied;
+
+  // Hydrate paid lesson content from authenticated server endpoint
+  useEffect(() => {
+    let active = true;
+    setServerAccessDenied(false);
+
+    if (!propLesson.requiresServerContent || isFreePreview || !coursePurchased) {
+      setHydratedLesson(null);
+      setLoadingLessonContent(false);
+      return;
+    }
+
+    setLoadingLessonContent(true);
+    CourseStorageService.fetchFullLesson(track.id, propLesson.id).then(res => {
+      if (!active) return;
+      setLoadingLessonContent(false);
+      if (res.success && res.lesson) {
+        setHydratedLesson(res.lesson);
+        setServerAccessDenied(false);
+      } else if (res.requiresAuth || res.requiresPurchase) {
+        setHydratedLesson(null);
+        setServerAccessDenied(true);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [track.id, propLesson.id, propLesson.requiresServerContent, isFreePreview, coursePurchased]);
+
   // Course Outline Sidebar Drawer state
   const [isOutlineOpen, setIsOutlineOpen] = useState(false);
   const [drawerSearch, setDrawerSearch] = useState('');
@@ -166,7 +210,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
     };
   }, [lesson.id, lesson.language, lesson.initSqlSchema]);
 
-  // When lesson changes, reset state
+  // When lesson or server-hydrated content changes, reset editor/SQL state
   useEffect(() => {
     setCode(getInitialEditorCode(lesson));
     setExecutionResult(null);
@@ -183,7 +227,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
         }
       }).catch(console.error);
     }
-  }, [lesson.id]);
+  }, [lesson.id, hydratedLesson?.id]);
 
   const handleCodeChange = (newCode: string) => {
     setCode(newCode);
@@ -284,15 +328,6 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
     }
   };
 
-  const [coursePurchased, setCoursePurchased] = useState(() => PaymentService.isCoursePurchased(track.id, currentUser));
-
-  useEffect(() => {
-    setCoursePurchased(PaymentService.isCoursePurchased(track.id, currentUser));
-  }, [track.id, currentUser]);
-
-  const currentIndex = track.lessons.findIndex(l => l.id === lesson.id);
-  const isFreePreview = currentIndex < 3;
-  const isLocked = !isFreePreview && !coursePurchased;
   const nextLesson = track.lessons[currentIndex + 1];
   const prevLesson = track.lessons[currentIndex - 1];
   const isCompleted = userStats.completedLessonIds.includes(lesson.id);
@@ -622,8 +657,15 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
           lessonIndex={currentIndex}
           currentUser={currentUser || null}
           onOpenAuth={onOpenAuth}
-          onCourseUnlocked={() => setCoursePurchased(true)}
+          onCourseUnlocked={() => {
+            setServerAccessDenied(false);
+            setCoursePurchased(true);
+          }}
         />
+      ) : loadingLessonContent && lesson.requiresServerContent ? (
+        <div className="flex-1 flex items-center justify-center bg-slate-950 text-slate-400 text-xs font-mono">
+          Verifying enrollment & loading lesson workspace...
+        </div>
       ) : (
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
         {/* ========================================================= */}

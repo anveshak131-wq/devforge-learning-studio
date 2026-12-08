@@ -1,3 +1,4 @@
+import { extractSessionToken } from '../_auth';
 import { getCorsHeaders } from '../_rateLimiter';
 
 interface Env {
@@ -27,25 +28,14 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   try {
     const { request, env } = context;
 
-    // Extract session token from cookie or Authorization header
-    let token: string | null = null;
-    const cookieHeader = request.headers.get('Cookie') || '';
-    const cookieMatch = cookieHeader.match(/df_session=([^;]+)/);
-    if (cookieMatch) {
-      token = cookieMatch[1];
-    } else {
-      const authHeader = request.headers.get('Authorization') || '';
-      if (authHeader.startsWith('Bearer ')) {
-        token = authHeader.substring(7).trim();
-      }
-    }
-
+    const token = extractSessionToken(request);
     if (token && env && env.DEVFORGE_KV) {
       await env.DEVFORGE_KV.delete(`session:${token}`).catch(() => {});
     }
 
-    // Clear HttpOnly cookie
-    const clearCookieHeader = 'df_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0';
+    const isProd = !request.url.includes('localhost') && !request.url.includes('127.0.0.1');
+    const clearCookieHeader =
+      'df_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' + (isProd ? '; Secure' : '');
 
     return JSON_RESPONSE(
       { success: true, message: 'Logged out successfully' },
@@ -54,6 +44,6 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       request
     );
   } catch (err: any) {
-    return JSON_RESPONSE({ success: false, error: err?.message }, 500, {}, context.request);
+    return JSON_RESPONSE({ success: false, error: err?.message }, 500, {}, context?.request);
   }
 };

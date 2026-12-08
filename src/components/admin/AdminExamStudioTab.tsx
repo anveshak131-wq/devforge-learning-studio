@@ -33,8 +33,6 @@ import {
   CheckCheck
 } from 'lucide-react';
 import { QuizQuestion, TrackExamStatus } from '../../types/quiz';
-import { PYTHON_EXAM_BANK } from '../../data/quizzes/examBankPython';
-import { SQL_EXAM_BANK } from '../../data/quizzes/examBankSql';
 import { ExamEngine } from '../../services/examEngine';
 import { StudentCRMService } from '../../services/studentCRMService';
 
@@ -60,9 +58,43 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
   // Track Selector: 'python' | 'sql'
   const [selectedTrack, setSelectedTrack] = useState<'python' | 'sql'>('python');
 
-  // Local mutable question pools (allows live admin edits)
-  const [pythonPool, setPythonPool] = useState<QuizQuestion[]>(() => [...PYTHON_EXAM_BANK]);
-  const [sqlPool, setSqlPool] = useState<QuizQuestion[]>(() => [...SQL_EXAM_BANK]);
+  // Server-loaded question pools (strictly admin-only via /api/admin/exam-bank)
+  const [pythonPool, setPythonPool] = useState<QuizQuestion[]>([]);
+  const [sqlPool, setSqlPool] = useState<QuizQuestion[]>([]);
+  const [loadingBank, setLoadingBank] = useState<boolean>(true);
+  const [bankError, setBankError] = useState<string | null>(null);
+  const [savingQuestion, setSavingQuestion] = useState<boolean>(false);
+
+  React.useEffect(() => {
+    let active = true;
+    async function loadAdminExamBank() {
+      setLoadingBank(true);
+      setBankError(null);
+      try {
+        const res = await fetch('/api/admin/exam-bank?track=all', {
+          method: 'GET',
+          credentials: 'include',
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!active) return;
+        if (!res.ok || !data.success) {
+          setBankError(data.error || 'Failed to load admin question bank.');
+          setLoadingBank(false);
+          return;
+        }
+        setPythonPool(Array.isArray(data.python) ? data.python : []);
+        setSqlPool(Array.isArray(data.sql) ? data.sql : []);
+      } catch (err: any) {
+        if (active) setBankError(err?.message || 'Network error loading question bank.');
+      } finally {
+        if (active) setLoadingBank(false);
+      }
+    }
+    loadAdminExamBank();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // Filters for question bank
   const [searchQuery, setSearchQuery] = useState('');
@@ -160,28 +192,77 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
     }));
   };
 
-  // Save question edit
-  const handleSaveQuestion = (updated: QuizQuestion) => {
-    if (selectedTrack === 'python') {
-      if (isCreatingNew) {
-        setPythonPool((prev) => [updated, ...prev]);
-        onShowToast(`Added question #${updated.id} to Python bank`, 'success');
-      } else {
-        setPythonPool((prev) => prev.map((q) => (q.id === updated.id ? updated : q)));
-        onShowToast(`Updated question #${updated.id}`, 'success');
+  // Save question edit or creation to Cloudflare KV via Admin API
+  const handleSaveQuestion = async (updated: QuizQuestion) => {
+    setSavingQuestion(true);
+    try {
+      const res = await fetch('/api/admin/exam-bank', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          action: isCreatingNew ? 'add' : 'update',
+          trackId: selectedTrack,
+          question: updated,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        onShowToast(data.error || 'Failed to save question.', 'error');
+        return;
       }
-    } else {
-      if (isCreatingNew) {
-        setSqlPool((prev) => [updated, ...prev]);
-        onShowToast(`Added question #${updated.id} to SQL bank`, 'success');
-      } else {
-        setSqlPool((prev) => prev.map((q) => (q.id === updated.id ? updated : q)));
-        onShowToast(`Updated question #${updated.id}`, 'success');
-      }
-    }
 
-    setEditingQuestion(null);
-    setIsCreatingNew(false);
+      if (selectedTrack === 'python') {
+        setPythonPool(Array.isArray(data.questions) ? data.questions : pythonPool);
+      } else {
+        setSqlPool(Array.isArray(data.questions) ? data.questions : sqlPool);
+      }
+      onShowToast(
+        data.message ||
+          (isCreatingNew
+            ? `Added question #${updated.id} to ${selectedTrack.toUpperCase()} bank`
+            : `Updated question #${updated.id}`),
+        'success'
+      );
+      setEditingQuestion(null);
+      setIsCreatingNew(false);
+    } catch (err: any) {
+      onShowToast(err?.message || 'Network error saving question.', 'error');
+    } finally {
+      setSavingQuestion(false);
+    }
+  };
+
+  // Delete question from Cloudflare KV via Admin API
+  const handleDeleteQuestion = async (questionId: string) => {
+    if (!confirm(`Delete question "${questionId}" from the ${selectedTrack.toUpperCase()} exam bank?`)) {
+      return;
+    }
+    try {
+      const res = await fetch('/api/admin/exam-bank', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          action: 'delete',
+          trackId: selectedTrack,
+          questionId,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        onShowToast(data.error || 'Failed to delete question.', 'error');
+        return;
+      }
+      if (selectedTrack === 'python') {
+        setPythonPool(Array.isArray(data.questions) ? data.questions : pythonPool);
+      } else {
+        setSqlPool(Array.isArray(data.questions) ? data.questions : sqlPool);
+      }
+      onShowToast(data.message || `Deleted question ${questionId}.`, 'info');
+    } catch (err: any) {
+      onShowToast(err?.message || 'Network error deleting question.', 'error');
+    }
   };
 
   // Export full Master Answer Key
@@ -252,14 +333,33 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
     }, 1200);
   };
 
-  const handleAcceptAiQuestion = (q: QuizQuestion) => {
-    if (selectedTrack === 'python') {
-      setPythonPool((prev) => [q, ...prev]);
-    } else {
-      setSqlPool((prev) => [q, ...prev]);
+  const handleAcceptAiQuestion = async (q: QuizQuestion) => {
+    try {
+      const res = await fetch('/api/admin/exam-bank', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          action: 'add',
+          trackId: selectedTrack,
+          question: q,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success) {
+        onShowToast(data.error || 'Failed to persist generated question.', 'error');
+        return;
+      }
+      if (selectedTrack === 'python') {
+        setPythonPool(Array.isArray(data.questions) ? data.questions : [q, ...pythonPool]);
+      } else {
+        setSqlPool(Array.isArray(data.questions) ? data.questions : [q, ...sqlPool]);
+      }
+      setGeneratedDrafts((prev) => prev.filter((item) => item.id !== q.id));
+      onShowToast(`Inserted question #${q.id} into live ${selectedTrack.toUpperCase()} bank!`, 'success');
+    } catch (err: any) {
+      onShowToast(err?.message || 'Network error inserting question.', 'error');
     }
-    setGeneratedDrafts((prev) => prev.filter((item) => item.id !== q.id));
-    onShowToast(`Inserted question #${q.id} into ${selectedTrack.toUpperCase()} bank!`, 'success');
   };
 
   // -------------------------------------------------------------
@@ -480,13 +580,25 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
 
           {/* Question List */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
+            {loadingBank && (
+              <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 text-center text-xs text-slate-400">
+                Loading admin-only question bank from Cloudflare KV...
+              </div>
+            )}
+
+            {bankError && !loadingBank && (
+              <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                {bankError}
+              </div>
+            )}
+
             <div className="flex items-center justify-between text-xs text-slate-400 px-1">
               <span>
                 Showing <strong className="text-white">{filteredQuestions.length}</strong> of{' '}
                 <strong className="text-white">{currentPool.length}</strong> questions in bank
               </span>
               <span className="text-[11px] font-mono text-emerald-400">
-                ✅ Correct Answers Revealed for Admins
+                ✅ Correct Answers Revealed for Admins Only (Server-Gated)
               </span>
             </div>
 
@@ -519,16 +631,25 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
                       </span>
                     </div>
 
-                    <button
-                      onClick={() => {
-                        setEditingQuestion({ ...q });
-                        setIsCreatingNew(false);
-                      }}
-                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700"
-                    >
-                      <Edit3 className="w-3.5 h-3.5 text-indigo-400" />
-                      <span>Edit</span>
-                    </button>
+                    <div className="flex items-center space-x-2">
+                      <button
+                        onClick={() => {
+                          setEditingQuestion({ ...q });
+                          setIsCreatingNew(false);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center space-x-1.5 transition border border-slate-700"
+                      >
+                        <Edit3 className="w-3.5 h-3.5 text-indigo-400" />
+                        <span>Edit</span>
+                      </button>
+                      <button
+                        onClick={() => handleDeleteQuestion(q.id)}
+                        className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 text-xs font-semibold flex items-center space-x-1 transition border border-slate-700"
+                        title="Delete question"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
 
                   <h4 className="text-sm sm:text-base font-semibold text-white leading-relaxed">
@@ -1230,9 +1351,10 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
               </button>
               <button
                 onClick={() => handleSaveQuestion(editingQuestion)}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold"
+                disabled={savingQuestion}
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold"
               >
-                Save Question
+                {savingQuestion ? 'Saving...' : 'Save Question'}
               </button>
             </div>
           </div>

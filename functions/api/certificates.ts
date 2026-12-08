@@ -1,4 +1,5 @@
-import { Env, DEFAULT_SUPERADMIN_EMAILS } from './_auth';
+import { Env, getAuthenticatedSession, saveCanonicalUser } from './_auth';
+import { isValidExamTrack, loadServerExamStatus, signWithHmacSha256 } from './_examBank';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from './_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -34,7 +35,8 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     if (!rateLimit.allowed) {
       return createRateLimitResponse(
         rateLimit,
-        'Rate limit exceeded: too many certificate verification requests. Please wait a moment before trying again.'
+        'Rate limit exceeded: too many certificate verification requests. Please wait a moment before trying again.',
+        request
       );
     }
 
@@ -42,7 +44,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       return JSON_RESPONSE({
         success: false,
         error: 'DEVFORGE_KV binding is missing or unavailable.',
-      }, 500);
+      }, 500, request);
     }
 
     const url = new URL(request.url);
@@ -52,7 +54,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       return JSON_RESPONSE({
         success: false,
         error: 'Credential ID parameter is required (e.g. ?id=DF-PY-2026-X8K2).',
-      }, 400);
+      }, 400, request);
     }
 
     const cleanId = rawId.trim();
@@ -62,7 +64,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       return JSON_RESPONSE({
         success: false,
         error: 'Invalid credential ID format. Credential IDs must match /^[A-Za-z0-9_-]{3,64}$/ (between 3 and 64 alphanumeric characters, underscores, or hyphens).',
-      }, 400);
+      }, 400, request);
     }
 
     // Look up by exact key or uppercase credential key
@@ -76,7 +78,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       return JSON_RESPONSE({
         success: false,
         error: `Credential "${cleanId}" not found in DevForge verification registry.`,
-      }, 404);
+      }, 404, request);
     }
 
     return JSON_RESPONSE({
@@ -84,12 +86,12 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       certificate,
       verifiedAt: new Date().toISOString(),
       issuer: 'DevForge Academy of Software Engineering',
-    });
+    }, 200, request);
   } catch (err: any) {
     return JSON_RESPONSE({
       success: false,
       error: 'Failed to verify credential: ' + (err?.message || 'Internal error'),
-    }, 500);
+    }, 500, context?.request);
   }
 };
 
@@ -112,7 +114,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     if (!rateLimit.allowed) {
       return createRateLimitResponse(
         rateLimit,
-        'Certificate issuance rate limit exceeded. You may only issue up to 5 certificates per 10 minutes.'
+        'Certificate issuance rate limit exceeded. You may only issue up to 5 certificates per 10 minutes.',
+        request
       );
     }
 
@@ -120,57 +123,32 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       return JSON_RESPONSE({
         success: false,
         error: 'DEVFORGE_KV binding is missing or unavailable.',
-      }, 500);
+      }, 500, request);
     }
 
-    // 1. Authenticate caller session from Cookie or Bearer header
-    let sessionToken: string | null = null;
-    const cookieHeader = request.headers.get('Cookie') || '';
-    const cookieMatch = cookieHeader.match(/df_session=([^;]+)/);
-    if (cookieMatch) {
-      sessionToken = cookieMatch[1];
-    } else {
-      const authHeader = request.headers.get('Authorization') || '';
-      if (authHeader.startsWith('Bearer ')) {
-        sessionToken = authHeader.substring(7).trim();
-      }
-    }
-
-    if (!sessionToken) {
+    // 1. Authenticate caller session from canonical KV store
+    const session = await getAuthenticatedSession(request, env);
+    if (!session.authenticated || !session.user || !session.token) {
       return JSON_RESPONSE({
         success: false,
-        error: 'Authentication required. Please sign in to issue and register credentials.',
-      }, 401);
+        error: session.error || 'Authentication required. Please sign in to issue and register credentials.',
+      }, 401, request);
     }
 
-    const sessionUser = await env.DEVFORGE_KV.get(`session:${sessionToken}`, { type: 'json' }).catch(() => null);
-    if (!sessionUser || !sessionUser.id) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'Session invalid or expired. Please sign in again.',
-      }, 401);
-    }
+    const sessionToken = session.token;
+    const sessionUser = session.user;
+    const isSuperAdmin = Boolean(session.isSuperAdmin);
 
     const body = await request.json().catch(() => null);
     if (!body) {
-      return JSON_RESPONSE({ success: false, error: 'Invalid JSON request payload.' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Invalid JSON request payload.' }, 400, request);
     }
-
-    const cleanSessionEmail = String(sessionUser.email || '').toLowerCase().trim();
-    
-    // Check against superadmin whitelist
-    const customAdmins = (await env.DEVFORGE_KV.get('devforge_admin_whitelist_v1', { type: 'json' }).catch(() => [])) || [];
-    const envAdmins = env.ADMIN_EMAILS ? env.ADMIN_EMAILS.split(',').map((e: string) => e.trim().toLowerCase()) : [];
-    const isSuperAdmin =
-      DEFAULT_SUPERADMIN_EMAILS.includes(cleanSessionEmail) ||
-      envAdmins.includes(cleanSessionEmail) ||
-      (Array.isArray(customAdmins) && customAdmins.map((e: string) => String(e).toLowerCase().trim()).includes(cleanSessionEmail));
 
     // 2. Action: Server-Side Authoritative Issuance (action: 'issue')
     if (body.action === 'issue') {
-      const { trackId, trackTitle, language, skillsVerified, examScore } = body;
+      const { trackId, trackTitle, language, skillsVerified } = body;
       if (!trackId || !trackTitle) {
-        return JSON_RESPONSE({ success: false, error: 'Missing trackId or trackTitle for certificate issuance.' }, 400);
+        return JSON_RESPONSE({ success: false, error: 'Missing trackId or trackTitle for certificate issuance.' }, 400, request);
       }
 
       const cleanTrackId = String(trackId).toLowerCase().trim();
@@ -188,16 +166,22 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         return JSON_RESPONSE({
           success: false,
           error: `Access denied: Enrollment or purchase is required to earn a verified certificate for track "${trackTitle}".`,
-        }, 403);
+        }, 403, request);
       }
 
-      // Enforce passing score requirement
-      const scoreNum = typeof examScore === 'number' ? Math.max(0, Math.min(100, Math.round(examScore))) : undefined;
-      if (scoreNum !== undefined && scoreNum < 70) {
-        return JSON_RESPONSE({
-          success: false,
-          error: `Graduation requirement not met: Verified exam score (${scoreNum}%) is below the minimum passing threshold (70%).`,
-        }, 400);
+      // Server-side Exam Score Verification for accredited tracks (Python & SQL)
+      let scoreNum: number | undefined = undefined;
+      if (isValidExamTrack(cleanTrackId)) {
+        const examStatus = await loadServerExamStatus(env, sessionUser, cleanTrackId);
+        if (!isSuperAdmin && (examStatus.bestScore === null || examStatus.bestScore < 70)) {
+          return JSON_RESPONSE({
+            success: false,
+            error: `Graduation requirement not met: Pass the proctored ${cleanTrackId.toUpperCase()} certification exam (70%+) before claiming this certificate.`,
+          }, 403, request);
+        }
+        if (examStatus.bestScore !== null) {
+          scoreNum = examStatus.bestScore;
+        }
       }
 
       // Compute grade server-side based on verified exam score
@@ -209,22 +193,21 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
       // Generate authoritative credential ID: DF-TR-YEAR-XXXX
       const langPrefix = cleanTrackId.substring(0, 2).toUpperCase();
-      const randomPart = Math.random().toString(36).substring(2, 8).toUpperCase();
+      const randomPart = crypto.randomUUID().replace(/-/g, '').substring(0, 6).toUpperCase();
       const year = new Date().getFullYear();
       const credentialId = `DF-${langPrefix}-${year}-${randomPart}`;
       const issuedAt = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-      // Generate server cryptographic signature
-      const hashData = `${credentialId}|${sessionUser.id}|${cleanTrackId}|${grade}|${issuedAt}`;
-      const encoder = new TextEncoder();
-      const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(hashData));
-      const hashHex = Array.from(new Uint8Array(hashBuffer))
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('')
-        .substring(0, 24);
+      // Generate server-side HMAC-SHA256 signature
+      const signingSecret =
+        env.CERT_SIGNING_SECRET ||
+        env.GITHUB_CLIENT_SECRET ||
+        'devforge_server_signing_secret';
+      const hashData = `${credentialId}|${sessionUser.id}|${cleanTrackId}|${scoreNum ?? 'PASS'}|${grade}|${issuedAt}`;
+      const hashHex = (await signWithHmacSha256(signingSecret, hashData)).substring(0, 24);
 
       const certificate = {
-        id: 'cert_' + Math.random().toString(36).substring(2, 10),
+        id: 'cert_' + crypto.randomUUID().replace(/-/g, '').substring(0, 8),
         credentialId,
         userId: sessionUser.id,
         userName: sessionUser.fullName || sessionUser.email.split('@')[0],
@@ -246,19 +229,13 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         env.DEVFORGE_KV.put(`certificate:${certificate.id}`, JSON.stringify(certificate)),
       ];
 
-      // Add to user's earned credentials
-      if (Array.isArray(sessionUser.earnedCertificateIds)) {
-        if (!sessionUser.earnedCertificateIds.includes(credentialId)) {
-          sessionUser.earnedCertificateIds.push(credentialId);
-          writes.push(
-            env.DEVFORGE_KV.put(`session:${sessionToken}`, JSON.stringify(sessionUser), {
-              expirationTtl: 60 * 60 * 24 * 30,
-            })
-          );
-          if (sessionUser.email) {
-            writes.push(env.DEVFORGE_KV.put(`user:email:${cleanSessionEmail}`, JSON.stringify(sessionUser)));
-          }
-        }
+      // Add to user's earned credentials on canonical KV record
+      sessionUser.earnedCertificateIds = Array.isArray(sessionUser.earnedCertificateIds)
+        ? sessionUser.earnedCertificateIds
+        : [];
+      if (!sessionUser.earnedCertificateIds.includes(credentialId)) {
+        sessionUser.earnedCertificateIds.push(credentialId);
+        writes.push(saveCanonicalUser(env, sessionUser, sessionToken));
       }
 
       await Promise.all(writes);
@@ -268,7 +245,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         credentialId,
         certificate,
         message: 'Graduation certificate officially verified, signed, and issued by DevForge.',
-      });
+      }, 200, request);
     }
 
     // 3. Action: Register / Sync existing certificate payload (SuperAdmin Only)
@@ -276,7 +253,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       return JSON_RESPONSE({
         success: false,
         error: 'Access denied: Direct certificate payload registration is deprecated and restricted to SuperAdmins. Please earn credentials through track examination (action: "issue").',
-      }, 403);
+      }, 403, request);
     }
 
     const cert = body?.certificate;
@@ -284,7 +261,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       return JSON_RESPONSE({
         success: false,
         error: 'Invalid certificate payload. Required fields: credentialId, trackTitle.',
-      }, 400);
+      }, 400, request);
     }
 
     const cleanCredId = String(cert.credentialId).trim().toUpperCase();
@@ -292,7 +269,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       return JSON_RESPONSE({
         success: false,
         error: 'Invalid credential ID format in payload. Credential IDs must match /^[A-Za-z0-9_-]{3,64}$/.',
-      }, 400);
+      }, 400, request);
     }
     const trackId = String(cert.trackId || '').toLowerCase().trim();
 
@@ -309,30 +286,27 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       return JSON_RESPONSE({
         success: false,
         error: `Access denied: Enrollment or purchase is required to register a certificate for track "${trackId}".`,
-      }, 403);
+      }, 403, request);
     }
 
     // Anti-Overwrite Protection: Check if this credential ID already exists in KV
     const existingCert = await env.DEVFORGE_KV.get(`certificate:${cleanCredId}`, { type: 'json' }).catch(() => null);
     if (existingCert) {
-      // If registered to a different user, strictly prohibit overwriting
       if (existingCert.userId !== sessionUser.id && !isSuperAdmin) {
         return JSON_RESPONSE({
           success: false,
           error: 'Security Alert: Credential ID already exists and is locked to another recipient. Overwriting is strictly prohibited.',
-        }, 403);
+        }, 403, request);
       }
 
-      // If already registered for this user, treat as immutable record
       return JSON_RESPONSE({
         success: true,
         credentialId: cleanCredId,
         certificate: existingCert,
         message: 'Certificate is already registered and verified.',
-      });
+      }, 200, request);
     }
 
-    // Student identity is locked to their verified session (unless Admin issuing on behalf)
     const verifiedUserName = (isSuperAdmin && cert.userName) 
       ? String(cert.userName).trim() 
       : String(sessionUser.fullName || sessionUser.email.split('@')[0]).trim();
@@ -340,14 +314,12 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const verifiedUserId = sessionUser.id;
     const issuedAt = cert.issuedAt || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
-    // Generate cryptographic SHA-256 hash server-side
-    const hashData = `${cleanCredId}|${verifiedUserId}|${trackId}|${cert.grade || 'Honors'}|${issuedAt}`;
-    const encoder = new TextEncoder();
-    const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(hashData));
-    const hashHex = Array.from(new Uint8Array(hashBuffer))
-      .map(b => b.toString(16).padStart(2, '0'))
-      .join('')
-      .substring(0, 24);
+    const signingSecret =
+      env.CERT_SIGNING_SECRET ||
+      env.GITHUB_CLIENT_SECRET ||
+      'devforge_server_signing_secret';
+    const hashData = `${cleanCredId}|${verifiedUserId}|${trackId}|${cert.examScore ?? 'PASS'}|${cert.grade || 'Honors'}|${issuedAt}`;
+    const hashHex = (await signWithHmacSha256(signingSecret, hashData)).substring(0, 24);
 
     const securedCert = {
       ...cert,
@@ -360,7 +332,6 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       issuer: 'DevForge Academy of Software Engineering',
     };
 
-    // Store in Cloudflare KV under primary and secondary IDs
     const writes: Promise<void>[] = [
       env.DEVFORGE_KV.put(`certificate:${cleanCredId}`, JSON.stringify(securedCert)),
     ];
@@ -369,18 +340,12 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       writes.push(env.DEVFORGE_KV.put(`certificate:${cert.id.trim()}`, JSON.stringify(securedCert)));
     }
 
-    if (Array.isArray(sessionUser.earnedCertificateIds)) {
-      if (!sessionUser.earnedCertificateIds.includes(cleanCredId)) {
-        sessionUser.earnedCertificateIds.push(cleanCredId);
-        writes.push(
-          env.DEVFORGE_KV.put(`session:${sessionToken}`, JSON.stringify(sessionUser), {
-            expirationTtl: 60 * 60 * 24 * 30,
-          })
-        );
-        if (sessionUser.email) {
-          writes.push(env.DEVFORGE_KV.put(`user:email:${cleanSessionEmail}`, JSON.stringify(sessionUser)));
-        }
-      }
+    sessionUser.earnedCertificateIds = Array.isArray(sessionUser.earnedCertificateIds)
+      ? sessionUser.earnedCertificateIds
+      : [];
+    if (!sessionUser.earnedCertificateIds.includes(cleanCredId)) {
+      sessionUser.earnedCertificateIds.push(cleanCredId);
+      writes.push(saveCanonicalUser(env, sessionUser, sessionToken));
     }
 
     await Promise.all(writes);
@@ -390,11 +355,11 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       credentialId: cleanCredId,
       certificate: securedCert,
       message: 'Certificate successfully verified and registered to public verification registry.',
-    });
+    }, 200, request);
   } catch (err: any) {
     return JSON_RESPONSE({
       success: false,
       error: 'Failed to persist certificate: ' + (err?.message || 'Internal error'),
-    }, 500);
+    }, 500, context?.request);
   }
 };

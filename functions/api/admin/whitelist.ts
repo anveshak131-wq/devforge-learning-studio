@@ -21,7 +21,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     // Strict SuperAdmin Session Verification
     const auth = await verifyAdminSession(request, env);
     if (!auth.authorized) {
-      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401);
+      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401, request);
     }
 
     let customAdmins: string[] = [];
@@ -30,9 +30,9 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     }
 
     const merged = Array.from(new Set([...DEFAULT_SUPERADMIN_EMAILS, ...customAdmins]));
-    return JSON_RESPONSE({ success: true, admins: merged });
+    return JSON_RESPONSE({ success: true, admins: merged }, 200, request);
   } catch (err: any) {
-    return JSON_RESPONSE({ success: false, error: err?.message }, 500);
+    return JSON_RESPONSE({ success: false, error: err?.message }, 500, context?.request);
   }
 };
 
@@ -47,25 +47,25 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       windowSeconds: 60,
     });
     if (!rateLimit.allowed) {
-      return createRateLimitResponse(rateLimit, 'Admin action rate limit exceeded. Please wait a moment.');
+      return createRateLimitResponse(rateLimit, 'Admin action rate limit exceeded. Please wait a moment.', request);
     }
 
     // Strict SuperAdmin Session Verification
     const auth = await verifyAdminSession(request, env);
     if (!auth.authorized) {
-      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401);
+      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401, request);
     }
 
     let body: any = null;
     try {
       body = await request.json();
     } catch {
-      return JSON_RESPONSE({ success: false, error: 'Invalid JSON body' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Invalid JSON body' }, 400, request);
     }
 
     const { email, action } = body || {};
     if (!email || typeof email !== 'string' || !email.includes('@')) {
-      return JSON_RESPONSE({ success: false, error: 'Invalid email address' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Invalid email address' }, 400, request);
     }
 
     const cleanEmail = email.trim().toLowerCase();
@@ -79,7 +79,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     if (action === 'remove') {
       if (DEFAULT_SUPERADMIN_EMAILS.includes(cleanEmail)) {
-        return JSON_RESPONSE({ success: false, error: 'Cannot remove primary SuperAdmin account' }, 400);
+        return JSON_RESPONSE({ success: false, error: 'Cannot remove primary SuperAdmin account' }, 400, request);
       }
       updatedList = updatedList.filter(e => e.toLowerCase() !== cleanEmail);
     } else {
@@ -93,8 +93,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     }
 
     const merged = Array.from(new Set([...DEFAULT_SUPERADMIN_EMAILS, ...updatedList]));
-    return JSON_RESPONSE({ success: true, admins: merged, message: 'Admin list updated successfully.' });
+    return JSON_RESPONSE({ success: true, admins: merged, message: 'Admin list updated successfully.' }, 200, request);
   } catch (err: any) {
-    return JSON_RESPONSE({ success: false, error: err?.message }, 500);
+    return JSON_RESPONSE({ success: false, error: err?.message }, 500, context?.request);
   }
 };

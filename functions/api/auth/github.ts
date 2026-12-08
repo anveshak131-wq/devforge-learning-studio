@@ -1,4 +1,10 @@
-import { Env, DEFAULT_SUPERADMIN_EMAILS } from '../_auth';
+import {
+  Env,
+  DEFAULT_SUPERADMIN_EMAILS,
+  isEmailWhitelistedAdmin,
+  resolveCanonicalUser,
+  saveCanonicalUser,
+} from '../_auth';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, extraHeaders: Record<string, string> = {}, request?: Request) =>
@@ -27,7 +33,6 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
   const { request, env } = context;
   const clientId = env.GITHUB_CLIENT_ID || 'Ov23lioBtxwLMBx435Zp';
 
-  // 1. Generate cryptographically secure random state (32 hex characters)
   const stateBytes = new Uint8Array(16);
   crypto.getRandomValues(stateBytes);
   const state = Array.from(stateBytes)
@@ -38,8 +43,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
   const redirectUri = `${url.origin}/api/auth/github/callback`;
   const authUrl = `https://github.com/login/oauth/authorize?client_id=${clientId}&scope=read:user,user:email&state=${state}&redirect_uri=${encodeURIComponent(redirectUri)}`;
 
-  // 2. Set ephemeral state cookie: HttpOnly; SameSite=Lax; Max-Age=600 (10 minutes)
-  const isProd = !request.url.includes('localhost');
+  const isProd = !request.url.includes('localhost') && !request.url.includes('127.0.0.1');
   const cookieFlags = [
     `df_oauth_state=${state}`,
     'Path=/',
@@ -61,7 +65,8 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     200,
     {
       'Set-Cookie': cookieFlags.join('; '),
-    }
+    },
+    request
   );
 };
 
@@ -69,7 +74,6 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
   try {
     const { request, env } = context;
 
-    // Rate limiting: max 15 GitHub token exchange attempts per 5 minutes per IP
     const rateLimit = checkRateLimit(request, {
       keyPrefix: 'auth_github',
       maxRequests: 15,
@@ -78,29 +82,43 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     if (!rateLimit.allowed) {
       return createRateLimitResponse(
         rateLimit,
-        'Too many GitHub authentication attempts. Please wait a few minutes before trying again.'
+        'Too many GitHub authentication attempts. Please wait a few minutes before trying again.',
+        request
       );
     }
+
     const body = (await request.json().catch(() => null)) as any;
     const { code, state: returnedState, redirectUri } = body || {};
 
     if (!code || typeof code !== 'string') {
-      return JSON_RESPONSE({ success: false, error: 'Missing GitHub authorization code' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Missing GitHub authorization code' }, 400, {}, request);
     }
 
-    // CSRF State validation if provided
+    // Mandatory CSRF State Validation
     const cookieHeader = request.headers.get('Cookie') || '';
     const stateMatch = cookieHeader.match(/df_oauth_state=([^;]+)/);
     const expectedState = stateMatch ? stateMatch[1] : null;
 
-    if (expectedState && returnedState && expectedState !== returnedState) {
-      return JSON_RESPONSE({ success: false, error: 'OAuth state nonce mismatch. Possible CSRF attack detected.' }, 403);
+    if (!expectedState || !returnedState || typeof returnedState !== 'string' || expectedState !== returnedState) {
+      return JSON_RESPONSE(
+        { success: false, error: 'OAuth state nonce missing or mismatched. Possible CSRF attack detected.' },
+        403,
+        {},
+        request
+      );
     }
 
     const clientId = env.GITHUB_CLIENT_ID || 'Ov23lioBtxwLMBx435Zp';
-    const clientSecret = env.GITHUB_CLIENT_SECRET || '';
+    const clientSecret = env.GITHUB_CLIENT_SECRET;
+    if (!clientSecret) {
+      return JSON_RESPONSE(
+        { success: false, error: 'Server OAuth configuration error: GITHUB_CLIENT_SECRET is not configured.' },
+        500,
+        {},
+        request
+      );
+    }
 
-    // 1. Exchange code for access token with GitHub
     const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
       headers: {
@@ -117,7 +135,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     });
 
     if (!tokenRes.ok) {
-      return JSON_RESPONSE({ success: false, error: 'Failed to communicate with GitHub token service' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Failed to communicate with GitHub token service' }, 400, {}, request);
     }
 
     const tokenData: any = await tokenRes.json();
@@ -129,11 +147,12 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           success: false,
           error: tokenData.error_description || tokenData.error || 'GitHub code exchange failed',
         },
-        400
+        400,
+        {},
+        request
       );
     }
 
-    // 2. Fetch User Profile from GitHub API
     const userRes = await fetch('https://api.github.com/user', {
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -143,13 +162,15 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     });
 
     if (!userRes.ok) {
-      return JSON_RESPONSE({ success: false, error: 'Failed to retrieve GitHub profile' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Failed to retrieve GitHub profile' }, 400, {}, request);
     }
 
     const ghUser: any = await userRes.json();
-    let email = ghUser.email;
+    if (!ghUser || !ghUser.id) {
+      return JSON_RESPONSE({ success: false, error: 'Invalid GitHub user profile response' }, 400, {}, request);
+    }
 
-    // 3. If email is private, fetch from /user/emails
+    let email = ghUser.email;
     if (!email) {
       try {
         const emailsRes = await fetch('https://api.github.com/user/emails', {
@@ -181,59 +202,52 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const avatarUrl = ghUser.avatar_url || `https://avatars.githubusercontent.com/u/${ghUser.id}?v=4`;
 
     let user: any = null;
-    let sessionToken = 'df_sess_' + crypto.randomUUID().replace(/-/g, '');
+    const sessionToken = 'df_sess_' + crypto.randomUUID().replace(/-/g, '');
 
-    // 4. Persist to Cloudflare KV if available
     if (env && env.DEVFORGE_KV) {
       try {
-        const [byGithub, byEmail, customAdmins] = await Promise.all([
-          env.DEVFORGE_KV.get(`user:github:${ghUser.id}`, { type: 'json' }).catch(() => null),
-          env.DEVFORGE_KV.get(`user:email:${cleanEmail}`, { type: 'json' }).catch(() => null),
-          env.DEVFORGE_KV.get('devforge_admin_whitelist_v1', { type: 'json' }).catch(() => []),
+        const [existingUser, isWhitelisted] = await Promise.all([
+          resolveCanonicalUser(env, { email: cleanEmail, githubId: String(ghUser.id) }),
+          isEmailWhitelistedAdmin(cleanEmail, env),
         ]);
 
-        const existingUser = byGithub || byEmail;
-        const envAdmins = env.ADMIN_EMAILS
-          ? env.ADMIN_EMAILS.split(',').map((e: string) => e.trim().toLowerCase())
-          : [];
+        const promoList = (await env.DEVFORGE_KV.get('devforge_promo_access_v1', { type: 'json' }).catch(() => [])) || [];
+        const promoMatch = Array.isArray(promoList) && promoList.find((p: any) => p && String(p.email || p).toLowerCase().trim() === cleanEmail);
+        const hasPromo = Boolean(promoMatch);
 
-        const isWhitelisted =
-          DEFAULT_SUPERADMIN_EMAILS.includes(cleanEmail) ||
-          envAdmins.includes(cleanEmail) ||
-          (Array.isArray(customAdmins) &&
-            customAdmins.map((e: string) => String(e).toLowerCase().trim()).includes(cleanEmail));
-
-        const role = isWhitelisted ? 'admin' : (existingUser?.role || 'student');
+        const role = isWhitelisted ? 'admin' : (existingUser?.role === 'admin' ? 'student' : (existingUser?.role || 'student'));
+        const existingCourses = Array.isArray(existingUser?.purchasedCourses) ? existingUser.purchasedCourses : [];
+        const finalCourses = hasPromo
+          ? Array.from(new Set([...existingCourses, 'all']))
+          : existingCourses.filter((c: string) => c !== 'all' && c !== '*');
 
         user = {
+          ...(existingUser || {}),
           id: existingUser?.id || `usr_gh_${ghUser.id}`,
           email: cleanEmail,
           fullName: cleanName,
           role,
           avatarUrl,
           createdAt: existingUser?.createdAt || new Date().toISOString(),
+          lastLoginAt: new Date().toISOString(),
           earnedCertificateIds: Array.isArray(existingUser?.earnedCertificateIds)
             ? existingUser.earnedCertificateIds
             : [],
           githubId: String(ghUser.id),
           githubUsername: ghUser.login,
-          purchasedCourses: Array.isArray(existingUser?.purchasedCourses)
-            ? existingUser.purchasedCourses
-            : [],
+          purchasedCourses: finalCourses,
           purchasedProjects: Array.isArray(existingUser?.purchasedProjects)
             ? existingUser.purchasedProjects
             : [],
+          paymentReceipts: Array.isArray(existingUser?.paymentReceipts)
+            ? existingUser.paymentReceipts
+            : [],
           provider: 'github',
-          hasPromoAccess: existingUser?.hasPromoAccess === true,
+          hasPromoAccess: hasPromo,
+          promoNote: hasPromo ? (promoMatch?.note || existingUser?.promoNote) : undefined,
         };
 
-        await Promise.all([
-          env.DEVFORGE_KV.put(`user:github:${ghUser.id}`, JSON.stringify(user)),
-          env.DEVFORGE_KV.put(`user:email:${cleanEmail}`, JSON.stringify(user)),
-          env.DEVFORGE_KV.put(`session:${sessionToken}`, JSON.stringify(user), {
-            expirationTtl: 60 * 60 * 24 * 30, // 30-day session
-          }),
-        ]);
+        await saveCanonicalUser(env, user, sessionToken);
       } catch (err: any) {
         console.warn('KV persistence warning:', err);
       }
@@ -256,7 +270,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       };
     }
 
-    const isProd = !request.url.includes('localhost');
+    const isProd = !request.url.includes('localhost') && !request.url.includes('127.0.0.1');
     const cookieFlags = [
       `df_session=${sessionToken}`,
       'Path=/',
@@ -268,17 +282,23 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       cookieFlags.push('Secure');
     }
 
-    return JSON_RESPONSE(
-      {
-        success: true,
-        user,
-      },
-      200,
-      {
-        'Set-Cookie': cookieFlags.join('; '),
-      }
-    );
+    const clearStateCookie =
+      'df_oauth_state=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' + (isProd ? '; Secure' : '');
+
+    const headers = new Headers({
+      'Content-Type': 'application/json',
+      ...getCorsHeaders(request),
+    });
+    headers.append('Set-Cookie', cookieFlags.join('; '));
+    headers.append('Set-Cookie', clearStateCookie);
+
+    return new Response(JSON.stringify({ success: true, user }), { status: 200, headers });
   } catch (err: any) {
-    return JSON_RESPONSE({ success: false, error: err?.message || 'GitHub OAuth failed' }, 500);
+    return JSON_RESPONSE(
+      { success: false, error: err?.message || 'GitHub OAuth failed' },
+      500,
+      {},
+      context?.request
+    );
   }
 };

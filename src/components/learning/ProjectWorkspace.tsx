@@ -41,7 +41,7 @@ interface ProjectWorkspaceProps {
 }
 
 export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
-  project,
+  project: propProject,
   currentUser,
   onBackToProjects,
   userStats,
@@ -49,9 +49,52 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
   onOpenAuth,
 }) => {
   const [purchaseVersion, setPurchaseVersion] = useState(0);
+  const [hydratedProject, setHydratedProject] = useState<GuidedProject | null>(null);
+  const [loadingProjectContent, setLoadingProjectContent] = useState(false);
+  const [serverAccessDenied, setServerAccessDenied] = useState(false);
+
   const isSuperAdmin = AuthService.isSuperAdmin(currentUser);
-  const isPurchased = isSuperAdmin || PaymentService.isProjectPurchased(project.id, currentUser);
+  const localPurchased = isSuperAdmin || PaymentService.isProjectPurchased(propProject.id, currentUser);
+  const isPurchased = localPurchased && !serverAccessDenied;
+  const project = hydratedProject && hydratedProject.id === propProject.id ? hydratedProject : propProject;
   const projectPrice = PaymentService.getProjectPrice(project);
+
+  // Hydrate full guided project milestones/tests/solutions from authenticated server API
+  useEffect(() => {
+    let active = true;
+    setServerAccessDenied(false);
+
+    if (!propProject.requiresServerContent || !localPurchased) {
+      setHydratedProject(null);
+      setLoadingProjectContent(false);
+      return;
+    }
+
+    setLoadingProjectContent(true);
+    fetch(`/api/content/project?id=${encodeURIComponent(propProject.id)}`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+      .then(async res => ({ ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) }))
+      .then(({ ok, status, data }) => {
+        if (!active) return;
+        setLoadingProjectContent(false);
+        if (ok && data.success && data.project) {
+          setHydratedProject(data.project);
+          setServerAccessDenied(false);
+        } else if (status === 401 || status === 403 || data.requiresAuth || data.requiresPurchase) {
+          setHydratedProject(null);
+          setServerAccessDenied(true);
+        }
+      })
+      .catch(() => {
+        if (active) setLoadingProjectContent(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [propProject.id, propProject.requiresServerContent, localPurchased, purchaseVersion, currentUser]);
 
   const [purchasingType, setPurchasingType] = useState<'project' | 'bundle' | null>(null);
   const [paymentError, setPaymentError] = useState<string | null>(null);
@@ -120,7 +163,7 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
     };
   }, [project.id, project.language, project.initSqlSchema]);
 
-  // When step changes, load code
+  // When step or server-hydrated project changes, load code
   useEffect(() => {
     if (milestone) {
       setCode(ProgressStorage.getSavedCode(milestone.id, milestone.starterCode));
@@ -130,7 +173,7 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
       setGatingNotice(null);
       setCopiedKey(false);
     }
-  }, [milestone?.id]);
+  }, [milestone?.id, hydratedProject?.id]);
 
   const handleCodeChange = (newCode: string) => {
     setCode(newCode);
@@ -238,6 +281,7 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
       currentUser,
       onSuccess: () => {
         setPurchasingType(null);
+        setServerAccessDenied(false);
         setPurchaseVersion(v => v + 1);
       },
       onError: (err) => {
@@ -269,6 +313,7 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
       currentUser,
       onSuccess: () => {
         setPurchasingType(null);
+        setServerAccessDenied(false);
         setPurchaseVersion(v => v + 1);
       },
       onError: (err) => {
@@ -388,6 +433,14 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
             </div>
           </div>
         </div>
+      </div>
+    );
+  }
+
+  if (loadingProjectContent && propProject.requiresServerContent) {
+    return (
+      <div className="flex h-[calc(100vh-3.5rem)] items-center justify-center bg-slate-950 text-slate-400 text-xs font-mono">
+        Verifying access & loading guided project workspace...
       </div>
     );
   }

@@ -1,4 +1,4 @@
-import { Env, verifyAdminSession } from '../_auth';
+import { Env, verifyAdminSession, resolveCanonicalUser, saveCanonicalUser } from '../_auth';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -36,13 +36,13 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       windowSeconds: 60,
     });
     if (!rateLimit.allowed) {
-      return createRateLimitResponse(rateLimit, 'Rate limit exceeded: too many promo requests.');
+      return createRateLimitResponse(rateLimit, 'Rate limit exceeded: too many promo requests.', request);
     }
 
     // Strict SuperAdmin Session Verification
     const auth = await verifyAdminSession(request, env);
     if (!auth.authorized) {
-      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401);
+      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401, request);
     }
 
     let promos: PromoGrantItem[] = [];
@@ -50,9 +50,9 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       promos = (await env.DEVFORGE_KV.get('devforge_promo_access_v1', { type: 'json' }).catch(() => [])) || [];
     }
 
-    return JSON_RESPONSE({ success: true, promos });
+    return JSON_RESPONSE({ success: true, promos }, 200, request);
   } catch (err: any) {
-    return JSON_RESPONSE({ success: false, error: err?.message }, 500);
+    return JSON_RESPONSE({ success: false, error: err?.message }, 500, context?.request);
   }
 };
 
@@ -71,20 +71,20 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       windowSeconds: 60,
     });
     if (!rateLimit.allowed) {
-      return createRateLimitResponse(rateLimit, 'Rate limit exceeded: too many promo updates.');
+      return createRateLimitResponse(rateLimit, 'Rate limit exceeded: too many promo updates.', request);
     }
 
     // Strict SuperAdmin Session Verification
     const auth = await verifyAdminSession(request, env);
     if (!auth.authorized) {
-      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401);
+      return JSON_RESPONSE({ success: false, error: auth.error || 'Unauthorized' }, 401, request);
     }
 
     let body: any = null;
     try {
       body = await request.json();
     } catch {
-      return JSON_RESPONSE({ success: false, error: 'Invalid JSON body' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Invalid JSON body' }, 400, request);
     }
 
     const { email, rawEmails, note, action } = body || {};
@@ -109,7 +109,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     ));
 
     if (targetEmails.length === 0) {
-      return JSON_RESPONSE({ success: false, error: 'Please provide at least one valid email address.' }, 400);
+      return JSON_RESPONSE({ success: false, error: 'Please provide at least one valid email address.' }, 400, request);
     }
 
     let currentPromos: PromoGrantItem[] = [];
@@ -123,14 +123,14 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       const toRemove = new Set(targetEmails);
       updatedList = updatedList.filter(item => !toRemove.has(item.email.toLowerCase()));
 
-      // Update active user records in KV if existing
+      // Update active canonical user records in KV if existing
       if (env && env.DEVFORGE_KV) {
         for (const e of targetEmails) {
-          const existingUser = await env.DEVFORGE_KV.get(`user:email:${e}`, { type: 'json' }).catch(() => null);
+          const existingUser = await resolveCanonicalUser(env, { email: e });
           if (existingUser) {
             existingUser.hasPromoAccess = false;
             existingUser.purchasedCourses = (existingUser.purchasedCourses || []).filter((c: string) => c !== 'all' && c !== '*');
-            await env.DEVFORGE_KV.put(`user:email:${e}`, JSON.stringify(existingUser));
+            await saveCanonicalUser(env, existingUser);
           }
         }
       }
@@ -150,14 +150,14 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           });
         }
 
-        // If the user already registered in Cloudflare KV, immediately unlock their account
+        // If the user already registered in Cloudflare KV, immediately unlock their canonical account
         if (env && env.DEVFORGE_KV) {
-          const existingUser = await env.DEVFORGE_KV.get(`user:email:${e}`, { type: 'json' }).catch(() => null);
+          const existingUser = await resolveCanonicalUser(env, { email: e });
           if (existingUser) {
             existingUser.hasPromoAccess = true;
             existingUser.promoNote = cleanNote;
             existingUser.purchasedCourses = Array.from(new Set([...(existingUser.purchasedCourses || []), 'all']));
-            await env.DEVFORGE_KV.put(`user:email:${e}`, JSON.stringify(existingUser));
+            await saveCanonicalUser(env, existingUser);
           }
         }
       }
@@ -176,8 +176,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       success: true,
       promos: updatedList,
       message,
-    });
+    }, 200, request);
   } catch (err: any) {
-    return JSON_RESPONSE({ success: false, error: err?.message }, 500);
+    return JSON_RESPONSE({ success: false, error: err?.message }, 500, context?.request);
   }
 };

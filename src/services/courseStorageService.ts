@@ -42,6 +42,7 @@ export class CourseStorageService {
 
     try {
       const res = await fetch('/api/lessons', {
+        credentials: 'include',
         headers: { 'Cache-Control': 'no-cache' }
       });
       if (!res.ok) return false;
@@ -104,6 +105,7 @@ export class CourseStorageService {
 
       const res = await fetch('/api/lessons', {
         method: 'POST',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json'
         },
@@ -137,12 +139,46 @@ export class CourseStorageService {
   }
 
   /**
+   * Fetch full lesson content from the authenticated server API (for paid lessons 4+ and Admin editing)
+   */
+  static async fetchFullLesson(
+    trackId: string,
+    lessonId: string
+  ): Promise<{ success: boolean; lesson?: Lesson; error?: string; requiresAuth?: boolean; requiresPurchase?: boolean }> {
+    try {
+      const res = await fetch(
+        `/api/content/lesson?trackId=${encodeURIComponent(trackId)}&lessonId=${encodeURIComponent(lessonId)}`,
+        {
+          method: 'GET',
+          credentials: 'include',
+        }
+      );
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success || !data.lesson) {
+        return {
+          success: false,
+          error: data.error || 'Access denied or lesson unavailable.',
+          requiresAuth: Boolean(data.requiresAuth || res.status === 401),
+          requiresPurchase: Boolean(data.requiresPurchase || res.status === 403),
+        };
+      }
+      return { success: true, lesson: data.lesson };
+    } catch (err: any) {
+      return {
+        success: false,
+        error: err?.message || 'Failed to load lesson content from server.',
+      };
+    }
+  }
+
+  /**
    * Asynchronously save a single lesson to Cloudflare KV
    */
   private static async saveLessonToCloud(trackId: string, lesson: Lesson): Promise<void> {
     try {
       await fetch('/api/lessons', {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ trackId, lesson })
       });
@@ -157,7 +193,8 @@ export class CourseStorageService {
   private static async deleteLessonFromCloud(lessonId: string): Promise<void> {
     try {
       await fetch(`/api/lessons?id=${encodeURIComponent(lessonId)}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        credentials: 'include'
       });
     } catch (err) {
       console.warn('Async Cloudflare KV delete failed:', err);

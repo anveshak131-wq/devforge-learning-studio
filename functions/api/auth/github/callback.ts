@@ -1,4 +1,9 @@
-import { Env, DEFAULT_SUPERADMIN_EMAILS } from '../../_auth';
+import {
+  Env,
+  isEmailWhitelistedAdmin,
+  resolveCanonicalUser,
+  saveCanonicalUser,
+} from '../../_auth';
 
 export const onRequestGet = async (context: { request: Request; env: Env }) => {
   const { request, env } = context;
@@ -14,13 +19,12 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     );
   }
 
-  // 1. Strict CSRF Verification: Check returned state against ephemeral HttpOnly state cookie
+  // Strict CSRF Verification: Check returned state against ephemeral HttpOnly state cookie
   const cookieHeader = request.headers.get('Cookie') || '';
   const stateMatch = cookieHeader.match(/df_oauth_state=([^;]+)/);
   const expectedState = stateMatch ? stateMatch[1] : null;
 
   if (!expectedState || !returnedState || expectedState !== returnedState) {
-    console.warn('OAuth CSRF state mismatch:', { expectedState, returnedState });
     return Response.redirect(
       `${url.origin}/?auth_error=${encodeURIComponent('Security verification failed: OAuth state mismatch or expired. Please try signing in again.')}`,
       302
@@ -29,9 +33,14 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
 
   try {
     const clientId = env.GITHUB_CLIENT_ID || 'Ov23lioBtxwLMBx435Zp';
-    const clientSecret = env.GITHUB_CLIENT_SECRET || '';
+    const clientSecret = env.GITHUB_CLIENT_SECRET;
+    if (!clientSecret) {
+      return Response.redirect(
+        `${url.origin}/?auth_error=${encodeURIComponent('Server OAuth secret is not configured.')}`,
+        302
+      );
+    }
 
-    // 2. Exchange code for access token with GitHub
     const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
       headers: {
@@ -46,6 +55,13 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       }),
     });
 
+    if (!tokenRes.ok) {
+      return Response.redirect(
+        `${url.origin}/?auth_error=${encodeURIComponent('Failed to communicate with GitHub token service')}`,
+        302
+      );
+    }
+
     const tokenData: any = await tokenRes.json();
     const accessToken = tokenData.access_token;
 
@@ -56,7 +72,6 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       );
     }
 
-    // 3. Fetch User Profile
     const userRes = await fetch('https://api.github.com/user', {
       headers: {
         Authorization: `Bearer ${accessToken}`,
@@ -65,9 +80,22 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       },
     });
 
-    const ghUser: any = await userRes.json();
-    let email = ghUser.email;
+    if (!userRes.ok) {
+      return Response.redirect(
+        `${url.origin}/?auth_error=${encodeURIComponent('Failed to retrieve GitHub profile')}`,
+        302
+      );
+    }
 
+    const ghUser: any = await userRes.json();
+    if (!ghUser || !ghUser.id) {
+      return Response.redirect(
+        `${url.origin}/?auth_error=${encodeURIComponent('Invalid GitHub profile payload')}`,
+        302
+      );
+    }
+
+    let email = ghUser.email;
     if (!email) {
       try {
         const emailsRes = await fetch('https://api.github.com/user/emails', {
@@ -98,63 +126,56 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
 
     const sessionToken = 'df_sess_' + crypto.randomUUID().replace(/-/g, '');
 
-    // 4. Persist to Cloudflare KV
     if (env && env.DEVFORGE_KV) {
       try {
-        const [byGithub, byEmail, customAdmins] = await Promise.all([
-          env.DEVFORGE_KV.get(`user:github:${ghUser.id}`, { type: 'json' }).catch(() => null),
-          env.DEVFORGE_KV.get(`user:email:${cleanEmail}`, { type: 'json' }).catch(() => null),
-          env.DEVFORGE_KV.get('devforge_admin_whitelist_v1', { type: 'json' }).catch(() => []),
+        const [existingUser, isWhitelisted] = await Promise.all([
+          resolveCanonicalUser(env, { email: cleanEmail, githubId: String(ghUser.id) }),
+          isEmailWhitelistedAdmin(cleanEmail, env),
         ]);
 
-        const existingUser = byGithub || byEmail;
-        const envAdmins = env.ADMIN_EMAILS
-          ? env.ADMIN_EMAILS.split(',').map((e: string) => e.trim().toLowerCase())
-          : [];
+        const promoList = (await env.DEVFORGE_KV.get('devforge_promo_access_v1', { type: 'json' }).catch(() => [])) || [];
+        const promoMatch = Array.isArray(promoList) && promoList.find((p: any) => p && String(p.email || p).toLowerCase().trim() === cleanEmail);
+        const hasPromo = Boolean(promoMatch);
 
-        const isWhitelisted =
-          DEFAULT_SUPERADMIN_EMAILS.includes(cleanEmail) ||
-          envAdmins.includes(cleanEmail) ||
-          (Array.isArray(customAdmins) &&
-            customAdmins.map((e: string) => String(e).toLowerCase().trim()).includes(cleanEmail));
-
-        const role = isWhitelisted ? 'admin' : (existingUser?.role || 'student');
+        const role = isWhitelisted ? 'admin' : (existingUser?.role === 'admin' ? 'student' : (existingUser?.role || 'student'));
+        const existingCourses = Array.isArray(existingUser?.purchasedCourses) ? existingUser.purchasedCourses : [];
+        const finalCourses = hasPromo
+          ? Array.from(new Set([...existingCourses, 'all']))
+          : existingCourses.filter((c: string) => c !== 'all' && c !== '*');
 
         const user = {
+          ...(existingUser || {}),
           id: existingUser?.id || `usr_gh_${ghUser.id}`,
           email: cleanEmail,
           fullName: cleanName,
           role,
           avatarUrl,
           createdAt: existingUser?.createdAt || new Date().toISOString(),
+          lastLoginAt: new Date().toISOString(),
           earnedCertificateIds: Array.isArray(existingUser?.earnedCertificateIds)
             ? existingUser.earnedCertificateIds
             : [],
           githubId: String(ghUser.id),
           githubUsername: ghUser.login,
-          purchasedCourses: Array.isArray(existingUser?.purchasedCourses)
-            ? existingUser.purchasedCourses
-            : [],
+          purchasedCourses: finalCourses,
           purchasedProjects: Array.isArray(existingUser?.purchasedProjects)
             ? existingUser.purchasedProjects
             : [],
+          paymentReceipts: Array.isArray(existingUser?.paymentReceipts)
+            ? existingUser.paymentReceipts
+            : [],
           provider: 'github',
-          hasPromoAccess: existingUser?.hasPromoAccess === true,
+          hasPromoAccess: hasPromo,
+          promoNote: hasPromo ? (promoMatch?.note || existingUser?.promoNote) : undefined,
         };
 
-        await Promise.all([
-          env.DEVFORGE_KV.put(`user:github:${ghUser.id}`, JSON.stringify(user)),
-          env.DEVFORGE_KV.put(`user:email:${cleanEmail}`, JSON.stringify(user)),
-          env.DEVFORGE_KV.put(`session:${sessionToken}`, JSON.stringify(user), {
-            expirationTtl: 60 * 60 * 24 * 30,
-          }),
-        ]);
+        await saveCanonicalUser(env, user, sessionToken);
       } catch (e) {
         console.warn('KV callback warning:', e);
       }
     }
 
-    const isProd = !request.url.includes('localhost');
+    const isProd = !request.url.includes('localhost') && !request.url.includes('127.0.0.1');
     const sessionCookieFlags = [
       `df_session=${sessionToken}`,
       'Path=/',
@@ -166,7 +187,6 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       sessionCookieFlags.push('Secure');
     }
 
-    // Clear the ephemeral state cookie now that verification succeeded
     const clearStateCookie =
       'df_oauth_state=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0' + (isProd ? '; Secure' : '');
 

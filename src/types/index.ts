@@ -81,6 +81,7 @@ export interface Lesson {
   hints: string[];
   testCases: TestCase[];
   initSqlSchema?: string; // Optional SQL schema setup for SQL lessons
+  requiresServerContent?: boolean;
 }
 
 export interface Track {
@@ -124,6 +125,7 @@ export interface GuidedProject {
   milestones: ProjectMilestone[];
   priceInr?: number;
   initSqlSchema?: string;
+  requiresServerContent?: boolean;
 }
 
 export interface ConsoleOutputMessage {

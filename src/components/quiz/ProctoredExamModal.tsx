@@ -29,7 +29,6 @@ import { ExamEngine, MAX_EXAM_ATTEMPTS, RETAKE_FEE_INR } from '../../services/ex
 import { AuthService } from '../../services/authService';
 import { CandidateTranscriptModal } from './CandidateTranscriptModal';
 import { PaymentService } from '../../services/paymentService';
-import { LeaderboardService } from '../../services/leaderboardService';
 
 interface ProctoredExamModalProps {
   isOpen: boolean;
@@ -58,12 +57,14 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
   const currentUser = AuthService.getCurrentUser();
   const [candidateName, setCandidateName] = useState(currentUser?.fullName || '');
 
-  // Dynamic Exam State
+  // Dynamic Exam State (server-issued; zero answer keys on client)
+  const [examSessionId, setExamSessionId] = useState<string | null>(null);
   const [examQuestions, setExamQuestions] = useState<QuizQuestion[]>([]);
-  const [secretAnswers, setSecretAnswers] = useState<Record<string, number>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
   const [flaggedQuestions, setFlaggedQuestions] = useState<Record<string, boolean>>({});
+  const [examActionLoading, setExamActionLoading] = useState(false);
+  const [examError, setExamError] = useState<string | null>(null);
 
   // Timers & Proctoring Surveillance
   const [timeRemaining, setTimeRemaining] = useState(1500); // 25 mins default
@@ -72,7 +73,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
   const [fullscreenPauseCountdown, setFullscreenPauseCountdown] = useState(15);
   const [isDevToolsDetected, setIsDevToolsDetected] = useState(false);
 
-  // Status & Eligibility
+  // Status & Eligibility (authoritative from Cloudflare KV)
   const [eligibility, setEligibility] = useState(ExamEngine.checkEligibility(trackId));
   const [statusRefreshKey, setStatusRefreshKey] = useState(0);
   const [isPurchasingRetake, setIsPurchasingRetake] = useState(false);
@@ -88,16 +89,43 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
   const examContainerRef = useRef<HTMLDivElement>(null);
   const timerIntervalRef = useRef<any>(null);
   const pauseIntervalRef = useRef<any>(null);
+  const isSubmittingRef = useRef(false);
+  const lastViolationAtRef = useRef(0);
 
-  // Refresh eligibility on status changes
+  // Always keep latest state in a ref so timer / proctoring callbacks never read stale closures
+  const latestExamRef = useRef({
+    examSessionId,
+    userAnswers,
+    focusViolations,
+    candidateName,
+    isWarmupMock,
+  });
+  latestExamRef.current = {
+    examSessionId,
+    userAnswers,
+    focusViolations,
+    candidateName,
+    isWarmupMock,
+  };
+
+  // Refresh eligibility from server on open and status changes
   useEffect(() => {
-    setEligibility(ExamEngine.checkEligibility(trackId));
+    if (!isOpen) return;
+    let active = true;
+    ExamEngine.fetchServerStatus(trackId).then(({ eligibility: serverElig }) => {
+      if (active) setEligibility(serverElig);
+    });
+    return () => {
+      active = false;
+    };
   }, [trackId, statusRefreshKey, isOpen]);
 
   // Reset state when modal opens
   useEffect(() => {
     if (isOpen) {
       setScreen('briefing');
+      setExamSessionId(null);
+      setExamQuestions([]);
       setCurrentIndex(0);
       setUserAnswers({});
       setFlaggedQuestions({});
@@ -107,6 +135,9 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
       setAttemptResult(null);
       setTranscript(null);
       setIsWarmupMock(false);
+      setExamError(null);
+      setExamActionLoading(false);
+      isSubmittingRef.current = false;
     }
   }, [isOpen]);
 
@@ -114,27 +145,31 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
   useEffect(() => {
     if (screen !== 'exam') return;
 
-    // 1. Tab-Switch / Focus Surveillance (Visibility Change & Blur)
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        setFocusViolations((prev) => {
-          const next = prev + 1;
-          if (next >= 3) {
-            handleAutoSubmit(next);
-          }
-          return next;
-        });
-      }
-    };
+    const recordFocusStrike = () => {
+      const now = Date.now();
+      // Debounce simultaneous visibilitychange + window.blur events for a single tab switch
+      if (now - lastViolationAtRef.current < 400) return;
+      lastViolationAtRef.current = now;
 
-    const handleWindowBlur = () => {
       setFocusViolations((prev) => {
         const next = prev + 1;
+        latestExamRef.current.focusViolations = next;
         if (next >= 3) {
           handleAutoSubmit(next);
         }
         return next;
       });
+    };
+
+    // 1. Tab-Switch / Focus Surveillance (Visibility Change & Blur)
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        recordFocusStrike();
+      }
+    };
+
+    const handleWindowBlur = () => {
+      recordFocusStrike();
     };
 
     // 2. Fullscreen Change Listener
@@ -234,12 +269,41 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
 
   // ---------------- ACTIONS ----------------
   const handleStartExam = async (warmup = false) => {
-    setIsWarmupMock(warmup);
-    const generated = ExamEngine.generateDynamicExam(trackId, warmup);
+    setExamError(null);
 
-    setExamQuestions(generated.questions);
-    setSecretAnswers(generated.secretAnswers);
-    setTimeRemaining(generated.timeLimitSeconds);
+    if (!warmup && !currentUser) {
+      if (onOpenAuth) {
+        onOpenAuth({
+          title: 'Sign In to Begin Official Exam',
+          desc: 'Please sign in with Google or GitHub so your proctored exam attempt and certificate are linked to your verified account.',
+        });
+      } else {
+        setExamError('Please sign in before starting the official certification exam.');
+      }
+      return;
+    }
+
+    setExamActionLoading(true);
+    const started = await ExamEngine.startServerExam(trackId, warmup);
+    setExamActionLoading(false);
+
+    if (!started.success || !started.examSessionId || !started.questions) {
+      if (started.requiresAuth && onOpenAuth) {
+        onOpenAuth({
+          title: 'Sign In Required',
+          desc: started.error || 'Please sign in to begin the official certification exam.',
+        });
+        return;
+      }
+      setExamError(started.error || 'Could not start exam session.');
+      return;
+    }
+
+    isSubmittingRef.current = false;
+    setIsWarmupMock(warmup);
+    setExamSessionId(started.examSessionId);
+    setExamQuestions(started.questions);
+    setTimeRemaining(started.timeLimitSeconds || (warmup ? 180 : 1500));
     setCurrentIndex(0);
     setUserAnswers({});
     setFlaggedQuestions({});
@@ -287,35 +351,50 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
     handleSubmitExam(violations);
   };
 
-  const handleSubmitExam = (violations = focusViolations) => {
+  const handleSubmitExam = async (violationsOverride?: number) => {
+    if (isSubmittingRef.current) return;
+    isSubmittingRef.current = true;
+
+    const latest = latestExamRef.current;
+    const activeSessionId = latest.examSessionId;
+    if (!activeSessionId) {
+      isSubmittingRef.current = false;
+      return;
+    }
+
     // Exit fullscreen
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
 
-    const { result, transcript: certTranscript } = ExamEngine.submitProctoredExam({
+    setExamActionLoading(true);
+    const submitted = await ExamEngine.submitServerExam({
+      examSessionId: activeSessionId,
       trackId,
-      questions: examQuestions,
-      userAnswers,
-      secretAnswers,
-      timeTakenSeconds: (isWarmupMock ? 180 : 1500) - timeRemaining,
-      focusViolations: violations,
-      candidateName,
-      isWarmupMock,
+      userAnswers: latest.userAnswers,
+      focusViolations: violationsOverride !== undefined ? violationsOverride : latest.focusViolations,
+      candidateName: latest.candidateName,
+      isWarmupMock: latest.isWarmupMock,
     });
+    setExamActionLoading(false);
 
-    setAttemptResult(result);
-    if (certTranscript) {
-      setTranscript(certTranscript);
+    if (!submitted.success || !submitted.result) {
+      isSubmittingRef.current = false;
+      setExamError(submitted.error || 'Failed to submit exam to server.');
+      return;
+    }
+
+    setAttemptResult(submitted.result);
+    if (submitted.transcript) {
+      setTranscript(submitted.transcript);
     }
 
     setScreen('results');
     setStatusRefreshKey((k) => k + 1);
 
-    // Confetti & Grounded XP Award if passed
-    if (result.passed && !isWarmupMock) {
+    // Confetti if passed (XP is awarded server-side & synced by submitServerExam)
+    if (submitted.result.passed && !latest.isWarmupMock) {
       try {
-        LeaderboardService.awardExamXp(result.scorePercent);
         confetti({
           particleCount: 120,
           spread: 80,
@@ -609,14 +688,21 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
               />
             </div>
 
+            {examError && (
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs">
+                {examError}
+              </div>
+            )}
+
             {/* Action Buttons */}
             <div className="pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
               <button
                 onClick={() => handleStartExam(true)}
-                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center space-x-2 transition border border-slate-700"
+                disabled={examActionLoading}
+                className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 text-xs font-semibold flex items-center justify-center space-x-2 transition border border-slate-700"
               >
                 <HelpCircle className="w-4 h-4 text-cyan-400" />
-                <span>Practice 3-Min Warm-Up Mock (Free)</span>
+                <span>{examActionLoading ? 'Starting...' : 'Practice 3-Min Warm-Up Mock (Free)'}</span>
               </button>
 
               <div className="w-full sm:w-auto flex items-center space-x-3">
@@ -629,15 +715,15 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
 
                 <button
                   onClick={() => handleStartExam(false)}
-                  disabled={!eligibility.canStart}
+                  disabled={!eligibility.canStart || examActionLoading}
                   className={`w-full sm:w-auto px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition shadow-lg ${
-                    eligibility.canStart
+                    eligibility.canStart && !examActionLoading
                       ? 'bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 shadow-amber-500/20 cursor-pointer'
                       : 'bg-slate-800 text-slate-500 cursor-not-allowed shadow-none border border-slate-700/50'
                   }`}
                 >
                   <Award className="w-4 h-4" />
-                  <span>Begin Official Proctored Exam</span>
+                  <span>{examActionLoading ? 'Preparing Exam...' : 'Begin Official Proctored Exam'}</span>
                 </button>
               </div>
             </div>

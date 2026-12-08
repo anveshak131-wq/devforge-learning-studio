@@ -1,4 +1,4 @@
-import { QuizQuestion } from '../../types/quiz';
+import { QuizQuestion } from './_examBankTypes';
 
 /**
  * DevForge Python 150-Question Master Certification Exam Bank

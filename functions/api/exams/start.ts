@@ -1,0 +1,212 @@
+import { getAuthenticatedSession, Env } from '../_auth';
+import {
+  buildDynamicExamFromPool,
+  COOLDOWN_HOURS,
+  evaluateExamEligibility,
+  getExamStatusKvKey,
+  getMergedExamBank,
+  isValidExamTrack,
+  loadServerExamStatus,
+} from '../_examBank';
+import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
+
+const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      ...getCorsHeaders(request),
+    },
+  });
+
+export const onRequestOptions = async (context: { request: Request }) => {
+  return new Response(null, { status: 204, headers: getCorsHeaders(context?.request) });
+};
+
+/**
+ * POST /api/exams/start
+ * Generates a dynamic proctored exam (or warm-up mock) server-side.
+ * Never returns correctOptionIndex or explanation to the browser.
+ */
+export const onRequestPost = async (context: { request: Request; env: Env }) => {
+  try {
+    const { request, env } = context;
+
+    const rateLimit = checkRateLimit(request, {
+      keyPrefix: 'exams_start_post',
+      maxRequests: 15,
+      windowSeconds: 300,
+    });
+    if (!rateLimit.allowed) {
+      return createRateLimitResponse(
+        rateLimit,
+        'Too many exam start attempts. Please wait a few minutes.',
+        request
+      );
+    }
+
+    if (!env?.DEVFORGE_KV) {
+      return JSON_RESPONSE({ success: false, error: 'Database service unavailable.' }, 500, request);
+    }
+
+    const body = (await request.json().catch(() => null)) as any;
+    const trackId = String(body?.trackId || '').toLowerCase().trim();
+    const isWarmupMock = body?.isWarmupMock === true;
+
+    if (!isValidExamTrack(trackId)) {
+      return JSON_RESPONSE(
+        { success: false, error: 'Invalid trackId. Must be "python" or "sql".' },
+        400,
+        request
+      );
+    }
+
+    const session = await getAuthenticatedSession(request, env);
+
+    // Official proctored exam requires authentication, enrollment, and server eligibility
+    let attemptNumber = 0;
+    let userId = 'guest';
+
+    if (!isWarmupMock) {
+      if (!session.authenticated || !session.user) {
+        return JSON_RESPONSE(
+          {
+            success: false,
+            requiresAuth: true,
+            error: 'Authentication required. Please sign in to start the official certification exam.',
+          },
+          401,
+          request
+        );
+      }
+
+      const user = session.user;
+      userId = String(user.id);
+
+      const purchasedCourses = Array.isArray(user.purchasedCourses) ? user.purchasedCourses : [];
+      const hasEnrollment =
+        session.isSuperAdmin ||
+        user.hasPromoAccess === true ||
+        purchasedCourses.includes(trackId) ||
+        purchasedCourses.includes('all') ||
+        purchasedCourses.includes('*');
+
+      if (!hasEnrollment) {
+        return JSON_RESPONSE(
+          {
+            success: false,
+            requiresPurchase: true,
+            error: `Course access required: Please unlock the ${trackId.toUpperCase()} course before taking the official certification exam.`,
+          },
+          403,
+          request
+        );
+      }
+
+      const status = await loadServerExamStatus(env, user, trackId);
+      const eligibility = evaluateExamEligibility(status);
+
+      if (!eligibility.canStart) {
+        return JSON_RESPONSE(
+          {
+            success: false,
+            reason: eligibility.reason,
+            eligibility,
+            error:
+              eligibility.reason === 'max_attempts_reached'
+                ? 'Maximum exam attempts reached (3/3).'
+                : eligibility.reason === 'cooldown_active'
+                ? 'Mandatory 6-hour study cooldown is currently active.'
+                : 'A ₹49 re-examination pass is required for your next attempt.',
+          },
+          403,
+          request
+        );
+      }
+
+      attemptNumber = status.attemptsCount + 1;
+
+      // Reserve attempt, start cooldown, and consume retake pass atomically at exam start
+      const now = Date.now();
+      status.attemptsCount = attemptNumber;
+      status.lastAttemptAt = new Date(now).toISOString();
+      status.cooldownEndsAt = new Date(now + COOLDOWN_HOURS * 60 * 60 * 1000).toISOString();
+
+      if (attemptNumber > 1 && status.activeRetakePass) {
+        status.activeRetakePass = { ...status.activeRetakePass, used: true };
+      }
+
+      const writes: Promise<void>[] = [
+        env.DEVFORGE_KV.put(getExamStatusKvKey(user, trackId), JSON.stringify(status)),
+      ];
+
+      // Mark activeRetakePass used on user/session records so /api/auth/me doesn't re-hydrate it
+      if (attemptNumber > 1 && user.activeRetakePass && !user.activeRetakePass.used) {
+        user.activeRetakePass = { ...user.activeRetakePass, used: true };
+        if (session.token) {
+          writes.push(
+            env.DEVFORGE_KV.put(`session:${session.token}`, JSON.stringify(user), {
+              expirationTtl: 60 * 60 * 24 * 30,
+            })
+          );
+        }
+        if (user.email) {
+          writes.push(
+            env.DEVFORGE_KV.put(`user:email:${String(user.email).trim().toLowerCase()}`, JSON.stringify(user))
+          );
+        }
+      }
+
+      await Promise.all(writes);
+    } else if (session.authenticated && session.user) {
+      userId = String(session.user.id);
+    }
+
+    // Build randomized exam from server-side bank (seed + admin KV overrides)
+    const pool = await getMergedExamBank(env, trackId);
+    const generated = buildDynamicExamFromPool(pool, trackId, isWarmupMock);
+
+    const examSessionId = 'exs_' + crypto.randomUUID().replace(/-/g, '');
+    const startedAtMs = Date.now();
+    // Allow exam duration + 5 minutes grace for submission latency
+    const expiresAtMs = startedAtMs + (generated.timeLimitSeconds + 300) * 1000;
+
+    await env.DEVFORGE_KV.put(
+      `exam_session:${examSessionId}`,
+      JSON.stringify({
+        examSessionId,
+        userId,
+        userEmail: session.user?.email || null,
+        trackId,
+        isWarmupMock,
+        attemptNumber,
+        startedAtMs,
+        expiresAtMs,
+        timeLimitSeconds: generated.timeLimitSeconds,
+        answerKey: generated.answerKey,
+        submittedAt: null,
+      }),
+      { expirationTtl: generated.timeLimitSeconds + 900 }
+    );
+
+    return JSON_RESPONSE(
+      {
+        success: true,
+        examSessionId,
+        attemptNumber,
+        timeLimitSeconds: generated.timeLimitSeconds,
+        title: generated.title,
+        subtitle: generated.subtitle,
+        questions: generated.questions,
+      },
+      200,
+      request
+    );
+  } catch (err: any) {
+    return JSON_RESPONSE(
+      { success: false, error: err?.message || 'Failed to start exam.' },
+      500,
+      context?.request
+    );
+  }
+};

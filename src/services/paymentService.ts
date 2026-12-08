@@ -7,32 +7,110 @@ const PURCHASED_COURSES_STORAGE = 'devforge_purchased_courses_v1';
 const PURCHASED_PROJECTS_STORAGE = 'devforge_purchased_projects_v1';
 const PAYMENT_RECEIPTS_STORAGE = 'devforge_payment_receipts_v1';
 
+interface ServerOrderResult {
+  success: boolean;
+  orderId?: string;
+  amount?: number;
+  keyId?: string;
+  itemTitle?: string;
+  error?: string;
+}
+
 export class PaymentService {
   static readonly COURSE_PRICE_INR = 199;
   static readonly COURSE_PRICE_PAISE = 19900; // 199 * 100
+  static readonly ALL_PROJECTS_BUNDLE_PRICE_INR = 249;
+
+  /**
+   * Create an authoritative server-side Razorpay Order bound to the authenticated session
+   */
+  private static async createServerOrder(
+    itemType: 'course' | 'project' | 'bundle' | 'retake',
+    itemId: string
+  ): Promise<ServerOrderResult> {
+    try {
+      const res = await fetch('/api/payment/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ itemType, itemId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.success || !data.orderId) {
+        return {
+          success: false,
+          error: data.error || 'Failed to create payment order on server.',
+        };
+      }
+      return {
+        success: true,
+        orderId: data.orderId,
+        amount: data.amount,
+        keyId: data.keyId,
+        itemTitle: data.itemTitle,
+      };
+    } catch (err: any) {
+      return {
+        success: false,
+        error: err?.message || 'Network error creating payment order.',
+      };
+    }
+  }
+
+  /**
+   * Verify a completed Razorpay checkout response strictly against the server
+   */
+  private static async verifyPaymentOnServer(payload: {
+    paymentId: string;
+    orderId: string;
+    signature: string;
+  }): Promise<{ success: boolean; user?: User; receipt?: PaymentReceipt; error?: string }> {
+    const verifyRes = await fetch('/api/payment/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    });
+    const data = await verifyRes.json().catch(() => ({}));
+    if (!verifyRes.ok || !data.success) {
+      return { success: false, error: data.error || 'Server rejected payment verification.' };
+    }
+    if (data.user) {
+      try {
+        localStorage.setItem('devforge_auth_session_v1', JSON.stringify(data.user));
+      } catch {}
+    }
+    return {
+      success: true,
+      user: data.user,
+      receipt: data.receipt,
+    };
+  }
 
   /**
    * Check if a course track is purchased or unlocked for user
    */
   static isCoursePurchased(trackId: string, currentUser?: User | null): boolean {
     const user = currentUser !== undefined ? currentUser : AuthService.getCurrentUser();
-    
-    // SuperAdmins & Admins have full access to all curriculum tracks
+
     if (user && AuthService.isAuthorizedAdmin(user)) {
       return true;
     }
 
-    // Promotional Free Access (VIP Grant / Scholarship)
     if (user && user.hasPromoAccess === true) {
       return true;
     }
 
-    // Check user's purchasedCourses list (synced from Cloudflare KV)
-    if (user && Array.isArray(user.purchasedCourses) && (user.purchasedCourses.includes(trackId) || user.purchasedCourses.includes('all') || user.purchasedCourses.includes('*'))) {
+    if (
+      user &&
+      Array.isArray(user.purchasedCourses) &&
+      (user.purchasedCourses.includes(trackId) ||
+        user.purchasedCourses.includes('all') ||
+        user.purchasedCourses.includes('*'))
+    ) {
       return true;
     }
 
-    // Check local fallback storage (guest / offline cache)
     try {
       const stored = JSON.parse(localStorage.getItem(PURCHASED_COURSES_STORAGE) || '[]');
       if (Array.isArray(stored) && stored.includes(trackId)) {
@@ -43,9 +121,6 @@ export class PaymentService {
     return false;
   }
 
-  /**
-   * Save purchased course to local cache
-   */
   static recordLocalPurchase(trackId: string) {
     try {
       const stored = JSON.parse(localStorage.getItem(PURCHASED_COURSES_STORAGE) || '[]');
@@ -60,20 +135,19 @@ export class PaymentService {
     } catch {}
   }
 
-  /**
-   * Save official payment receipt to local persistent storage & user profile
-   */
   static recordLocalReceipt(receipt: PaymentReceipt) {
     try {
       const stored: PaymentReceipt[] = JSON.parse(localStorage.getItem(PAYMENT_RECEIPTS_STORAGE) || '[]');
-      const filtered = stored.filter(r => r.paymentId !== receipt.paymentId && r.receiptNumber !== receipt.receiptNumber);
+      const filtered = stored.filter(
+        (r) => r.paymentId !== receipt.paymentId && r.receiptNumber !== receipt.receiptNumber
+      );
       filtered.unshift(receipt);
       localStorage.setItem(PAYMENT_RECEIPTS_STORAGE, JSON.stringify(filtered));
 
       const user = AuthService.getCurrentUser();
       if (user) {
         user.paymentReceipts = Array.isArray(user.paymentReceipts) ? user.paymentReceipts : [];
-        if (!user.paymentReceipts.some(r => r.paymentId === receipt.paymentId)) {
+        if (!user.paymentReceipts.some((r) => r.paymentId === receipt.paymentId)) {
           user.paymentReceipts.unshift(receipt);
           localStorage.setItem('devforge_auth_session_v1', JSON.stringify(user));
         }
@@ -81,17 +155,14 @@ export class PaymentService {
     } catch {}
   }
 
-  /**
-   * Get all payment receipts for current user
-   */
   static getLocalReceipts(): PaymentReceipt[] {
     try {
       const user = AuthService.getCurrentUser();
       const userReceipts = Array.isArray(user?.paymentReceipts) ? user!.paymentReceipts : [];
       const stored: PaymentReceipt[] = JSON.parse(localStorage.getItem(PAYMENT_RECEIPTS_STORAGE) || '[]');
-      
+
       const mergedMap = new Map<string, PaymentReceipt>();
-      [...userReceipts, ...stored].forEach(r => {
+      [...userReceipts, ...stored].forEach((r) => {
         if (r && r.paymentId) mergedMap.set(r.paymentId, r);
       });
       return Array.from(mergedMap.values()).sort(
@@ -103,7 +174,7 @@ export class PaymentService {
   }
 
   /**
-   * Open Razorpay Checkout Modal
+   * Open Razorpay Checkout Modal for a Course Track (₹199)
    */
   static async openCheckout(options: {
     track: Track;
@@ -112,7 +183,6 @@ export class PaymentService {
     onError: (err: string) => void;
   }) {
     const { track, currentUser, onSuccess, onError } = options;
-
     if (typeof window === 'undefined') return;
 
     if (!currentUser || !currentUser.email) {
@@ -120,50 +190,36 @@ export class PaymentService {
       return;
     }
 
-    let razorpayKey = (import.meta as any).env?.VITE_RAZORPAY_KEY_ID;
-
-    // Dynamically fetch Razorpay Key ID from Cloudflare Edge if not baked into client build
-    if (!razorpayKey) {
-      try {
-        const configRes = await fetch('/api/payment/config');
-        if (configRes.ok) {
-          const configData = await configRes.json();
-          if (configData.keyId) {
-            razorpayKey = configData.keyId;
-          }
-        }
-      } catch {}
-    }
-
-    if (!razorpayKey) {
-      razorpayKey = 'rzp_live_U0kHC7jXJDBq6g';
-    }
-
     if (!(window as any).Razorpay) {
       onError('Razorpay checkout SDK failed to load. Please refresh and check your internet connection.');
       return;
     }
 
+    const order = await this.createServerOrder('course', track.id);
+    if (!order.success || !order.orderId) {
+      onError(order.error || 'Could not initiate checkout order.');
+      return;
+    }
+
     const rzpOptions = {
-      key: razorpayKey,
-      amount: this.COURSE_PRICE_PAISE,
+      key: order.keyId || 'rzp_live_U0kHC7jXJDBq6g',
+      amount: order.amount || this.COURSE_PRICE_PAISE,
       currency: 'INR',
+      order_id: order.orderId,
       name: 'DevForge Learning Studio',
-      description: `${track.title} — Lifetime Course Pass (150 Topics)`,
+      description: `${track.title} — Lifetime Course Pass`,
       image: 'https://devforge-65f.pages.dev/favicon.ico',
       prefill: {
-        name: currentUser?.fullName || '',
-        email: currentUser?.email || '',
+        name: currentUser.fullName || '',
+        email: currentUser.email || '',
         contact: '',
       },
       notes: {
-        trackId: track.id,
-        trackTitle: track.title,
-        platform: 'DevForge Learning Studio',
+        itemType: 'course',
+        itemId: track.id,
+        userId: currentUser.id,
       },
-      theme: {
-        color: '#4f46e5', // DevForge Indigo
-      },
+      theme: { color: '#4f46e5' },
       modal: {
         ondismiss: function () {
           onError('Payment window closed.');
@@ -172,75 +228,29 @@ export class PaymentService {
       handler: async (response: any) => {
         try {
           const paymentId = response.razorpay_payment_id;
-          if (!paymentId || !String(paymentId).startsWith('pay_')) {
-            onError('Invalid or unconfirmed payment ID from gateway.');
-            return;
-          }
-          const orderId = response.razorpay_order_id || '';
+          const orderId = response.razorpay_order_id || order.orderId!;
           const signature = response.razorpay_signature || '';
 
-          // Call backend verification & record in Cloudflare Edge KV
-          const verifyRes = await fetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({
-              trackId: track.id,
-              paymentId,
-              orderId,
-              signature,
-              email: currentUser?.email || '',
-              amountInr: (track as any).priceInr || this.COURSE_PRICE_INR,
-            }),
-          });
-
-          const data = await verifyRes.json().catch(() => ({}));
-          if (!verifyRes.ok || !data.success) {
-            onError(data.error || 'Server rejected payment verification.');
+          if (!paymentId || !String(paymentId).startsWith('pay_') || !signature) {
+            onError('Invalid or unsigned payment response from gateway.');
             return;
           }
 
-          // Record purchase locally only after authoritative backend confirmation
-          PaymentService.recordLocalPurchase(track.id);
-
-          const price = (track as any).priceInr || this.COURSE_PRICE_INR;
-          const receipt: PaymentReceipt = data.receipt || {
-            receiptNumber: `DF-RCP-${new Date().getFullYear()}-${paymentId.slice(-8).toUpperCase()}`,
-            paymentId,
-            orderId: orderId || null,
-            userId: currentUser?.id || null,
-            userEmail: currentUser?.email || '',
-            userName: currentUser?.fullName || '',
-            itemType: 'course',
-            itemId: track.id,
-            itemTitle: `${track.title} — Lifetime Course Pass`,
-            amountInr: price,
-            currency: 'INR',
-            paymentMethod: 'ONLINE',
-            timestamp: new Date().toISOString(),
-            status: 'captured',
-            verificationHash: `df_rcp_${paymentId.slice(-16)}`,
-            issuer: 'DevForge Academy of Software Engineering',
-          };
-
-          // Record receipt locally
-          PaymentService.recordLocalReceipt(receipt);
-
-          // Trigger confetti
-          try {
-            confetti({
-              particleCount: 150,
-              spread: 100,
-              origin: { y: 0.6 },
-            });
-          } catch {}
-
-          // Automatically broadcast receipt event so receipt modal displays
-          if (typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: receipt }));
+          const verified = await this.verifyPaymentOnServer({ paymentId, orderId, signature });
+          if (!verified.success || !verified.receipt) {
+            onError(verified.error || 'Server rejected payment verification.');
+            return;
           }
 
-          onSuccess(paymentId, receipt);
+          this.recordLocalPurchase(track.id);
+          this.recordLocalReceipt(verified.receipt);
+
+          try {
+            confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
+          } catch {}
+
+          window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: verified.receipt }));
+          onSuccess(paymentId, verified.receipt);
         } catch (err: any) {
           onError(err?.message || 'Payment processing failed');
         }
@@ -268,7 +278,6 @@ export class PaymentService {
     onError: (err: string) => void;
   }) {
     const { trackId, currentUser, onSuccess, onError } = options;
-
     if (typeof window === 'undefined') return;
 
     if (!currentUser || !currentUser.email) {
@@ -276,104 +285,56 @@ export class PaymentService {
       return;
     }
 
-    let razorpayKey = (import.meta as any).env?.VITE_RAZORPAY_KEY_ID;
-
-    if (!razorpayKey) {
-      try {
-        const configRes = await fetch('/api/payment/config');
-        if (configRes.ok) {
-          const configData = await configRes.json();
-          if (configData.keyId) razorpayKey = configData.keyId;
-        }
-      } catch {}
-    }
-
-    if (!razorpayKey) {
-      razorpayKey = 'rzp_live_U0kHC7jXJDBq6g';
-    }
-
     if (!(window as any).Razorpay) {
       onError('Razorpay checkout SDK failed to load. Please refresh.');
       return;
     }
 
+    const order = await this.createServerOrder('retake', 'retake');
+    if (!order.success || !order.orderId) {
+      onError(order.error || 'Could not initiate retake order.');
+      return;
+    }
+
     const rzpOptions = {
-      key: razorpayKey,
-      amount: 4900, // ₹49
+      key: order.keyId || 'rzp_live_U0kHC7jXJDBq6g',
+      amount: order.amount || 4900,
       currency: 'INR',
+      order_id: order.orderId,
       name: 'DevForge Learning Studio',
       description: `${trackId.toUpperCase()} Certification Re-Exam Pass`,
       image: 'https://devforge-65f.pages.dev/favicon.ico',
       prefill: {
-        name: currentUser?.fullName || '',
-        email: currentUser?.email || '',
+        name: currentUser.fullName || '',
+        email: currentUser.email || '',
         contact: '',
       },
       notes: {
-        trackId,
-        type: 're_exam_retake',
-        platform: 'DevForge Learning Studio',
+        itemType: 'retake',
+        itemId: 'retake',
+        userId: currentUser.id,
       },
-      theme: {
-        color: '#4f46e5',
-      },
+      theme: { color: '#4f46e5' },
       handler: async (response: any) => {
         try {
           const paymentId = response.razorpay_payment_id;
-          if (!paymentId || !String(paymentId).startsWith('pay_')) {
-            onError('Invalid or unconfirmed payment ID from gateway.');
-            return;
-          }
-          const orderId = response.razorpay_order_id || '';
+          const orderId = response.razorpay_order_id || order.orderId!;
           const signature = response.razorpay_signature || '';
 
-          const verifyRes = await fetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({
-              trackId: 'retake',
-              isRetake: true,
-              paymentId,
-              orderId,
-              signature,
-              email: currentUser?.email || '',
-              amountInr: 49,
-            }),
-          });
-
-          const data = await verifyRes.json().catch(() => ({}));
-          if (!verifyRes.ok || !data.success) {
-            onError(data.error || 'Server rejected retake pass payment verification.');
+          if (!paymentId || !String(paymentId).startsWith('pay_') || !signature) {
+            onError('Invalid or unsigned payment response from gateway.');
             return;
           }
 
-          const receipt: PaymentReceipt = data.receipt || {
-            receiptNumber: `DF-RCP-${new Date().getFullYear()}-${paymentId.slice(-8).toUpperCase()}`,
-            paymentId,
-            orderId: orderId || null,
-            userId: currentUser?.id || null,
-            userEmail: currentUser?.email || '',
-            userName: currentUser?.fullName || '',
-            itemType: 'retake',
-            itemId: 'retake',
-            itemTitle: 'Proctored Certification Re-examination Pass (72-Hour Instant Retake)',
-            amountInr: 49,
-            currency: 'INR',
-            paymentMethod: 'ONLINE',
-            timestamp: new Date().toISOString(),
-            status: 'captured',
-            verificationHash: `df_rcp_${paymentId.slice(-16)}`,
-            issuer: 'DevForge Academy of Software Engineering',
-          };
-
-          PaymentService.recordLocalReceipt(receipt);
-
-          if (typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: receipt }));
+          const verified = await this.verifyPaymentOnServer({ paymentId, orderId, signature });
+          if (!verified.success || !verified.receipt) {
+            onError(verified.error || 'Server rejected retake pass payment verification.');
+            return;
           }
 
-          onSuccess(paymentId, receipt);
+          this.recordLocalReceipt(verified.receipt);
+          window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: verified.receipt }));
+          onSuccess(paymentId, verified.receipt);
         } catch (err: any) {
           onError(err?.message || 'Network error verifying re-exam payment.');
         }
@@ -396,39 +357,26 @@ export class PaymentService {
     }
   }
 
-  static readonly ALL_PROJECTS_BUNDLE_PRICE_INR = 249;
-
-  /**
-   * Determine project price based on tier & config:
-   * Tier 2/3 = ₹99, Tier 4 = ₹149
-   */
   static getProjectPrice(project: GuidedProject): number {
     if (project.priceInr) return project.priceInr;
     return project.tier && project.tier >= 4 ? 149 : 99;
   }
 
-  /**
-   * Check if a project is purchased or unlocked for user
-   */
   static isProjectPurchased(projectId: string, currentUser?: User | null): boolean {
     const user = currentUser !== undefined ? currentUser : AuthService.getCurrentUser();
 
-    // Dedicated SuperAdmins (support.privatetoolbox@gmail.com & anveshkoganti54@gmail.com) have unconditional access to all projects
     if (user && AuthService.isSuperAdmin(user)) {
       return true;
     }
 
-    // Admins have full access
     if (user && AuthService.isAuthorizedAdmin(user)) {
       return true;
     }
 
-    // Promotional Free Access (VIP Grant / Scholarship)
     if (user && user.hasPromoAccess === true) {
       return true;
     }
 
-    // Check user's purchasedProjects list
     if (
       user &&
       Array.isArray(user.purchasedProjects) &&
@@ -439,7 +387,6 @@ export class PaymentService {
       return true;
     }
 
-    // Check local fallback storage
     try {
       const stored = JSON.parse(localStorage.getItem(PURCHASED_PROJECTS_STORAGE) || '[]');
       if (
@@ -453,9 +400,6 @@ export class PaymentService {
     return false;
   }
 
-  /**
-   * Save purchased project to local cache
-   */
   static recordLocalProjectPurchase(projectId: string) {
     try {
       const stored = JSON.parse(localStorage.getItem(PURCHASED_PROJECTS_STORAGE) || '[]');
@@ -471,7 +415,7 @@ export class PaymentService {
   }
 
   /**
-   * Open Razorpay Checkout for an individual guided project (₹99 or ₹149)
+   * Open Razorpay Checkout for an individual guided project
    */
   static async openProjectCheckout(options: {
     project: GuidedProject;
@@ -487,114 +431,64 @@ export class PaymentService {
       return;
     }
 
-    const priceInr = this.getProjectPrice(project);
-    const amountPaise = priceInr * 100;
-
-    let razorpayKey = (import.meta as any).env?.VITE_RAZORPAY_KEY_ID;
-    if (!razorpayKey) {
-      try {
-        const configRes = await fetch('/api/payment/config');
-        if (configRes.ok) {
-          const configData = await configRes.json();
-          if (configData.keyId) razorpayKey = configData.keyId;
-        }
-      } catch {}
-    }
-    if (!razorpayKey) {
-      razorpayKey = 'rzp_live_U0kHC7jXJDBq6g';
-    }
-
     if (!(window as any).Razorpay) {
       onError('Razorpay checkout SDK failed to load. Please refresh.');
       return;
     }
 
+    const order = await this.createServerOrder('project', project.id);
+    if (!order.success || !order.orderId) {
+      onError(order.error || 'Could not initiate project checkout order.');
+      return;
+    }
+
+    const priceInr = this.getProjectPrice(project);
+
     const rzpOptions = {
-      key: razorpayKey,
-      amount: amountPaise,
+      key: order.keyId || 'rzp_live_U0kHC7jXJDBq6g',
+      amount: order.amount || priceInr * 100,
       currency: 'INR',
+      order_id: order.orderId,
       name: 'DevForge Learning Studio',
       description: `Guided Project: ${project.title}`,
       image: 'https://devforge-65f.pages.dev/favicon.ico',
       prefill: {
-        name: currentUser?.fullName || '',
-        email: currentUser?.email || '',
+        name: currentUser.fullName || '',
+        email: currentUser.email || '',
         contact: '',
       },
       notes: {
-        projectId: project.id,
-        projectSlug: project.slug,
-        type: 'guided_project',
-        priceInr: String(priceInr),
-        platform: 'DevForge Learning Studio',
+        itemType: 'project',
+        itemId: project.id,
+        userId: currentUser.id,
       },
-      theme: {
-        color: '#4f46e5',
-      },
+      theme: { color: '#4f46e5' },
       handler: async (response: any) => {
         try {
           const paymentId = response.razorpay_payment_id;
-          if (!paymentId || !String(paymentId).startsWith('pay_')) {
-            onError('Invalid or unconfirmed payment ID from gateway.');
-            return;
-          }
-          const orderId = response.razorpay_order_id || '';
+          const orderId = response.razorpay_order_id || order.orderId!;
           const signature = response.razorpay_signature || '';
 
-          const verifyRes = await fetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({
-              projectId: project.id,
-              paymentId,
-              orderId,
-              signature,
-              email: currentUser?.email || '',
-              amountInr: priceInr,
-            }),
-          });
+          if (!paymentId || !String(paymentId).startsWith('pay_') || !signature) {
+            onError('Invalid or unsigned payment response from gateway.');
+            return;
+          }
 
-          const data = await verifyRes.json().catch(() => ({}));
-          if (!verifyRes.ok || !data.success) {
-            onError(data.error || 'Server rejected project payment verification.');
+          const verified = await this.verifyPaymentOnServer({ paymentId, orderId, signature });
+          if (!verified.success || !verified.receipt) {
+            onError(verified.error || 'Server rejected project payment verification.');
             return;
           }
 
           this.recordLocalProjectPurchase(project.id);
+          this.recordLocalReceipt(verified.receipt);
+
           try {
-            confetti({
-              particleCount: 120,
-              spread: 80,
-              origin: { y: 0.6 },
-            });
+            confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
           } catch {}
-          const receipt: PaymentReceipt = data.receipt || {
-            receiptNumber: `DF-RCP-${new Date().getFullYear()}-${paymentId.slice(-8).toUpperCase()}`,
-            paymentId,
-            orderId: orderId || null,
-            userId: currentUser?.id || null,
-            userEmail: currentUser?.email || '',
-            userName: currentUser?.fullName || '',
-            itemType: 'project',
-            itemId: project.id,
-            itemTitle: `Guided Portfolio Project Pass (${project.title})`,
-            amountInr: priceInr,
-            currency: 'INR',
-            paymentMethod: 'ONLINE',
-            timestamp: new Date().toISOString(),
-            status: 'captured',
-            verificationHash: `df_rcp_${paymentId.slice(-16)}`,
-            issuer: 'DevForge Academy of Software Engineering',
-          };
 
-          PaymentService.recordLocalReceipt(receipt);
-
-          if (typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: receipt }));
-          }
-
-          onSuccess(paymentId, receipt);
+          window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: verified.receipt }));
+          onSuccess(paymentId, verified.receipt);
         } catch (err: any) {
           onError(err?.message || 'Payment processing failed');
         }
@@ -633,111 +527,62 @@ export class PaymentService {
       return;
     }
 
-    const amountPaise = this.ALL_PROJECTS_BUNDLE_PRICE_INR * 100; // 24900
-
-    let razorpayKey = (import.meta as any).env?.VITE_RAZORPAY_KEY_ID;
-    if (!razorpayKey) {
-      try {
-        const configRes = await fetch('/api/payment/config');
-        if (configRes.ok) {
-          const configData = await configRes.json();
-          if (configData.keyId) razorpayKey = configData.keyId;
-        }
-      } catch {}
-    }
-    if (!razorpayKey) {
-      razorpayKey = 'rzp_live_U0kHC7jXJDBq6g';
-    }
-
     if (!(window as any).Razorpay) {
       onError('Razorpay checkout SDK failed to load. Please refresh.');
       return;
     }
 
+    const order = await this.createServerOrder('bundle', 'all');
+    if (!order.success || !order.orderId) {
+      onError(order.error || 'Could not initiate bundle checkout order.');
+      return;
+    }
+
     const rzpOptions = {
-      key: razorpayKey,
-      amount: amountPaise,
+      key: order.keyId || 'rzp_live_U0kHC7jXJDBq6g',
+      amount: order.amount || this.ALL_PROJECTS_BUNDLE_PRICE_INR * 100,
       currency: 'INR',
+      order_id: order.orderId,
       name: 'DevForge Learning Studio',
       description: 'All-Projects Portfolio Pass (Full Bundle)',
       image: 'https://devforge-65f.pages.dev/favicon.ico',
       prefill: {
-        name: currentUser?.fullName || '',
-        email: currentUser?.email || '',
+        name: currentUser.fullName || '',
+        email: currentUser.email || '',
         contact: '',
       },
       notes: {
-        type: 'all_projects_bundle',
-        priceInr: '249',
-        platform: 'DevForge Learning Studio',
+        itemType: 'bundle',
+        itemId: 'all',
+        userId: currentUser.id,
       },
-      theme: {
-        color: '#4f46e5',
-      },
+      theme: { color: '#4f46e5' },
       handler: async (response: any) => {
         try {
           const paymentId = response.razorpay_payment_id;
-          if (!paymentId || !String(paymentId).startsWith('pay_')) {
-            onError('Invalid or unconfirmed payment ID from gateway.');
-            return;
-          }
-          const orderId = response.razorpay_order_id || '';
+          const orderId = response.razorpay_order_id || order.orderId!;
           const signature = response.razorpay_signature || '';
 
-          const verifyRes = await fetch('/api/payment/verify', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            credentials: 'include',
-            body: JSON.stringify({
-              projectId: 'all',
-              paymentId,
-              orderId,
-              signature,
-              email: currentUser?.email || '',
-              amountInr: this.ALL_PROJECTS_BUNDLE_PRICE_INR,
-            }),
-          });
+          if (!paymentId || !String(paymentId).startsWith('pay_') || !signature) {
+            onError('Invalid or unsigned payment response from gateway.');
+            return;
+          }
 
-          const data = await verifyRes.json().catch(() => ({}));
-          if (!verifyRes.ok || !data.success) {
-            onError(data.error || 'Server rejected bundle pass payment verification.');
+          const verified = await this.verifyPaymentOnServer({ paymentId, orderId, signature });
+          if (!verified.success || !verified.receipt) {
+            onError(verified.error || 'Server rejected bundle pass payment verification.');
             return;
           }
 
           this.recordLocalProjectPurchase('all');
+          this.recordLocalReceipt(verified.receipt);
+
           try {
-            confetti({
-              particleCount: 150,
-              spread: 90,
-              origin: { y: 0.6 },
-            });
+            confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
           } catch {}
-          const receipt: PaymentReceipt = data.receipt || {
-            receiptNumber: `DF-RCP-${new Date().getFullYear()}-${paymentId.slice(-8).toUpperCase()}`,
-            paymentId,
-            orderId: orderId || null,
-            userId: currentUser?.id || null,
-            userEmail: currentUser?.email || '',
-            userName: currentUser?.fullName || '',
-            itemType: 'bundle',
-            itemId: 'all',
-            itemTitle: 'All-Projects Portfolio Pass (Lifetime Bundle)',
-            amountInr: this.ALL_PROJECTS_BUNDLE_PRICE_INR,
-            currency: 'INR',
-            paymentMethod: 'ONLINE',
-            timestamp: new Date().toISOString(),
-            status: 'captured',
-            verificationHash: `df_rcp_${paymentId.slice(-16)}`,
-            issuer: 'DevForge Academy of Software Engineering',
-          };
 
-          PaymentService.recordLocalReceipt(receipt);
-
-          if (typeof window !== 'undefined') {
-            window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: receipt }));
-          }
-
-          onSuccess(paymentId, receipt);
+          window.dispatchEvent(new CustomEvent('devforge:view_receipt', { detail: verified.receipt }));
+          onSuccess(paymentId, verified.receipt);
         } catch (err: any) {
           onError(err?.message || 'Payment processing failed');
         }
