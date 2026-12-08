@@ -87,7 +87,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
     let active = true;
     setServerAccessDenied(false);
 
-    if (!propLesson.requiresServerContent || isFreePreview || !coursePurchased) {
+    if (!propLesson.requiresServerContent || (!isFreePreview && !coursePurchased)) {
       setHydratedLesson(null);
       setLoadingLessonContent(false);
       return;
@@ -131,6 +131,10 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
     const saved = ProgressStorage.getSavedCode(currentLesson.id, currentLesson.initialCode);
     const stats = ProgressStorage.getStats();
     const isCompleted = stats.completedLessonIds.includes(currentLesson.id);
+
+    if (!saved.trim() && currentLesson.initialCode.trim()) {
+      return currentLesson.initialCode;
+    }
 
     // If Python lesson has stale JS syntax (e.g. console.log or // 👉) in localStorage from cross-track cache
     if (
@@ -228,6 +232,13 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
       }).catch(console.error);
     }
   }, [lesson.id, hydratedLesson?.id]);
+
+  // If curriculum hydration from KV updates initialCode/media for the currently open lesson ID
+  useEffect(() => {
+    setCode((prev) => (!prev.trim() && lesson.initialCode.trim() ? getInitialEditorCode(lesson) : prev));
+    const targetTab = getInitialGuideTab(lesson);
+    setGuideTab((prev) => (prev === 'concept' && targetTab !== 'concept' ? targetTab : prev));
+  }, [lesson.id, lesson.initialCode, lesson.media, lesson.videoUrl]);
 
   const handleCodeChange = (newCode: string) => {
     setCode(newCode);

@@ -1,5 +1,10 @@
 import { Env, verifyAdminSession } from './_auth';
+import { ALL_TRACKS } from '../_serverData/data/courses';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from './_rateLimiter';
+
+const FREE_PREVIEW_LESSON_IDS = new Set<string>(
+  ALL_TRACKS.flatMap((track) => track.lessons.slice(0, 3).map((l) => l.id))
+);
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
   new Response(JSON.stringify(data), {
@@ -78,10 +83,14 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     let outCustom = customLessons || {};
     let outNew = newLessons || {};
 
-    // Non-admins receive only metadata for KV custom/new lessons; full bodies load via /api/content/lesson
+    // Non-admins receive only metadata for paid KV custom/new lessons; full bodies load via /api/content/lesson.
+    // Free-preview topics (first 3 lessons of each track) stay intact so their overrides & slides render immediately.
     if (!adminAuth.authorized) {
       outCustom = Object.fromEntries(
-        Object.entries(outCustom).map(([k, v]) => [k, sanitizeLessonToMetadata(v)])
+        Object.entries(outCustom).map(([k, v]) => [
+          k,
+          FREE_PREVIEW_LESSON_IDS.has(k) ? v : sanitizeLessonToMetadata(v),
+        ])
       );
       outNew = Object.fromEntries(
         Object.entries(outNew).map(([trackId, list]) => [
