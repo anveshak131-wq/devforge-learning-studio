@@ -147,6 +147,8 @@ export function App() {
     AuthService.syncServerSession().then(user => {
       if (user) {
         setCurrentUser(user);
+        ProgressStorage.syncFromCloud();
+        AuthService.syncUserCertificatesFromServer();
       }
     });
 
@@ -155,7 +157,11 @@ export function App() {
     if (searchParams.get('auth_success') === 'github') {
       confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
       AuthService.syncServerSession().then(u => {
-        if (u) setCurrentUser(u);
+        if (u) {
+          setCurrentUser(u);
+          ProgressStorage.syncFromCloud();
+          AuthService.syncUserCertificatesFromServer();
+        }
       });
       const cleanUrl = window.location.pathname + (window.location.hash || '');
       window.history.replaceState({}, document.title, cleanUrl);
@@ -164,9 +170,17 @@ export function App() {
       window.history.replaceState({}, document.title, cleanUrl);
     }
 
-    return CourseStorageService.subscribe(() => {
+    const unsubCourses = CourseStorageService.subscribe(() => {
       setAllTracks(CourseStorageService.getTracks());
     });
+    const unsubProgress = ProgressStorage.subscribe((mergedStats) => {
+      setUserStats({ ...mergedStats });
+    });
+
+    return () => {
+      unsubCourses();
+      unsubProgress();
+    };
   }, []);
 
   // Synchronize browser URL on Back / Forward history buttons
@@ -307,6 +321,8 @@ export function App() {
 
   const handleAuthSuccess = (user: UserType) => {
     setCurrentUser(user);
+    ProgressStorage.syncFromCloud();
+    AuthService.syncUserCertificatesFromServer();
     if (authModalConfig?.pendingTrack) {
       issueAndShowCertificate(authModalConfig.pendingTrack, user);
       setAuthModalConfig(null);

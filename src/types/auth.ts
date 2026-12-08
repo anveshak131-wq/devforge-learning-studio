@@ -78,9 +78,12 @@ export interface AdminAuditLog {
   lessonId?: string;
 }
 
+export type CertificateType = 'course' | 'project' | 'bughunter';
+
 export interface Certificate {
   id: string;
   credentialId: string;
+  certificateType?: CertificateType;
   userId: string;
   userName: string;
   trackId: string;
@@ -91,6 +94,14 @@ export interface Certificate {
   skillsVerified: string[];
   verificationHash: string;
   examScore?: number;
+  issuer?: string;
+  issuedByAdmin?: string;
+  issuanceReason?: string;
+  revoked?: boolean;
+  revokedAt?: string;
+  revokedReason?: string;
+  revokedByAdmin?: string;
+  signatureVerified?: boolean;
 }
 
 export interface AuthState {

@@ -20,6 +20,7 @@ import {
 import { getDailySprintForDate } from '../../data/dailySprints';
 import { UserStats, Track } from '../../types';
 import { CourseStorageService } from '../../services/courseStorageService';
+import { AuthService } from '../../services/authService';
 import { ALL_PROJECTS } from '../../data/projects';
 import { ProgressStorage } from '../../services/progressStorage';
 import { LanguageIcon } from '../common/LanguageIcon';
@@ -314,9 +315,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {tracks.map(track => {
-            const completedInTrack = track.lessons.filter(l => userStats.completedLessonIds.includes(l.id)).length;
-            const trackPercent = Math.round((completedInTrack / track.lessons.length) * 100);
-            const targetLesson = track.lessons.find(l => !userStats.completedLessonIds.includes(l.id)) || track.lessons[0];
+            const earnedCertTrackIds = new Set(
+              AuthService.getUserCertificates().map(c => String(c.trackId || '').toLowerCase())
+            );
+            const tStats = ProgressStorage.getTrackCompletionStats(track, userStats, earnedCertTrackIds);
+            const completedInTrack = tStats.completedCount;
+            const trackPercent = tStats.progressPercent;
+            const targetLesson = tStats.nextLesson;
 
             return (
               <div

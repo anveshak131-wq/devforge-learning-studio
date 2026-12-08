@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { Track, UserStats } from '../../types';
 import { CourseStorageService } from '../../services/courseStorageService';
+import { AuthService } from '../../services/authService';
+import { ProgressStorage } from '../../services/progressStorage';
 import { LanguageIcon } from '../common/LanguageIcon';
 
 interface TracksCatalogViewProps {
@@ -142,10 +144,14 @@ export const TracksCatalogView: React.FC<TracksCatalogViewProps> = ({
       {/* Course Grid: 20 Dedicated Course Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredTracks.map(track => {
-          const completedCount = track.lessons.filter(l => userStats.completedLessonIds.includes(l.id)).length;
-          const progressPercent = Math.round((completedCount / track.lessons.length) * 100);
-          const isDone = completedCount === track.lessons.length && track.lessons.length > 0;
-          const nextLesson = track.lessons.find(l => !userStats.completedLessonIds.includes(l.id)) || track.lessons[0];
+          const earnedCertTrackIds = new Set(
+            AuthService.getUserCertificates().map(c => String(c.trackId || '').toLowerCase())
+          );
+          const stats = ProgressStorage.getTrackCompletionStats(track, userStats, earnedCertTrackIds);
+          const completedCount = stats.completedCount;
+          const progressPercent = stats.progressPercent;
+          const isDone = stats.isGraduated;
+          const nextLesson = stats.nextLesson;
 
           return (
             <div

@@ -565,7 +565,8 @@ export class AuthService {
     trackTitle: string,
     language: Language,
     skillsVerified: string[],
-    examScore?: number
+    examScore?: number,
+    certificateType: 'course' | 'project' | 'bughunter' = 'course'
   ): Promise<Certificate | null> {
     try {
       const res = await fetch('/api/certificates', {
@@ -574,6 +575,7 @@ export class AuthService {
         credentials: 'include',
         body: JSON.stringify({
           action: 'issue',
+          certificateType,
           trackId,
           trackTitle,
           language,
@@ -673,7 +675,13 @@ export class AuthService {
     }
 
     const certUrl = this.getPublicVerificationUrl(cert.credentialId);
-    const certName = `${cert.trackTitle} - Professional Mastery`;
+    const suffix =
+      cert.certificateType === 'project'
+        ? 'Capstone Project Engineering'
+        : cert.certificateType === 'bughunter'
+        ? 'Production Debugger'
+        : 'Professional Mastery';
+    const certName = `${cert.trackTitle} - ${suffix}`;
     const orgName = 'DevForge Learning Studio';
 
     const params = new URLSearchParams({
@@ -726,6 +734,48 @@ export class AuthService {
     }
   }
 
+  static async syncUserCertificatesFromServer(): Promise<Certificate[]> {
+    try {
+      const res = await fetch('/api/certificates?mine=1', {
+        credentials: 'include',
+        headers: { 'Cache-Control': 'no-cache' },
+      });
+      if (!res.ok) return this.getUserCertificates();
+      const data = await res.json().catch(() => null);
+      if (!data || !data.success || !Array.isArray(data.certificates)) {
+        return this.getUserCertificates();
+      }
+
+      const serverCerts: Certificate[] = data.certificates;
+      const existing = this.getAllCertificates();
+      const map = new Map<string, Certificate>();
+      for (const c of existing) {
+        if (c && c.credentialId && !c.revoked) map.set(c.credentialId, c);
+      }
+      for (const c of serverCerts) {
+        if (c && c.credentialId) map.set(c.credentialId, c);
+      }
+
+      const merged = Array.from(map.values());
+      localStorage.setItem(CERTIFICATES_KEY, JSON.stringify(merged));
+
+      const currentUser = this.getCurrentUser();
+      if (currentUser) {
+        const nextIds = Array.from(
+          new Set([
+            ...(currentUser.earnedCertificateIds || []),
+            ...serverCerts.map((c) => c.credentialId),
+          ])
+        );
+        currentUser.earnedCertificateIds = nextIds;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      }
+      return serverCerts;
+    } catch {
+      return this.getUserCertificates();
+    }
+  }
+
   /**
    * Fetch and verify certificate from Cloudflare KV (with local cache fallback)
    */
@@ -740,11 +790,12 @@ export class AuthService {
 
     try {
       const res = await fetch(`/api/certificates?id=${encodeURIComponent(cleanId)}`);
-      if (res.ok) {
-        const data = await res.json();
-        if (data.success && data.certificate) {
-          return data.certificate;
-        }
+      const data = await res.json().catch(() => null);
+      if (res.status === 410 || data?.revoked) {
+        return null;
+      }
+      if (res.ok && data?.success && data.certificate) {
+        return data.certificate;
       }
     } catch (err) {
       console.warn('Network lookup for certificate failed, using local fallback:', err);

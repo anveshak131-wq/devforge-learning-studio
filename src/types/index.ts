@@ -82,6 +82,9 @@ export interface Lesson {
   testCases: TestCase[];
   initSqlSchema?: string; // Optional SQL schema setup for SQL lessons
   requiresServerContent?: boolean;
+  contentVersion?: number;
+  requiredVersion?: number;
+  updatedAt?: number;
 }
 
 export interface Track {
@@ -171,6 +174,9 @@ export interface UserStats {
   completedDailySprintDates?: string[];
   streakFreezeActive?: boolean;
   completedSystemDesignLevelIds?: string[];
+  completedLessonVersions?: Record<string, number>;
+  starterCodeHashes?: Record<string, string>;
+  progressUpdatedAt?: number;
 }
 
 export interface Badge {

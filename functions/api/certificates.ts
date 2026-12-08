@@ -1,6 +1,20 @@
-import { Env, getAuthenticatedSession, saveCanonicalUser } from './_auth';
-import { isValidExamTrack, loadServerExamStatus, signWithHmacSha256 } from './_examBank';
+import {
+  Env,
+  getAuthenticatedSession,
+  resolveCanonicalUser,
+  saveCanonicalUser,
+} from './_auth';
+import {
+  computeCertificateHash,
+  issueSignedCertificateToUser,
+  loadUserCertificatesFromKv,
+  normalizeCertificateType,
+  verifyCertificateSignature,
+} from './_certUtils';
+import { isValidExamTrack, loadServerExamStatus } from './_examBank';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from './_rateLimiter';
+
+const TOTAL_BUG_CHALLENGES = 6;
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
   new Response(JSON.stringify(data), {
@@ -19,14 +33,13 @@ export const onRequestOptions = async (context: { request: Request }) => {
 };
 
 /**
- * GET /api/certificates?id=DF-PY-2026-X8K2
- * Public read-only verification endpoint: verifies authentic credentials by ID from Cloudflare KV
+ * GET /api/certificates?id=DF-PY-2026-X8K2  (public verification lookup)
+ * GET /api/certificates?mine=1              (authenticated student's own certificates from KV)
  */
 export const onRequestGet = async (context: { request: Request; env: Env }) => {
   try {
     const { request, env } = context;
 
-    // Rate limiting: max 40 verification lookups per minute per IP to prevent scraper exhaustion
     const rateLimit = checkRateLimit(request, {
       keyPrefix: 'cert_get',
       maxRequests: 40,
@@ -41,71 +54,135 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     }
 
     if (!env || !env.DEVFORGE_KV) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'DEVFORGE_KV binding is missing or unavailable.',
-      }, 500, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error: 'DEVFORGE_KV binding is missing or unavailable.',
+        },
+        500,
+        request
+      );
     }
 
     const url = new URL(request.url);
-    const rawId = url.searchParams.get('id');
+    const mine = url.searchParams.get('mine');
 
+    // Authenticated recovery/sync of the signed-in student's certificates
+    if (mine === '1' || mine === 'true') {
+      const session = await getAuthenticatedSession(request, env);
+      if (!session.authenticated || !session.user) {
+        return JSON_RESPONSE(
+          { success: false, error: 'Authentication required to fetch your certificates.' },
+          401,
+          request
+        );
+      }
+
+      const canonical = await resolveCanonicalUser(env, {
+        userId: session.user.id,
+        email: session.user.email,
+        googleId: session.user.googleId,
+        githubId: session.user.githubId,
+      });
+      const targetUser = canonical || session.user;
+      const allCerts = await loadUserCertificatesFromKv(env, targetUser);
+      const activeCerts = allCerts.filter((c) => !c.revoked);
+
+      return JSON_RESPONSE(
+        {
+          success: true,
+          certificates: activeCerts,
+          revokedCount: allCerts.length - activeCerts.length,
+        },
+        200,
+        request
+      );
+    }
+
+    const rawId = url.searchParams.get('id');
     if (!rawId || !rawId.trim()) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'Credential ID parameter is required (e.g. ?id=DF-PY-2026-X8K2).',
-      }, 400, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error: 'Credential ID parameter is required (e.g. ?id=DF-PY-2026-X8K2).',
+        },
+        400,
+        request
+      );
     }
 
     const cleanId = rawId.trim();
-
-    // Validate ID length & alphanumeric format before querying KV
     if (!/^[A-Za-z0-9_-]{3,64}$/.test(cleanId)) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'Invalid credential ID format. Credential IDs must match /^[A-Za-z0-9_-]{3,64}$/ (between 3 and 64 alphanumeric characters, underscores, or hyphens).',
-      }, 400, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error:
+            'Invalid credential ID format. Credential IDs must match /^[A-Za-z0-9_-]{3,64}$/ (between 3 and 64 alphanumeric characters, underscores, or hyphens).',
+        },
+        400,
+        request
+      );
     }
 
-    // Look up by exact key or uppercase credential key
     let certificate = await env.DEVFORGE_KV.get(`certificate:${cleanId.toUpperCase()}`, { type: 'json' }).catch(() => null);
-
     if (!certificate) {
       certificate = await env.DEVFORGE_KV.get(`certificate:${cleanId}`, { type: 'json' }).catch(() => null);
     }
 
     if (!certificate) {
-      return JSON_RESPONSE({
-        success: false,
-        error: `Credential "${cleanId}" not found in DevForge verification registry.`,
-      }, 404, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error: `Credential "${cleanId}" not found in DevForge verification registry.`,
+        },
+        404,
+        request
+      );
     }
 
-    return JSON_RESPONSE({
-      success: true,
-      certificate,
-      verifiedAt: new Date().toISOString(),
-      issuer: 'DevForge Academy of Software Engineering',
-    }, 200, request);
+    const signatureVerified = await verifyCertificateSignature(env, certificate);
+    const isRevoked = certificate.revoked === true;
+
+    return JSON_RESPONSE(
+      {
+        success: !isRevoked,
+        certificate: {
+          ...certificate,
+          certificateType: normalizeCertificateType(certificate.certificateType),
+          signatureVerified,
+        },
+        signatureVerified,
+        revoked: isRevoked,
+        status: isRevoked ? 'revoked' : signatureVerified ? 'valid' : 'unverified',
+        error: isRevoked
+          ? `Credential "${cleanId}" has been revoked${certificate.revokedReason ? `: ${certificate.revokedReason}` : '.'}`
+          : undefined,
+        verifiedAt: new Date().toISOString(),
+        issuer: 'DevForge Academy of Software Engineering',
+      },
+      isRevoked ? 410 : 200,
+      request
+    );
   } catch (err: any) {
-    return JSON_RESPONSE({
-      success: false,
-      error: 'Failed to verify credential: ' + (err?.message || 'Internal error'),
-    }, 500, context?.request);
+    return JSON_RESPONSE(
+      {
+        success: false,
+        error: 'Failed to verify credential: ' + (err?.message || 'Internal error'),
+      },
+      500,
+      context?.request
+    );
   }
 };
 
 /**
  * POST /api/certificates
- * Strictly authenticated registration & issuance endpoint.
- * Enforces course enrollment eligibility, session ownership, anti-overwrite protection,
- * and generates server-side cryptographic SHA-256 signatures.
+ * Strictly authenticated issuance endpoint supporting Course, Guided Project, and BugHunter certificates.
  */
 export const onRequestPost = async (context: { request: Request; env: Env }) => {
   try {
     const { request, env } = context;
 
-    // Rate limiting: max 5 certificate registration/issuance requests per 10 minutes per IP
     const rateLimit = checkRateLimit(request, {
       keyPrefix: 'cert_post',
       maxRequests: 5,
@@ -120,19 +197,26 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     }
 
     if (!env || !env.DEVFORGE_KV) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'DEVFORGE_KV binding is missing or unavailable.',
-      }, 500, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error: 'DEVFORGE_KV binding is missing or unavailable.',
+        },
+        500,
+        request
+      );
     }
 
-    // 1. Authenticate caller session from canonical KV store
     const session = await getAuthenticatedSession(request, env);
     if (!session.authenticated || !session.user || !session.token) {
-      return JSON_RESPONSE({
-        success: false,
-        error: session.error || 'Authentication required. Please sign in to issue and register credentials.',
-      }, 401, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error: session.error || 'Authentication required. Please sign in to issue and register credentials.',
+        },
+        401,
+        request
+      );
     }
 
     const sessionToken = session.token;
@@ -144,190 +228,210 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       return JSON_RESPONSE({ success: false, error: 'Invalid JSON request payload.' }, 400, request);
     }
 
-    // 2. Action: Server-Side Authoritative Issuance (action: 'issue')
+    // Authoritative Issuance for Course / Project / BugHunter
     if (body.action === 'issue') {
-      const { trackId, trackTitle, language, skillsVerified } = body;
+      const { trackId, trackTitle, language, skillsVerified, certificateType: rawType } = body;
+      const certificateType = normalizeCertificateType(rawType);
+
       if (!trackId || !trackTitle) {
-        return JSON_RESPONSE({ success: false, error: 'Missing trackId or trackTitle for certificate issuance.' }, 400, request);
+        return JSON_RESPONSE(
+          { success: false, error: 'Missing trackId or trackTitle for certificate issuance.' },
+          400,
+          request
+        );
       }
 
       const cleanTrackId = String(trackId).toLowerCase().trim();
-
-      // Enrollment & Course Access Check
       const purchasedCourses = Array.isArray(sessionUser.purchasedCourses) ? sessionUser.purchasedCourses : [];
-      const hasAccess =
+      const purchasedProjects = Array.isArray(sessionUser.purchasedProjects) ? sessionUser.purchasedProjects : [];
+      const hasAllBundle =
         isSuperAdmin ||
         sessionUser.hasPromoAccess === true ||
-        purchasedCourses.includes(cleanTrackId) ||
         purchasedCourses.includes('all') ||
         purchasedCourses.includes('*');
 
-      if (!hasAccess) {
-        return JSON_RESPONSE({
-          success: false,
-          error: `Access denied: Enrollment or purchase is required to earn a verified certificate for track "${trackTitle}".`,
-        }, 403, request);
-      }
-
-      // Server-side Exam Score Verification for accredited tracks (Python & SQL)
       let scoreNum: number | undefined = undefined;
-      if (isValidExamTrack(cleanTrackId)) {
-        const examStatus = await loadServerExamStatus(env, sessionUser, cleanTrackId);
-        if (!isSuperAdmin && (examStatus.bestScore === null || examStatus.bestScore < 70)) {
-          return JSON_RESPONSE({
-            success: false,
-            error: `Graduation requirement not met: Pass the proctored ${cleanTrackId.toUpperCase()} certification exam (70%+) before claiming this certificate.`,
-          }, 403, request);
+
+      if (certificateType === 'course') {
+        const hasAccess = hasAllBundle || purchasedCourses.includes(cleanTrackId);
+        if (!hasAccess) {
+          return JSON_RESPONSE(
+            {
+              success: false,
+              error: `Access denied: Enrollment or purchase is required to earn a verified certificate for track "${trackTitle}".`,
+            },
+            403,
+            request
+          );
         }
-        if (examStatus.bestScore !== null) {
-          scoreNum = examStatus.bestScore;
+
+        if (isValidExamTrack(cleanTrackId)) {
+          const examStatus = await loadServerExamStatus(env, sessionUser, cleanTrackId);
+          if (!isSuperAdmin && (examStatus.bestScore === null || examStatus.bestScore < 70)) {
+            return JSON_RESPONSE(
+              {
+                success: false,
+                error: `Graduation requirement not met: Pass the proctored ${cleanTrackId.toUpperCase()} certification exam (70%+) before claiming this certificate.`,
+              },
+              403,
+              request
+            );
+          }
+          if (examStatus.bestScore !== null) {
+            scoreNum = examStatus.bestScore;
+          }
+        }
+      } else if (certificateType === 'project') {
+        const hasProjectAccess =
+          hasAllBundle ||
+          purchasedProjects.includes(cleanTrackId) ||
+          purchasedProjects.includes('all') ||
+          purchasedProjects.includes('*');
+
+        if (!hasProjectAccess) {
+          return JSON_RESPONSE(
+            {
+              success: false,
+              error: `Access denied: Project unlock or All-Access Pass required for "${trackTitle}".`,
+            },
+            403,
+            request
+          );
+        }
+
+        const progress = await env.DEVFORGE_KV.get(`progress:${sessionUser.id}`, { type: 'json' }).catch(() => null);
+        const completedProjects: string[] = Array.isArray(progress?.completedProjectIds)
+          ? progress.completedProjectIds
+          : [];
+        if (!isSuperAdmin && !completedProjects.includes(cleanTrackId)) {
+          return JSON_RESPONSE(
+            {
+              success: false,
+              error: `Completion requirement not met: Finish all milestones in "${trackTitle}" before claiming your project certificate.`,
+            },
+            403,
+            request
+          );
+        }
+      } else if (certificateType === 'bughunter') {
+        const progress = await env.DEVFORGE_KV.get(`progress:${sessionUser.id}`, { type: 'json' }).catch(() => null);
+        const completedBugs: string[] = Array.isArray(progress?.completedBugIds)
+          ? progress.completedBugIds
+          : [];
+        if (!isSuperAdmin && completedBugs.length < TOTAL_BUG_CHALLENGES) {
+          return JSON_RESPONSE(
+            {
+              success: false,
+              error: `Solve all ${TOTAL_BUG_CHALLENGES} BugHunter PR simulations (${completedBugs.length}/${TOTAL_BUG_CHALLENGES} solved) to claim the Production Debugger certificate.`,
+            },
+            403,
+            request
+          );
         }
       }
 
-      // Compute grade server-side based on verified exam score
-      const grade = (scoreNum !== undefined && scoreNum >= 90)
-        ? 'Distinction'
-        : (scoreNum !== undefined && scoreNum >= 80)
-        ? 'High Honors'
-        : 'Honors';
-
-      // Generate authoritative credential ID: DF-TR-YEAR-XXXX
-      const langPrefix = cleanTrackId.substring(0, 2).toUpperCase();
-      const randomPart = crypto.randomUUID().replace(/-/g, '').substring(0, 6).toUpperCase();
-      const year = new Date().getFullYear();
-      const credentialId = `DF-${langPrefix}-${year}-${randomPart}`;
-      const issuedAt = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
-      // Generate server-side HMAC-SHA256 signature
-      const signingSecret =
-        env.CERT_SIGNING_SECRET ||
-        env.GITHUB_CLIENT_SECRET ||
-        'devforge_server_signing_secret';
-      const hashData = `${credentialId}|${sessionUser.id}|${cleanTrackId}|${scoreNum ?? 'PASS'}|${grade}|${issuedAt}`;
-      const hashHex = (await signWithHmacSha256(signingSecret, hashData)).substring(0, 24);
-
-      const certificate = {
-        id: 'cert_' + crypto.randomUUID().replace(/-/g, '').substring(0, 8),
-        credentialId,
-        userId: sessionUser.id,
-        userName: sessionUser.fullName || sessionUser.email.split('@')[0],
+      const { certificate, reusedExisting } = await issueSignedCertificateToUser(env, {
+        targetUser: sessionUser,
+        sessionToken,
+        certificateType,
         trackId: cleanTrackId,
-        trackTitle,
-        language: language || cleanTrackId,
+        trackTitle: String(trackTitle).trim(),
+        language: String(language || cleanTrackId).trim(),
         skillsVerified: Array.isArray(skillsVerified) ? skillsVerified : [],
         examScore: scoreNum,
-        grade,
-        issuedAt,
-        registeredAt: new Date().toISOString(),
-        verificationHash: `df_v_${hashHex}`,
-        issuer: 'DevForge Academy of Software Engineering',
-      };
+      });
 
-      // Persist to Cloudflare KV
-      const writes: Promise<void>[] = [
-        env.DEVFORGE_KV.put(`certificate:${credentialId}`, JSON.stringify(certificate)),
-        env.DEVFORGE_KV.put(`certificate:${certificate.id}`, JSON.stringify(certificate)),
-      ];
-
-      // Add to user's earned credentials on canonical KV record
-      sessionUser.earnedCertificateIds = Array.isArray(sessionUser.earnedCertificateIds)
-        ? sessionUser.earnedCertificateIds
-        : [];
-      if (!sessionUser.earnedCertificateIds.includes(credentialId)) {
-        sessionUser.earnedCertificateIds.push(credentialId);
-        writes.push(saveCanonicalUser(env, sessionUser, sessionToken));
-      }
-
-      await Promise.all(writes);
-
-      return JSON_RESPONSE({
-        success: true,
-        credentialId,
-        certificate,
-        message: 'Graduation certificate officially verified, signed, and issued by DevForge.',
-      }, 200, request);
+      return JSON_RESPONSE(
+        {
+          success: true,
+          credentialId: certificate.credentialId,
+          certificate,
+          reusedExisting: Boolean(reusedExisting),
+          message: reusedExisting
+            ? 'Loaded your existing verified DevForge certificate.'
+            : 'Graduation certificate officially verified, signed, and issued by DevForge.',
+        },
+        200,
+        request
+      );
     }
 
-    // 3. Action: Register / Sync existing certificate payload (SuperAdmin Only)
+    // Legacy Direct Registration (SuperAdmin Only)
     if (!isSuperAdmin) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'Access denied: Direct certificate payload registration is deprecated and restricted to SuperAdmins. Please earn credentials through track examination (action: "issue").',
-      }, 403, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error:
+            'Access denied: Direct certificate payload registration is restricted to SuperAdmins. Please earn credentials through track/project/bughunter issuance (action: "issue").',
+        },
+        403,
+        request
+      );
     }
 
     const cert = body?.certificate;
     if (!cert || !cert.credentialId || !cert.trackTitle) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'Invalid certificate payload. Required fields: credentialId, trackTitle.',
-      }, 400, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error: 'Invalid certificate payload. Required fields: credentialId, trackTitle.',
+        },
+        400,
+        request
+      );
     }
 
     const cleanCredId = String(cert.credentialId).trim().toUpperCase();
     if (!/^[A-Za-z0-9_-]{3,64}$/.test(cleanCredId)) {
-      return JSON_RESPONSE({
-        success: false,
-        error: 'Invalid credential ID format in payload. Credential IDs must match /^[A-Za-z0-9_-]{3,64}$/.',
-      }, 400, request);
-    }
-    const trackId = String(cert.trackId || '').toLowerCase().trim();
-
-    // Check course enrollment eligibility
-    const purchasedCourses = Array.isArray(sessionUser.purchasedCourses) ? sessionUser.purchasedCourses : [];
-    const hasAccess =
-      isSuperAdmin ||
-      sessionUser.hasPromoAccess === true ||
-      purchasedCourses.includes(trackId) ||
-      purchasedCourses.includes('all') ||
-      purchasedCourses.includes('*');
-
-    if (!hasAccess && trackId) {
-      return JSON_RESPONSE({
-        success: false,
-        error: `Access denied: Enrollment or purchase is required to register a certificate for track "${trackId}".`,
-      }, 403, request);
+      return JSON_RESPONSE(
+        {
+          success: false,
+          error: 'Invalid credential ID format in payload. Credential IDs must match /^[A-Za-z0-9_-]{3,64}$/.',
+        },
+        400,
+        request
+      );
     }
 
-    // Anti-Overwrite Protection: Check if this credential ID already exists in KV
     const existingCert = await env.DEVFORGE_KV.get(`certificate:${cleanCredId}`, { type: 'json' }).catch(() => null);
     if (existingCert) {
-      if (existingCert.userId !== sessionUser.id && !isSuperAdmin) {
-        return JSON_RESPONSE({
-          success: false,
-          error: 'Security Alert: Credential ID already exists and is locked to another recipient. Overwriting is strictly prohibited.',
-        }, 403, request);
-      }
-
-      return JSON_RESPONSE({
-        success: true,
-        credentialId: cleanCredId,
-        certificate: existingCert,
-        message: 'Certificate is already registered and verified.',
-      }, 200, request);
+      return JSON_RESPONSE(
+        {
+          success: true,
+          credentialId: cleanCredId,
+          certificate: existingCert,
+          message: 'Certificate is already registered and verified.',
+        },
+        200,
+        request
+      );
     }
 
-    const verifiedUserName = (isSuperAdmin && cert.userName) 
-      ? String(cert.userName).trim() 
+    const certType = normalizeCertificateType(cert.certificateType);
+    const trackId = String(cert.trackId || '').toLowerCase().trim();
+    const verifiedUserName = cert.userName
+      ? String(cert.userName).trim()
       : String(sessionUser.fullName || sessionUser.email.split('@')[0]).trim();
-
     const verifiedUserId = sessionUser.id;
     const issuedAt = cert.issuedAt || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
-    const signingSecret =
-      env.CERT_SIGNING_SECRET ||
-      env.GITHUB_CLIENT_SECRET ||
-      'devforge_server_signing_secret';
-    const hashData = `${cleanCredId}|${verifiedUserId}|${trackId}|${cert.examScore ?? 'PASS'}|${cert.grade || 'Honors'}|${issuedAt}`;
-    const hashHex = (await signWithHmacSha256(signingSecret, hashData)).substring(0, 24);
+    const verificationHash = await computeCertificateHash(env, {
+      credentialId: cleanCredId,
+      certificateType: certType,
+      userId: verifiedUserId,
+      trackId,
+      examScore: typeof cert.examScore === 'number' ? cert.examScore : undefined,
+      grade: cert.grade || 'Honors',
+      issuedAt,
+    });
 
     const securedCert = {
       ...cert,
       credentialId: cleanCredId,
+      certificateType: certType,
       userId: verifiedUserId,
       userName: verifiedUserName,
       issuedAt,
-      verificationHash: `df_v_${hashHex}`,
+      verificationHash,
       registeredAt: new Date().toISOString(),
       issuer: 'DevForge Academy of Software Engineering',
     };
@@ -335,7 +439,6 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const writes: Promise<void>[] = [
       env.DEVFORGE_KV.put(`certificate:${cleanCredId}`, JSON.stringify(securedCert)),
     ];
-
     if (cert.id && typeof cert.id === 'string' && cert.id.trim() !== cleanCredId) {
       writes.push(env.DEVFORGE_KV.put(`certificate:${cert.id.trim()}`, JSON.stringify(securedCert)));
     }
@@ -350,16 +453,24 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     await Promise.all(writes);
 
-    return JSON_RESPONSE({
-      success: true,
-      credentialId: cleanCredId,
-      certificate: securedCert,
-      message: 'Certificate successfully verified and registered to public verification registry.',
-    }, 200, request);
+    return JSON_RESPONSE(
+      {
+        success: true,
+        credentialId: cleanCredId,
+        certificate: securedCert,
+        message: 'Certificate successfully verified and registered to public verification registry.',
+      },
+      200,
+      request
+    );
   } catch (err: any) {
-    return JSON_RESPONSE({
-      success: false,
-      error: 'Failed to persist certificate: ' + (err?.message || 'Internal error'),
-    }, 500, context?.request);
+    return JSON_RESPONSE(
+      {
+        success: false,
+        error: 'Failed to persist certificate: ' + (err?.message || 'Internal error'),
+      },
+      500,
+      context?.request
+    );
   }
 };

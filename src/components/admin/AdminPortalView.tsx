@@ -62,6 +62,7 @@ import {
 import { SlideStorageService } from '../../services/slideStorageService';
 import { AdminExamStudioTab } from './AdminExamStudioTab';
 import { AdminStudentCRMTab } from './AdminStudentCRMTab';
+import { AdminCertificatesTab } from './AdminCertificatesTab';
 
 interface AdminPortalViewProps {
   onNavigateLesson: (trackSlug: string, lessonId: string) => void;
@@ -76,7 +77,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   targetLessonId,
   targetTrackSlug
 }) => {
-  const [activeTab, setActiveTab] = useState<'editor' | 'video_studio' | 'exam_studio' | 'students' | 'security' | 'promos' | 'backup'>('editor');
+  const [activeTab, setActiveTab] = useState<'editor' | 'video_studio' | 'exam_studio' | 'certificates' | 'students' | 'security' | 'promos' | 'backup'>('editor');
   const [tracks, setTracks] = useState<Track[]>(() => CourseStorageService.getTracks());
   const [selectedTrackId, setSelectedTrackId] = useState<string>(targetTrackSlug || tracks[0]?.id || 'javascript');
   const [selectedLessonId, setSelectedLessonId] = useState<string>(targetLessonId || tracks[0]?.lessons[0]?.id || '');
@@ -85,6 +86,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   
   // Lesson form state
   const [formData, setFormData] = useState<Lesson | null>(null);
+  const [requireRecompletion, setRequireRecompletion] = useState(false);
   const [toastMessage, setToastMessage] = useState<{ text: string; type: 'success' | 'error' | 'info' } | null>(null);
 
   // New topic modal state
@@ -227,6 +229,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
     if (found.id !== selectedLessonId) {
       setSelectedLessonId(found.id);
     }
+    setRequireRecompletion(false);
     setFormData(JSON.parse(JSON.stringify(found)));
     if (found.requiresServerContent || !found.explanationMarkdown) {
       CourseStorageService.fetchFullLesson(currentTrack.id, found.id).then(res => {
@@ -244,9 +247,23 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   const handleSaveLesson = () => {
     if (!formData) return;
     const adminEmail = currentSession?.adminEmail || currentUser?.email || 'admin@devforge.internal';
-    const success = CourseStorageService.saveLesson(currentTrack.id, formData, adminEmail);
+    const nextVersion = (formData.contentVersion || 1) + 1;
+    const versionedLesson: Lesson = {
+      ...formData,
+      contentVersion: nextVersion,
+      requiredVersion: requireRecompletion ? nextVersion : (formData.requiredVersion || 1),
+      updatedAt: Date.now(),
+    };
+    const success = CourseStorageService.saveLesson(currentTrack.id, versionedLesson, adminEmail);
     if (success) {
-      showToast(`Topic "${formData.title}" successfully saved and updated in live courses!`, 'success');
+      setFormData(versionedLesson);
+      setRequireRecompletion(false);
+      showToast(
+        requireRecompletion
+          ? `Topic "${versionedLesson.title}" saved (v${nextVersion}, re-completion required for learners)!`
+          : `Topic "${versionedLesson.title}" successfully saved (v${nextVersion}) and updated in live courses!`,
+        'success'
+      );
       AdminSecurityService.touchSession();
     } else {
       showToast('Failed to save topic changes.', 'error');
@@ -732,6 +749,18 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
         </button>
 
         <button
+          onClick={() => setActiveTab('certificates')}
+          className={`px-4 py-2.5 text-xs font-bold flex items-center space-x-2 border-b-2 transition ${
+            activeTab === 'certificates'
+              ? 'border-emerald-500 text-white bg-slate-800/40'
+              : 'border-transparent text-slate-400 hover:text-white hover:bg-slate-800/20'
+          }`}
+        >
+          <Award className="w-4 h-4 text-emerald-400" />
+          <span>Certificates &amp; Reference</span>
+        </button>
+
+        <button
           onClick={() => setActiveTab('students')}
           className={`px-4 py-2.5 text-xs font-bold flex items-center space-x-2 border-b-2 transition ${
             activeTab === 'students'
@@ -965,6 +994,19 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>Delete</span>
                       </button>
+
+                      <label
+                        className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] text-slate-300 cursor-pointer hover:border-amber-500/40 transition"
+                        title="When checked, learners who already passed this lesson will be asked to re-verify against the updated version"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={requireRecompletion}
+                          onChange={e => setRequireRecompletion(e.target.checked)}
+                          className="rounded border-slate-600 bg-slate-900 text-amber-500 focus:ring-0"
+                        />
+                        <span>Require Re-completion</span>
+                      </label>
 
                       <button
                         onClick={handleSaveLesson}
@@ -2607,6 +2649,10 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
               </div>
             </div>
           </div>
+        )}
+
+        {activeTab === 'certificates' && (
+          <AdminCertificatesTab onShowToast={showToast} />
         )}
 
         {/* ================================================================= */}

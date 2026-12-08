@@ -111,7 +111,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             <button
               onClick={onReset}
               className="p-1.5 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition"
-              title="Reset code to starter template"
+              title="Reset to latest starter code"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>

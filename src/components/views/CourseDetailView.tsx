@@ -24,6 +24,8 @@ import {
 import { Track, UserStats, Lesson, TierLevel } from '../../types';
 import { User } from '../../types/auth';
 import { PaymentService } from '../../services/paymentService';
+import { AuthService } from '../../services/authService';
+import { ProgressStorage } from '../../services/progressStorage';
 import { LanguageIcon } from '../common/LanguageIcon';
 import { TRACK_OFFICIAL_DOCS } from '../../utils/lessonResources';
 import { CourseQuiz } from '../../types/quiz';
@@ -92,10 +94,14 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
   const [selectedTier, setSelectedTier] = useState<number | 'all'>('all');
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({});
 
-  const completedCount = track.lessons.filter(l => userStats.completedLessonIds.includes(l.id)).length;
-  const progressPercent = Math.round((completedCount / track.lessons.length) * 100);
-  const isCompleted = completedCount === track.lessons.length && track.lessons.length > 0;
-  const nextLesson = track.lessons.find(l => !userStats.completedLessonIds.includes(l.id)) || track.lessons[0];
+  const earnedCertTrackIds = new Set(
+    AuthService.getUserCertificates().map(c => String(c.trackId || '').toLowerCase())
+  );
+  const trackProgress = ProgressStorage.getTrackCompletionStats(track, userStats, earnedCertTrackIds);
+  const completedCount = trackProgress.completedCount;
+  const progressPercent = trackProgress.progressPercent;
+  const isCompleted = trackProgress.isGraduated;
+  const nextLesson = trackProgress.nextLesson;
   const officialDocs = TRACK_OFFICIAL_DOCS[track.language];
 
   // Course Quizzes & Certification Exams (Python, SQL)
@@ -443,7 +449,7 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
                 return null;
               }
 
-              const modCompleted = moduleLessons.filter(l => userStats.completedLessonIds.includes(l.id)).length;
+              const modCompleted = moduleLessons.filter(l => ProgressStorage.isLessonCompleteForUser(l, userStats)).length;
               const isModAllCompleted = modCompleted === moduleLessons.length;
               const isOpen = isModuleOpen(moduleKey, modIdx === 0 || modIdx === 1);
 
@@ -489,7 +495,9 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
                   {isOpen && (
                     <div className="divide-y divide-slate-800/50 bg-slate-950/60">
                       {filteredModuleLessons.map((lesson) => {
-                        const isLessonDone = userStats.completedLessonIds.includes(lesson.id);
+                        const isLessonDone = ProgressStorage.isLessonCompleteForUser(lesson, userStats);
+                        const isLessonUpdated = ProgressStorage.isLessonUpdatedForUser(lesson, userStats);
+                        const needsReverify = ProgressStorage.requiresRecompletionForUser(lesson, userStats);
                         const isNext = lesson.id === nextLesson.id;
                         const lessonIdx = track.lessons.findIndex(l => l.id === lesson.id);
                         const isFree = lessonIdx < 3;
@@ -537,6 +545,15 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
                                   {lesson.tierName && (
                                     <span className="px-1.5 py-0.2 rounded text-[10px] font-mono text-slate-400 bg-slate-800">
                                       {lesson.tierName}
+                                    </span>
+                                  )}
+                                  {needsReverify ? (
+                                    <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                      Re-verify
+                                    </span>
+                                  ) : isLessonUpdated && (
+                                    <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                      Updated
                                     </span>
                                   )}
                                 </div>

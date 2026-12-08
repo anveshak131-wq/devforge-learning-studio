@@ -208,7 +208,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     if (action === 'add' || action === 'update') {
       const checked = sanitizeAdminQuestion(body?.question, trackId);
       if (!checked.valid) {
-        return JSON_RESPONSE({ success: false, error: checked.error }, 400, request);
+        return JSON_RESPONSE({ success: false, error: (checked as { error: string }).error }, 400, request);
       }
 
       const q = checked.question;

@@ -46,6 +46,9 @@ function sanitizeLessonToMetadata(l: any) {
     hints: [],
     testCases: [],
     requiresServerContent: true,
+    contentVersion: l.contentVersion,
+    requiredVersion: l.requiredVersion,
+    updatedAt: l.updatedAt,
   };
 }
 

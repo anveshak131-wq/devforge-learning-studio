@@ -126,11 +126,11 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
     setGuideTab('concept');
   }, [lesson.id, lesson.category]);
 
-  // Helper to retrieve saved code, resetting stale pre-filled solutions if uncompleted
+  // Helper to retrieve saved code, auto-upgrading unmodified starter code and resetting stale spoilers
   const getInitialEditorCode = (currentLesson: Lesson): string => {
-    const saved = ProgressStorage.getSavedCode(currentLesson.id, currentLesson.initialCode);
     const stats = ProgressStorage.getStats();
-    const isCompleted = stats.completedLessonIds.includes(currentLesson.id);
+    const isLessonDone = ProgressStorage.isLessonCompleteForUser(currentLesson, stats);
+    const saved = ProgressStorage.getSavedCodeWithUpgrade(currentLesson.id, currentLesson.initialCode, isLessonDone);
 
     if (!saved.trim() && currentLesson.initialCode.trim()) {
       return currentLesson.initialCode;
@@ -141,19 +141,19 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
       currentLesson.language === 'python' &&
       (saved.includes('console.log') || saved.includes('// 👉') || saved.includes('function ') || saved.includes('const ') || saved.includes('let '))
     ) {
-      ProgressStorage.saveCode(currentLesson.id, currentLesson.initialCode);
+      ProgressStorage.resetToLatestStarter(currentLesson.id, currentLesson.initialCode);
       return currentLesson.initialCode;
     }
 
     // If user hasn't completed the lesson, but saved code has legacy emoji hints or matches solutionCode,
     // reset to the clean starter scaffold
     if (
-      !isCompleted &&
+      !isLessonDone &&
       (saved.includes('👉') ||
        (saved.trim() === currentLesson.solutionCode.trim() &&
         currentLesson.initialCode.trim() !== currentLesson.solutionCode.trim()))
     ) {
-      ProgressStorage.saveCode(currentLesson.id, currentLesson.initialCode);
+      ProgressStorage.resetToLatestStarter(currentLesson.id, currentLesson.initialCode);
       return currentLesson.initialCode;
     }
     return saved;
@@ -242,7 +242,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
 
   const handleCodeChange = (newCode: string) => {
     setCode(newCode);
-    ProgressStorage.saveCode(lesson.id, newCode);
+    ProgressStorage.saveCode(lesson.id, newCode, lesson.initialCode);
     setIsReadyToSubmit(false);
   };
 
@@ -341,14 +341,20 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
 
   const nextLesson = track.lessons[currentIndex + 1];
   const prevLesson = track.lessons[currentIndex - 1];
-  const isCompleted = userStats.completedLessonIds.includes(lesson.id);
-  const completedInTrack = track.lessons.filter(l => userStats.completedLessonIds.includes(l.id)).length;
-  const progressPercent = Math.round((completedInTrack / track.lessons.length) * 100);
+  const isCompleted = ProgressStorage.isLessonCompleteForUser(lesson, userStats);
+  const isLessonUpdated = ProgressStorage.isLessonUpdatedForUser(lesson, userStats);
+  const needsReverify = ProgressStorage.requiresRecompletionForUser(lesson, userStats);
+  const earnedCertTrackIds = new Set(
+    AuthService.getUserCertificates().map(c => String(c.trackId || '').toLowerCase())
+  );
+  const trackProgress = ProgressStorage.getTrackCompletionStats(track, userStats, earnedCertTrackIds);
+  const completedInTrack = trackProgress.completedCount;
+  const progressPercent = trackProgress.progressPercent;
   const allTestsPassed = testResults && testResults.length > 0 && testResults.every(t => t.passed);
 
   const handleSubmitAndProceed = () => {
-    // Award XP and mark complete strictly upon submission
-    const nextStats = ProgressStorage.markLessonComplete(lesson.id, lesson.xp);
+    // Award XP on first completion and record completed contentVersion
+    const nextStats = ProgressStorage.markLessonComplete(lesson.id, lesson.xp, lesson.contentVersion || 1);
     onStatsUpdate(nextStats);
 
     if (nextLesson) {
@@ -360,7 +366,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
 
   const handleReset = () => {
     setCode(lesson.initialCode);
-    ProgressStorage.saveCode(lesson.id, lesson.initialCode);
+    ProgressStorage.resetToLatestStarter(lesson.id, lesson.initialCode);
     setExecutionResult(null);
     setTestResults(null);
     setIsReadyToSubmit(false);
@@ -414,10 +420,22 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
             <span className="text-white font-semibold truncate max-w-xs">{lesson.title}</span>
           </div>
 
-          {isCompleted && (
+          {needsReverify ? (
+            <span className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-semibold">
+              <Sparkles className="w-3 h-3" />
+              <span>Re-verify Required</span>
+            </span>
+          ) : isCompleted && (
             <span className="flex items-center space-x-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold">
               <CheckCircle2 className="w-3 h-3" />
               <span>Passed</span>
+            </span>
+          )}
+
+          {isCompleted && isLessonUpdated && !needsReverify && (
+            <span className="hidden sm:inline-flex items-center space-x-1 px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px] font-semibold">
+              <Sparkles className="w-2.5 h-2.5" />
+              <span>Updated</span>
             </span>
           )}
 
@@ -526,7 +544,8 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
                   )
                   .map((l) => {
                     const isCurrent = l.id === lesson.id;
-                    const isDone = userStats.completedLessonIds.includes(l.id);
+                    const isDone = ProgressStorage.isLessonCompleteForUser(l, userStats);
+                    const hasUpdate = ProgressStorage.isLessonUpdatedForUser(l, userStats);
                     const lIdx = track.lessons.findIndex(item => item.id === l.id);
                     const isLFree = lIdx < 3;
                     return (
@@ -553,6 +572,11 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
                             <Circle className={`w-4 h-4 shrink-0 ${isCurrent ? 'text-indigo-400' : 'text-slate-600'}`} />
                           )}
                           <span className="truncate">{l.title}</span>
+                          {hasUpdate && (
+                            <span className="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[9px] font-semibold shrink-0">
+                              Updated
+                            </span>
+                          )}
                         </div>
                         <span className="text-[10px] font-mono text-slate-500 shrink-0">
                           {isLFree ? 'FREE' : `+${l.xp} XP`}
@@ -571,7 +595,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
                 }, {} as Record<string, Lesson[]>)
               ).map(([categoryName, catLessons]) => {
                 const isExpanded = expandedCategories[categoryName] ?? true;
-                const completedInCat = catLessons.filter(l => userStats.completedLessonIds.includes(l.id)).length;
+                const completedInCat = catLessons.filter(l => ProgressStorage.isLessonCompleteForUser(l, userStats)).length;
                 const isCatDone = completedInCat === catLessons.length;
                 const hasActive = catLessons.some(l => l.id === lesson.id);
 
@@ -604,7 +628,8 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
                       <div className="p-1.5 space-y-1">
                         {catLessons.map((l) => {
                           const isCurrent = l.id === lesson.id;
-                          const isDone = userStats.completedLessonIds.includes(l.id);
+                          const isDone = ProgressStorage.isLessonCompleteForUser(l, userStats);
+                          const hasUpdate = ProgressStorage.isLessonUpdatedForUser(l, userStats);
                           const lIdx = track.lessons.findIndex(item => item.id === l.id);
                           const isLFree = lIdx < 3;
                           return (
@@ -631,6 +656,11 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
                                   <Circle className={`w-3.5 h-3.5 shrink-0 ${isCurrent ? 'text-indigo-400' : 'text-slate-600'}`} />
                                 )}
                                 <span className="truncate">{l.title}</span>
+                                {hasUpdate && (
+                                  <span className="px-1.5 py-0.2 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[9px] font-semibold shrink-0">
+                                    Updated
+                                  </span>
+                                )}
                               </div>
                               <span className="text-[10px] font-mono text-slate-500 shrink-0">
                                 {isLFree ? 'FREE' : `+${l.xp} XP`}
@@ -713,6 +743,34 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
 
             <h1 className="text-xl font-extrabold text-white tracking-tight">{lesson.title}</h1>
             <p className="text-xs text-slate-300 leading-relaxed">{lesson.description}</p>
+
+            {(isLessonUpdated || needsReverify) && (
+              <div className={`p-3 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs ${
+                needsReverify
+                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                  : 'bg-sky-500/10 border-sky-500/30 text-sky-200'
+              }`}>
+                <div className="leading-relaxed">
+                  {needsReverify ? (
+                    <span>
+                      <strong>Major Update:</strong> This lesson was revised. Load the latest starter and re-submit to verify completion.
+                    </span>
+                  ) : (
+                    <span>
+                      <strong>Lesson Updated:</strong> New content or starter challenge is available (your progress and XP stay saved).
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold text-[11px] flex items-center space-x-1 shrink-0 transition"
+                >
+                  <RotateCcw className="w-3 h-3 text-cyan-400" />
+                  <span>Load Latest Starter</span>
+                </button>
+              </div>
+            )}
           </div>
 
           {(() => {

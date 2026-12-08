@@ -14,13 +14,19 @@ import {
   ExternalLink,
   Share2,
   Receipt,
-  CreditCard
+  CreditCard,
+  Bug,
+  Layers
 } from 'lucide-react';
 import { Certificate, User as UserType, PaymentReceipt } from '../../types/auth';
 import { UserStats } from '../../types';
 import { CourseStorageService } from '../../services/courseStorageService';
+import { ALL_PROJECTS } from '../../data/projects';
+import { ALL_BUG_CHALLENGES } from '../../data/bugChallenges';
 import { AuthService } from '../../services/authService';
 import { PaymentService } from '../../services/paymentService';
+import { ProgressStorage } from '../../services/progressStorage';
+import { getCertificateTheme } from '../../utils/certificateTemplates';
 import { LanguageIcon } from '../common/LanguageIcon';
 
 const LinkedInIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
@@ -53,14 +59,44 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(currentUser?.fullName || '');
   const [activeVaultTab, setActiveVaultTab] = useState<'certificates' | 'receipts'>('certificates');
-
-  const userCerts = AuthService.getUserCertificates();
+  const [userCerts, setUserCerts] = useState<Certificate[]>(() => AuthService.getUserCertificates());
+  const [claimingId, setClaimingId] = useState<string | null>(null);
   const receipts = PaymentService.getLocalReceipts();
 
-  // Ensure all local certificates are synced to Cloudflare KV for public verification
+  // Pull server-issued / recovered certificates from Cloudflare KV
   useEffect(() => {
-    AuthService.syncAllLocalCertificatesToCloud();
-  }, []);
+    AuthService.syncUserCertificatesFromServer().then(() => {
+      setUserCerts(AuthService.getUserCertificates());
+    });
+  }, [currentUser?.id]);
+
+  const handleClaimSpecialCertificate = async (params: {
+    certificateType: 'project' | 'bughunter';
+    trackId: string;
+    trackTitle: string;
+    language: any;
+    skillsVerified: string[];
+  }) => {
+    if (!currentUser) {
+      onOpenAuth();
+      return;
+    }
+    setClaimingId(params.trackId);
+    await ProgressStorage.pushToCloud();
+    const cert = await AuthService.issueCertificateOnServer(
+      params.trackId,
+      params.trackTitle,
+      params.language,
+      params.skillsVerified,
+      undefined,
+      params.certificateType
+    );
+    setClaimingId(null);
+    if (cert) {
+      setUserCerts(AuthService.getUserCertificates());
+      onViewCertificate(cert);
+    }
+  };
 
   const handleSaveName = (e: React.FormEvent) => {
     e.preventDefault();
@@ -279,15 +315,17 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {userCerts.map((cert) => (
+            {userCerts.map((cert) => {
+              const theme = getCertificateTheme(cert.certificateType);
+              return (
               <div
                 key={cert.id}
-                className="p-5 rounded-2xl bg-gradient-to-tr from-slate-900 via-slate-900/90 to-amber-950/20 border border-amber-500/40 space-y-4 shadow-xl flex flex-col justify-between"
+                className={`p-5 rounded-2xl bg-gradient-to-tr ${theme.cardBgClass} border ${theme.cardBorderClass} space-y-4 shadow-xl flex flex-col justify-between`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
-                      Official Credential
+                    <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${theme.badgeClass}`}>
+                      {theme.shortBadge}
                     </span>
                     <button
                       onClick={() => handleOpenVerify(cert.credentialId)}
@@ -346,7 +384,8 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
@@ -360,9 +399,13 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {CourseStorageService.getTracks().map(track => {
-            const completedCount = track.lessons.filter(l => userStats.completedLessonIds.includes(l.id)).length;
-            const total = track.lessons.length;
-            const isCompleted = completedCount === total;
+            const earnedCertTrackIds = new Set(
+              userCerts.map(c => String(c.trackId || '').toLowerCase())
+            );
+            const tStats = ProgressStorage.getTrackCompletionStats(track, userStats, earnedCertTrackIds);
+            const completedCount = tStats.completedCount;
+            const total = tStats.totalCount;
+            const isCompleted = tStats.isGraduated;
 
             return (
               <div
@@ -376,7 +419,7 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                       <span>{track.language}</span>
                     </span>
                     <span className="text-xs font-mono text-slate-400">
-                      {completedCount}/{total} Lessons
+                      {completedCount}/{total} Lessons{tStats.newBonusCount > 0 ? ` (+${tStats.newBonusCount} bonus)` : ''}
                     </span>
                   </div>
 
@@ -386,7 +429,7 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                   <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-2">
                     <div
                       className={`h-full bg-gradient-to-r ${track.color}`}
-                      style={{ width: `${(completedCount / total) * 100}%` }}
+                      style={{ width: `${tStats.progressPercent}%` }}
                     />
                   </div>
                 </div>
@@ -410,6 +453,124 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                     <span>{isCompleted ? 'Review Course' : 'Continue Course'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Capstone Projects & BugHunter Certificates */}
+      <div className="space-y-4">
+        <h2 className="text-lg font-bold text-white tracking-tight flex items-center space-x-2">
+          <Layers className="w-5 h-5 text-cyan-400" />
+          <span>Guided Projects &amp; BugHunter Credentials</span>
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* BugHunter Production Debugger Credential */}
+          {(() => {
+            const solvedBugs = userStats.completedBugIds || [];
+            const totalBugs = ALL_BUG_CHALLENGES.length;
+            const isBugReady = solvedBugs.length >= totalBugs;
+            const existingBugCert = userCerts.find(
+              (c) => c.certificateType === 'bughunter' && !c.revoked
+            );
+            return (
+              <div className="p-5 rounded-2xl bg-slate-900/60 border border-emerald-500/30 flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
+                      <Bug className="w-3 h-3" />
+                      <span>Production Debugger</span>
+                    </span>
+                    <span className="text-xs font-mono text-slate-400">
+                      {solvedBugs.length}/{totalBugs} Incidents
+                    </span>
+                  </div>
+                  <h3 className="text-base font-bold text-white">BugHunter Arena Credential</h3>
+                  <p className="text-xs text-slate-400">
+                    Patch all {totalBugs} production PR incident simulations to earn the Certified Production Debugger credential.
+                  </p>
+                </div>
+                <div className="pt-2 flex items-center justify-between">
+                  <span className={`text-xs font-semibold ${isBugReady ? 'text-emerald-400' : 'text-slate-400'}`}>
+                    {existingBugCert ? 'Issued' : isBugReady ? 'Eligible to Claim' : `${totalBugs - solvedBugs.length} PR(s) remaining`}
+                  </span>
+                  {existingBugCert ? (
+                    <button
+                      onClick={() => onViewCertificate(existingBugCert)}
+                      className="px-3.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold"
+                    >
+                      View Credential
+                    </button>
+                  ) : isBugReady && (
+                    <button
+                      disabled={claimingId === 'bughunter-arena'}
+                      onClick={() =>
+                        handleClaimSpecialCertificate({
+                          certificateType: 'bughunter',
+                          trackId: 'bughunter-arena',
+                          trackTitle: `BugHunter Production PR Debugging Arena (${totalBugs}/${totalBugs} Incidents)`,
+                          language: 'typescript',
+                          skillsVerified: ALL_BUG_CHALLENGES.map((b) => b.category),
+                        })
+                      }
+                      className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-50"
+                    >
+                      {claimingId === 'bughunter-arena' ? 'Issuing...' : 'Claim Debugger Cert'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
+
+          {/* Completed Guided Projects */}
+          {ALL_PROJECTS.filter((p) => userStats.completedProjectIds.includes(p.id)).map((proj) => {
+            const existingProjCert = userCerts.find(
+              (c) => c.certificateType === 'project' && c.trackId.toLowerCase() === proj.id.toLowerCase() && !c.revoked
+            );
+            return (
+              <div key={proj.id} className="p-5 rounded-2xl bg-slate-900/60 border border-cyan-500/30 flex flex-col justify-between space-y-4">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                      Capstone Project
+                    </span>
+                    <span className="text-xs font-mono text-emerald-400">Completed</span>
+                  </div>
+                  <h3 className="text-base font-bold text-white">{proj.title}</h3>
+                  <p className="text-xs text-slate-400">{proj.tagline}</p>
+                </div>
+                <div className="pt-2 flex items-center justify-between">
+                  <span className="text-xs text-cyan-300 font-semibold">
+                    {existingProjCert ? 'Issued' : 'Eligible to Claim'}
+                  </span>
+                  {existingProjCert ? (
+                    <button
+                      onClick={() => onViewCertificate(existingProjCert)}
+                      className="px-3.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-bold"
+                    >
+                      View Credential
+                    </button>
+                  ) : (
+                    <button
+                      disabled={claimingId === proj.id}
+                      onClick={() =>
+                        handleClaimSpecialCertificate({
+                          certificateType: 'project',
+                          trackId: proj.id,
+                          trackTitle: proj.title,
+                          language: proj.language,
+                          skillsVerified: proj.skillsLearned || proj.whatYouWillBuild || [],
+                        })
+                      }
+                      className="px-3.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold disabled:opacity-50"
+                    >
+                      {claimingId === proj.id ? 'Issuing...' : 'Claim Project Cert'}
+                    </button>
+                  )}
                 </div>
               </div>
             );
