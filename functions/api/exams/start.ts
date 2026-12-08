@@ -187,6 +187,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         expiresAtMs,
         timeLimitSeconds: generated.timeLimitSeconds,
         answerKey: generated.answerKey,
+        serverFocusViolations: 0,
+        strikeLog: [],
         submittedAt: null,
       }),
       { expirationTtl: generated.timeLimitSeconds + 900 }

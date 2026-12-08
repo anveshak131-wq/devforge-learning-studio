@@ -119,7 +119,7 @@ export class ExamEngine {
         success: true,
         examSessionId: data.examSessionId,
         questions: data.questions || [],
-        timeLimitSeconds: data.timeLimitSeconds || (isWarmupMock ? 180 : 1500),
+        timeLimitSeconds: data.timeLimitSeconds || (isWarmupMock ? 180 : 720),
         title: data.title,
         subtitle: data.subtitle,
       };
@@ -128,6 +128,32 @@ export class ExamEngine {
         success: false,
         error: err?.message || 'Network error starting exam session.',
       };
+    }
+  }
+
+  /**
+   * Persist focus/fullscreen strike immediately on the server KV exam session.
+   */
+  static async recordServerStrike(
+    examSessionId: string,
+    reason: string
+  ): Promise<{ serverFocusViolations?: number; flagged?: boolean }> {
+    try {
+      const res = await fetch('/api/exams/strike', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        keepalive: true,
+        body: JSON.stringify({ examSessionId, reason }),
+      });
+      if (!res.ok) return {};
+      const data = await res.json().catch(() => ({}));
+      return {
+        serverFocusViolations: data.serverFocusViolations,
+        flagged: data.flagged,
+      };
+    } catch {
+      return {};
     }
   }
 

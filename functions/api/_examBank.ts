@@ -312,13 +312,13 @@ export function buildDynamicExamFromPool(
   return {
     questions: sanitizedQuestions,
     answerKey,
-    timeLimitSeconds: isWarmupMock ? 180 : 1500,
+    timeLimitSeconds: isWarmupMock ? 180 : 720,
     title: isWarmupMock
       ? `${meta.label} Warm-Up Mock Test`
       : `${meta.label} Official Certification Exam`,
     subtitle: isWarmupMock
       ? '5 Sample Questions • 3 Minutes • Zero-stress interface practice'
-      : '20 Proctored Questions • 25 Minutes • Passing Mark: 70%',
+      : '20 Proctored Questions • 12 Minutes • Passing Mark: 70%',
   };
 }
 

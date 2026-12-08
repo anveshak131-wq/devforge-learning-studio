@@ -29,6 +29,7 @@ import { ExamEngine, MAX_EXAM_ATTEMPTS, RETAKE_FEE_INR } from '../../services/ex
 import { AuthService } from '../../services/authService';
 import { CandidateTranscriptModal } from './CandidateTranscriptModal';
 import { PaymentService } from '../../services/paymentService';
+import { renderFormattedText } from '../../utils/formatInlineCode';
 
 interface ProctoredExamModalProps {
   isOpen: boolean;
@@ -67,9 +68,11 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
   const [examError, setExamError] = useState<string | null>(null);
 
   // Timers & Proctoring Surveillance
-  const [timeRemaining, setTimeRemaining] = useState(1500); // 25 mins default
+  const [timeRemaining, setTimeRemaining] = useState(720); // 12 mins default
   const [focusViolations, setFocusViolations] = useState(0);
   const [isPausedFullscreen, setIsPausedFullscreen] = useState(false);
+  const [isFullscreenActive, setIsFullscreenActive] = useState(false);
+  const [isWindowFocused, setIsWindowFocused] = useState(true);
   const [fullscreenPauseCountdown, setFullscreenPauseCountdown] = useState(15);
   const [isDevToolsDetected, setIsDevToolsDetected] = useState(false);
 
@@ -130,7 +133,10 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
       setUserAnswers({});
       setFlaggedQuestions({});
       setFocusViolations(0);
+      setTimeRemaining(720);
       setIsPausedFullscreen(false);
+      setIsFullscreenActive(false);
+      setIsWindowFocused(true);
       setIsDevToolsDetected(false);
       setAttemptResult(null);
       setTranscript(null);
@@ -145,11 +151,32 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
   useEffect(() => {
     if (screen !== 'exam') return;
 
-    const recordFocusStrike = () => {
+    if (!isWarmupMock) {
+      const fsActive = Boolean(document.fullscreenElement);
+      const winFocused = !document.hidden && (typeof document.hasFocus !== 'function' || document.hasFocus());
+      setIsFullscreenActive(fsActive);
+      setIsWindowFocused(winFocused);
+      if (!fsActive || !winFocused) {
+        setIsPausedFullscreen(true);
+        setFullscreenPauseCountdown(15);
+      }
+    }
+
+    const recordFocusStrike = (reason: string) => {
+      if (isWarmupMock) return;
       const now = Date.now();
       // Debounce simultaneous visibilitychange + window.blur events for a single tab switch
       if (now - lastViolationAtRef.current < 400) return;
       lastViolationAtRef.current = now;
+
+      const sessionId = latestExamRef.current.examSessionId;
+      if (sessionId) {
+        ExamEngine.recordServerStrike(sessionId, reason).then(({ serverFocusViolations }) => {
+          if (typeof serverFocusViolations === 'number') {
+            setFocusViolations((prev) => Math.max(prev, serverFocusViolations));
+          }
+        });
+      }
 
       setFocusViolations((prev) => {
         const next = prev + 1;
@@ -163,22 +190,49 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
 
     // 1. Tab-Switch / Focus Surveillance (Visibility Change & Blur)
     const handleVisibilityChange = () => {
-      if (document.hidden) {
-        recordFocusStrike();
+      if (document.hidden && !isWarmupMock) {
+        setIsWindowFocused(false);
+        setIsPausedFullscreen(true);
+        setFullscreenPauseCountdown(15);
+        recordFocusStrike('tab_hidden');
+      } else if (!document.hidden && typeof document.hasFocus === 'function' && document.hasFocus()) {
+        setIsWindowFocused(true);
       }
     };
 
     const handleWindowBlur = () => {
-      recordFocusStrike();
+      if (isWarmupMock) return;
+      setIsWindowFocused(false);
+      setIsPausedFullscreen(true);
+      setFullscreenPauseCountdown(15);
+      recordFocusStrike('window_blur');
     };
 
-    // 2. Fullscreen Change Listener
+    const handleWindowFocus = () => {
+      setIsWindowFocused(true);
+      if (Boolean(document.fullscreenElement)) {
+        setIsPausedFullscreen(false);
+      }
+    };
+
+    // 2. Fullscreen & Split-Screen Surveillance
     const handleFullscreenChange = () => {
-      if (!document.fullscreenElement && screen === 'exam') {
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreenActive(active);
+      if (!active && !isWarmupMock) {
         setIsPausedFullscreen(true);
         setFullscreenPauseCountdown(15);
-      } else {
+        recordFocusStrike('fullscreen_exited');
+      } else if (active && !document.hidden) {
         setIsPausedFullscreen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (isWarmupMock) return;
+      const availW = window.screen?.availWidth || window.innerWidth;
+      if (!document.fullscreenElement && window.innerWidth < availW * 0.85) {
+        setIsPausedFullscreen(true);
       }
     };
 
@@ -210,27 +264,35 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
 
     document.addEventListener('visibilitychange', handleVisibilityChange);
     window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener('focus', handleWindowFocus);
     document.addEventListener('fullscreenchange', handleFullscreenChange);
+    window.addEventListener('resize', handleResize);
     window.addEventListener('keydown', handleKeyDown);
     document.addEventListener('contextmenu', handleContextMenu);
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('blur', handleWindowBlur);
+      window.removeEventListener('focus', handleWindowFocus);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('contextmenu', handleContextMenu);
     };
-  }, [screen]);
+  }, [screen, isWarmupMock]);
 
-  // Fullscreen Pause Countdown
+  // Fullscreen Pause Countdown (Official Proctored Mode only)
   useEffect(() => {
-    if (isPausedFullscreen && screen === 'exam') {
+    if (!isWarmupMock && isPausedFullscreen && screen === 'exam') {
       pauseIntervalRef.current = setInterval(() => {
         setFullscreenPauseCountdown((prev) => {
           if (prev <= 1) {
             clearInterval(pauseIntervalRef.current);
-            handleAutoSubmit(focusViolations + 1);
+            const flaggedStrikes = Math.max(3, latestExamRef.current.focusViolations + 1);
+            if (latestExamRef.current.examSessionId) {
+              ExamEngine.recordServerStrike(latestExamRef.current.examSessionId, 'fullscreen_timeout');
+            }
+            handleAutoSubmit(flaggedStrikes);
             return 0;
           }
           return prev - 1;
@@ -243,7 +305,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
     return () => {
       if (pauseIntervalRef.current) clearInterval(pauseIntervalRef.current);
     };
-  }, [isPausedFullscreen, screen, focusViolations]);
+  }, [isWarmupMock, isPausedFullscreen, screen, focusViolations]);
 
   // Main Exam Countdown Timer
   useEffect(() => {
@@ -283,11 +345,29 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
       return;
     }
 
+    // Request Fullscreen SYNCHRONOUSLY inside user click gesture BEFORE awaiting network API
+    let fsPromise: Promise<void> = Promise.resolve();
+    if (!warmup && document.documentElement.requestFullscreen) {
+      try {
+        const req = document.documentElement.requestFullscreen();
+        if (req && typeof req.then === 'function') {
+          fsPromise = req.catch((err) => {
+            console.warn('Fullscreen request blocked:', err);
+          });
+        }
+      } catch (err) {
+        console.warn('Fullscreen request error:', err);
+      }
+    }
+
     setExamActionLoading(true);
-    const started = await ExamEngine.startServerExam(trackId, warmup);
+    const [started] = await Promise.all([ExamEngine.startServerExam(trackId, warmup), fsPromise]);
     setExamActionLoading(false);
 
     if (!started.success || !started.examSessionId || !started.questions) {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
       if (started.requiresAuth && onOpenAuth) {
         onOpenAuth({
           title: 'Sign In Required',
@@ -299,34 +379,35 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
       return;
     }
 
+    const fsOk = warmup || Boolean(document.fullscreenElement);
     isSubmittingRef.current = false;
     setIsWarmupMock(warmup);
     setExamSessionId(started.examSessionId);
     setExamQuestions(started.questions);
-    setTimeRemaining(started.timeLimitSeconds || (warmup ? 180 : 1500));
+    setTimeRemaining(started.timeLimitSeconds || (warmup ? 180 : 720));
     setCurrentIndex(0);
     setUserAnswers({});
     setFlaggedQuestions({});
     setFocusViolations(0);
+    setIsFullscreenActive(Boolean(document.fullscreenElement));
+    setIsWindowFocused(true);
+    setIsPausedFullscreen(!fsOk);
+    if (!fsOk) setFullscreenPauseCountdown(15);
     setScreen('exam');
-
-    // Attempt Fullscreen
-    try {
-      if (document.documentElement.requestFullscreen) {
-        await document.documentElement.requestFullscreen();
-      }
-    } catch (err) {
-      console.warn('Fullscreen request bypassed:', err);
-    }
   };
 
   const handleReturnToFullscreen = async () => {
     try {
-      if (document.documentElement.requestFullscreen) {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
         await document.documentElement.requestFullscreen();
       }
-      setIsPausedFullscreen(false);
     } catch {}
+    const fsActive = Boolean(document.fullscreenElement);
+    setIsFullscreenActive(fsActive);
+    setIsWindowFocused(true);
+    if (fsActive) {
+      setIsPausedFullscreen(false);
+    }
   };
 
   const handleSelectOption = (optionIndex: number) => {
@@ -467,8 +548,8 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
         </div>
       )}
 
-      {/* Fullscreen Violation Pause Overlay */}
-      {isPausedFullscreen && screen === 'exam' && (
+      {/* Fullscreen & Focus Violation Security Lock Overlay */}
+      {!isWarmupMock && (isPausedFullscreen || !isFullscreenActive || !isWindowFocused) && screen === 'exam' && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-rose-950/95 backdrop-blur-lg p-6 text-center animate-in fade-in duration-200">
           <div className="max-w-md bg-slate-900 border border-rose-500/40 rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl shadow-rose-950/50">
             <div className="w-16 h-16 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center mx-auto text-rose-400 animate-pulse">
@@ -477,10 +558,10 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
 
             <div className="space-y-2">
               <h3 className="text-xl font-bold text-white tracking-tight">
-                ⚠️ Fullscreen Exited!
+                {!isFullscreenActive ? '🔒 Fullscreen Required!' : '⚠️ Window Focus Lost!'}
               </h3>
               <p className="text-xs text-rose-200 leading-relaxed">
-                This certification exam must be taken in Fullscreen Mode to prevent unauthorized browser aids.
+                Exam questions are locked and hidden whenever you leave fullscreen, switch tabs, or minimize the browser. Every focus loss is logged to the server.
               </p>
             </div>
 
@@ -489,15 +570,15 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
             </div>
 
             <p className="text-[11px] text-slate-400">
-              Return to fullscreen immediately or your exam will be automatically submitted with an integrity flag.
+              Return to Fullscreen Mode immediately or your exam will be automatically submitted with an integrity flag.
             </p>
 
             <button
               onClick={handleReturnToFullscreen}
-              className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition shadow-lg shadow-rose-600/30"
+              className="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center space-x-2 transition shadow-lg shadow-rose-600/30 cursor-pointer"
             >
               <Maximize2 className="w-4 h-4" />
-              <span>Resume Fullscreen Proctored Mode</span>
+              <span>Enter Fullscreen & Resume Exam</span>
             </button>
           </div>
         </div>
@@ -840,8 +921,14 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
               })}
             </div>
 
-            {/* Question Card */}
-            {(() => {
+            {/* Question Card (Completely unmounted from DOM whenever security lock is active) */}
+            {(!isWarmupMock && (isPausedFullscreen || !isFullscreenActive || !isWindowFocused)) ? (
+              <div className="p-10 rounded-xl bg-slate-950/90 border border-rose-500/30 text-center space-y-3">
+                <Lock className="w-8 h-8 text-rose-400 mx-auto" />
+                <p className="text-sm font-bold text-white">Exam Content Hidden (Security Lock Active)</p>
+                <p className="text-xs text-slate-400">Restore fullscreen focus to view questions.</p>
+              </div>
+            ) : (() => {
               const q = examQuestions[currentIndex];
               if (!q) return null;
               const selectedOption = userAnswers[q.id];
@@ -860,7 +947,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
 
                   {/* Prompt */}
                   <h4 className="text-base sm:text-lg font-semibold text-white leading-relaxed">
-                    {q.prompt}
+                    {renderFormattedText(q.prompt)}
                   </h4>
 
                   {/* Code Snippet (Protected against text selection) */}
@@ -898,7 +985,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
                           }`}>
                             {letter}
                           </span>
-                          <span className="font-mono flex-1">{opt}</span>
+                          <span className="font-sans leading-relaxed flex-1">{renderFormattedText(opt)}</span>
                         </button>
                       );
                     })}

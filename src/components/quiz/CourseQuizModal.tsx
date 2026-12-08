@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { CourseQuiz, QuizAttemptResult, QuizQuestion } from '../../types/quiz';
 import { QuizService } from '../../services/quizService';
+import { renderFormattedText } from '../../utils/formatInlineCode';
 
 interface CourseQuizModalProps {
   isOpen: boolean;
@@ -229,7 +230,7 @@ export const CourseQuizModal: React.FC<CourseQuizModalProps> = ({
                 </div>
 
                 <h3 className="text-base md:text-lg font-bold text-white leading-snug">
-                  {currentQ.prompt}
+                  {renderFormattedText(currentQ.prompt)}
                 </h3>
 
                 {/* Optional Code Snippet */}
@@ -266,7 +267,7 @@ export const CourseQuizModal: React.FC<CourseQuizModalProps> = ({
                         {letter}
                       </span>
                       <div className="flex-1 min-w-0 pt-0.5">
-                        <span className="leading-relaxed">{opt}</span>
+                        <span className="leading-relaxed">{renderFormattedText(opt)}</span>
                       </div>
                     </button>
                   );
@@ -445,7 +446,7 @@ export const CourseQuizModal: React.FC<CourseQuizModalProps> = ({
                       </div>
 
                       <p className="text-xs md:text-sm font-bold text-white">
-                        {q.prompt}
+                        {renderFormattedText(q.prompt)}
                       </p>
 
                       {q.codeSnippet && (
@@ -466,7 +467,7 @@ export const CourseQuizModal: React.FC<CourseQuizModalProps> = ({
 
                           return (
                             <div key={oIdx} className={`p-2 rounded-lg border flex items-center justify-between text-xs ${badgeClass}`}>
-                              <span>{String.fromCharCode(65 + oIdx)}. {opt}</span>
+                              <span>{String.fromCharCode(65 + oIdx)}. {renderFormattedText(opt)}</span>
                               {isRightAnswer && <span className="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Correct Answer</span>}
                               {isUserPicked && !isRightAnswer && <span className="text-[10px] uppercase tracking-wider text-rose-400 font-bold">Your Choice</span>}
                             </div>

@@ -45,7 +45,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const body = (await request.json().catch(() => null)) as any;
     const examSessionId = String(body?.examSessionId || '').trim();
     const userAnswers = body?.userAnswers && typeof body.userAnswers === 'object' ? body.userAnswers : {};
-    const focusViolations = Math.max(0, Math.floor(Number(body?.focusViolations || 0) || 0));
+    const clientFocusViolations = Math.max(0, Math.floor(Number(body?.focusViolations || 0) || 0));
     const candidateNameInput = String(body?.candidateName || '').trim();
 
     if (!examSessionId || !/^exs_[a-f0-9-]+$/i.test(examSessionId)) {
@@ -127,6 +127,11 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     const totalQuestions = entries.length;
     const scorePercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+    // Trust server-logged strikes as floor so tampering with client payload cannot clear violations
+    const focusViolations = Math.max(
+      Number(examSession.serverFocusViolations || 0),
+      clientFocusViolations
+    );
     const integrityStatus: 'clean' | 'flagged' = focusViolations >= 3 ? 'flagged' : 'clean';
     const passed = scorePercent >= 70 && integrityStatus === 'clean';
 
@@ -150,7 +155,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       };
     }
 
-    const maxSeconds = Number(examSession.timeLimitSeconds || 1500);
+    const maxSeconds = Number(examSession.timeLimitSeconds || 720);
     const timeTakenSeconds = Math.max(
       1,
       Math.min(maxSeconds, Math.round((nowMs - Number(examSession.startedAtMs || nowMs)) / 1000))

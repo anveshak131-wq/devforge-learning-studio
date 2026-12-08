@@ -392,7 +392,7 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
                     </span>
                   ) : (
                     <span className="text-xs text-slate-400">
-                      20 Questions • 25 Mins • 1st Attempt Free
+                      20 Questions • 12 Mins • {AuthService.isAuthorizedAdmin(currentUser) ? 'Unlimited Admin Access' : '1st Attempt Free'}
                     </span>
                   )}
                 </div>
