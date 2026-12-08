@@ -70,11 +70,10 @@ export class CourseStorageService {
         }
       }
 
-      if (Array.isArray(data.deletedLessons) && data.deletedLessons.length > 0) {
+      if (Array.isArray(data.deletedLessons)) {
         const localDeleted = this.getDeletedLessonIds();
-        const mergedDeleted = Array.from(new Set([...localDeleted, ...data.deletedLessons]));
-        if (JSON.stringify(mergedDeleted) !== JSON.stringify(localDeleted)) {
-          localStorage.setItem(DELETED_LESSONS_STORAGE, JSON.stringify(mergedDeleted));
+        if (JSON.stringify(data.deletedLessons) !== JSON.stringify(localDeleted)) {
+          localStorage.setItem(DELETED_LESSONS_STORAGE, JSON.stringify(data.deletedLessons));
           changed = true;
         }
       }
@@ -198,6 +197,22 @@ export class CourseStorageService {
       });
     } catch (err) {
       console.warn('Async Cloudflare KV delete failed:', err);
+    }
+  }
+
+  /**
+   * Asynchronously restore/reset a single lesson in Cloudflare KV
+   */
+  private static async restoreLessonInCloud(lessonId: string): Promise<void> {
+    try {
+      await fetch('/api/lessons', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ restoreLessonId: lessonId })
+      });
+    } catch (err) {
+      console.warn('Async Cloudflare KV restore failed:', err);
     }
   }
 
@@ -461,8 +476,8 @@ export class CourseStorageService {
 
       this.notify();
 
-      // Automatically sync deletion to Cloudflare KV central database in background
-      this.deleteLessonFromCloud(lessonId);
+      // Sync factory reset to Cloudflare KV central database in background
+      this.restoreLessonInCloud(lessonId);
 
       return true;
     } catch (err) {

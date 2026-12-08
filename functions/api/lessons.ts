@@ -181,6 +181,32 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       );
     }
 
+    if (body.restoreLessonId) {
+      const restoreId = String(body.restoreLessonId).trim();
+      if (!restoreId) {
+        return JSON_RESPONSE({ success: false, error: 'Missing restoreLessonId' }, 400, request);
+      }
+
+      const [customLessons, deletedLessons] = await Promise.all([
+        env.DEVFORGE_KV.get('devforge_custom_lessons_v1', { type: 'json' }).catch(() => null),
+        env.DEVFORGE_KV.get('devforge_deleted_lessons_v1', { type: 'json' }).catch(() => null),
+      ]);
+
+      const currentCustom = customLessons || {};
+      delete currentCustom[restoreId];
+
+      const currentDeleted = Array.isArray(deletedLessons)
+        ? deletedLessons.filter((id: string) => id !== restoreId)
+        : [];
+
+      await Promise.all([
+        env.DEVFORGE_KV.put('devforge_custom_lessons_v1', JSON.stringify(currentCustom)),
+        env.DEVFORGE_KV.put('devforge_deleted_lessons_v1', JSON.stringify(currentDeleted)),
+      ]);
+
+      return JSON_RESPONSE({ success: true, restoredId: restoreId }, 200, request);
+    }
+
     if (body.lesson && body.lesson.id) {
       const lesson = body.lesson;
       const trackId = body.trackId || 'python';
