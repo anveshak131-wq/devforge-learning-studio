@@ -15,6 +15,10 @@ export const EXAM_TRACK_IDS = [
   'react',
   'nodejs',
   'java',
+  'html',
+  'css',
+  'python-ds',
+  'cpp',
 ] as const;
 
 export type ExamTrackId = (typeof EXAM_TRACK_IDS)[number];
@@ -130,6 +134,54 @@ export const EXAM_TRACK_CONFIG: Record<ExamTrackId, ExamTrackConfig> = {
       { name: 'Core Java, JVM Memory, OOP, Records & Exceptions', fullCount: 6, warmupCount: 2 },
       { name: 'Collections Framework, Generics & Functional Streams', fullCount: 7, warmupCount: 2 },
       { name: 'Concurrency, Virtual Threads & Enterprise Spring Architecture', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  html: {
+    id: 'html',
+    label: 'HTML5',
+    officialTitle: 'HTML5 Semantics, Accessibility & Web Platform Architecture',
+    idPrefix: 'html',
+    codeLanguage: 'html',
+    domains: [
+      { name: 'Document Structure, Semantics & Navigation', fullCount: 6, warmupCount: 2 },
+      { name: 'Forms, Tables, Multimedia & Modern HTML APIs', fullCount: 7, warmupCount: 2 },
+      { name: 'Accessibility (a11y), ARIA & Technical SEO Architecture', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  css: {
+    id: 'css',
+    label: 'CSS3',
+    officialTitle: 'CSS3 Cascade, Flexbox/Grid & Modern Layout Architecture',
+    idPrefix: 'css',
+    codeLanguage: 'css',
+    domains: [
+      { name: 'Selectors, Specificity, Cascade & Box Model', fullCount: 6, warmupCount: 2 },
+      { name: 'Flexbox, CSS Grid & Responsive Layout Systems', fullCount: 7, warmupCount: 2 },
+      { name: 'Animations, Custom Properties & Modern CSS Architecture', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  'python-ds': {
+    id: 'python-ds',
+    label: 'Python Data Science',
+    officialTitle: 'Python Data Science, NumPy, Pandas & Scikit-Learn Systems',
+    idPrefix: 'pyds',
+    codeLanguage: 'python',
+    domains: [
+      { name: 'NumPy Arrays, Broadcasting & Vectorized Computation', fullCount: 6, warmupCount: 2 },
+      { name: 'Pandas DataFrames, Cleaning, GroupBy & Time Series', fullCount: 7, warmupCount: 2 },
+      { name: 'Visualization, Feature Engineering & Scikit-Learn Pipelines', fullCount: 7, warmupCount: 1 },
+    ],
+  },
+  cpp: {
+    id: 'cpp',
+    label: 'C++',
+    officialTitle: 'Modern C++20 Systems, Memory Safety & Concurrency',
+    idPrefix: 'cpp',
+    codeLanguage: 'cpp',
+    domains: [
+      { name: 'Memory Model, Pointers, References & RAII Ownership', fullCount: 6, warmupCount: 2 },
+      { name: 'Templates, C++20 Concepts, Move Semantics & OOP', fullCount: 7, warmupCount: 2 },
+      { name: 'STL Containers, Algorithms, Ranges & Concurrency', fullCount: 7, warmupCount: 1 },
     ],
   },
 };

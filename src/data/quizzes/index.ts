@@ -7,6 +7,10 @@ import { DSA_QUIZZES } from './dsaQuizzes';
 import { REACT_QUIZZES } from './reactQuizzes';
 import { NODEJS_QUIZZES } from './nodejsQuizzes';
 import { JAVA_QUIZZES } from './javaQuizzes';
+import { HTML_QUIZZES } from './htmlQuizzes';
+import { CSS_QUIZZES } from './cssQuizzes';
+import { PYTHON_DS_QUIZZES } from './pythonDsQuizzes';
+import { CPP_QUIZZES } from './cppQuizzes';
 
 export const ALL_QUIZZES: CourseQuiz[] = [
   ...PYTHON_QUIZZES,
@@ -17,6 +21,10 @@ export const ALL_QUIZZES: CourseQuiz[] = [
   ...REACT_QUIZZES,
   ...NODEJS_QUIZZES,
   ...JAVA_QUIZZES,
+  ...HTML_QUIZZES,
+  ...CSS_QUIZZES,
+  ...PYTHON_DS_QUIZZES,
+  ...CPP_QUIZZES,
 ];
 
 export function getQuizzesForTrack(trackId: string): CourseQuiz[] {

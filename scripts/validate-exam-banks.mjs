@@ -53,6 +53,10 @@ for (const file of files) {
       console.error(label, 'Empty prompt');
       errors++;
     }
+    if (JSON.stringify(q).includes('\\u0000')) {
+      console.error(label, 'Contains literal null byte (\\u0000)');
+      errors++;
+    }
     if (!q.explanation || !String(q.explanation).trim()) {
       console.error(label, 'Empty explanation');
       errors++;

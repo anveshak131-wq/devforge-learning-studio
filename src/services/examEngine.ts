@@ -21,6 +21,10 @@ export const SECURED_EXAM_TRACK_IDS = [
   'react',
   'nodejs',
   'java',
+  'html',
+  'css',
+  'python-ds',
+  'cpp',
 ] as const;
 
 export type SecuredExamTrackId = (typeof SECURED_EXAM_TRACK_IDS)[number];

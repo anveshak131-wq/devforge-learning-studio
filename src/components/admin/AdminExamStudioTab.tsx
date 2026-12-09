@@ -45,6 +45,10 @@ const EXAM_TRACK_DISPLAY: Record<SecuredExamTrackId, { badge: string; name: stri
   react: { badge: '⚛️', name: 'React', prefix: 'react', codeLanguage: 'typescript' },
   nodejs: { badge: '🟩', name: 'Node.js', prefix: 'node', codeLanguage: 'javascript' },
   java: { badge: '☕', name: 'Java', prefix: 'java', codeLanguage: 'java' },
+  html: { badge: '🌐', name: 'HTML5', prefix: 'html', codeLanguage: 'html' },
+  css: { badge: '🎨', name: 'CSS3', prefix: 'css', codeLanguage: 'css' },
+  'python-ds': { badge: '📊', name: 'Python DS', prefix: 'pyds', codeLanguage: 'python' },
+  cpp: { badge: '⚙️', name: 'C++', prefix: 'cpp', codeLanguage: 'cpp' },
 };
 
 interface AdminExamStudioTabProps {
