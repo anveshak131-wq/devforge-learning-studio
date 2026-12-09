@@ -1,9 +1,22 @@
+export interface D1PreparedStatement {
+  bind: (...values: unknown[]) => D1PreparedStatement;
+  first: <T = Record<string, unknown>>(colName?: string) => Promise<T | null>;
+  all: <T = Record<string, unknown>>() => Promise<{ results: T[]; success: boolean; meta?: unknown }>;
+  run: () => Promise<{ success: boolean; meta?: { changes?: number; last_row_id?: number } }>;
+}
+
+export interface D1Database {
+  prepare: (query: string) => D1PreparedStatement;
+  batch: <T = unknown>(statements: D1PreparedStatement[]) => Promise<Array<{ results: T[]; success: boolean }>>;
+}
+
 export interface Env {
   DEVFORGE_KV?: {
     get: (key: string, options?: { type?: 'text' | 'json' | 'arrayBuffer' | 'stream' }) => Promise<any>;
     put: (key: string, value: string | ArrayBuffer | ReadableStream, options?: any) => Promise<void>;
     delete: (key: string) => Promise<void>;
   };
+  EXAM_DB?: D1Database;
   ADMIN_EMAILS?: string;
   GOOGLE_CLIENT_ID?: string;
   GITHUB_CLIENT_ID?: string;

@@ -1,10 +1,9 @@
 import { getAuthenticatedSession, Env } from '../_auth';
 import {
-  buildDynamicExamFromPool,
+  buildDynamicExamFromD1,
   COOLDOWN_HOURS,
   evaluateExamEligibility,
   getExamStatusKvKey,
-  getMergedExamBank,
   isValidExamTrack,
   loadServerExamStatus,
 } from '../_examBank';
@@ -45,7 +44,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       );
     }
 
-    if (!env?.DEVFORGE_KV) {
+    if (!env?.DEVFORGE_KV || !env?.EXAM_DB) {
       return JSON_RESPONSE({ success: false, error: 'Database service unavailable.' }, 500, request);
     }
 
@@ -66,6 +65,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     // Official proctored exam requires authentication, enrollment, and server eligibility
     let attemptNumber = 0;
     let userId = 'guest';
+    let pendingStatusWrites: Promise<void>[] = [];
 
     if (!isWarmupMock) {
       if (!session.authenticated || !session.user) {
@@ -127,7 +127,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
       attemptNumber = status.attemptsCount + 1;
 
-      // Reserve attempt, start cooldown (students only), and consume retake pass atomically at exam start
+      // Prepare attempt reservation, cooldown (students only), and retake pass consumption
       const now = Date.now();
       status.attemptsCount = attemptNumber;
       status.lastAttemptAt = new Date(now).toISOString();
@@ -139,7 +139,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         status.activeRetakePass = { ...status.activeRetakePass, used: true };
       }
 
-      const writes: Promise<void>[] = [
+      pendingStatusWrites = [
         env.DEVFORGE_KV.put(getExamStatusKvKey(user, trackId), JSON.stringify(status)),
       ];
 
@@ -147,52 +147,52 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       if (!isAdmin && attemptNumber > 1 && user.activeRetakePass && !user.activeRetakePass.used) {
         user.activeRetakePass = { ...user.activeRetakePass, used: true };
         if (session.token) {
-          writes.push(
+          pendingStatusWrites.push(
             env.DEVFORGE_KV.put(`session:${session.token}`, JSON.stringify(user), {
               expirationTtl: 60 * 60 * 24 * 30,
             })
           );
         }
         if (user.email) {
-          writes.push(
+          pendingStatusWrites.push(
             env.DEVFORGE_KV.put(`user:email:${String(user.email).trim().toLowerCase()}`, JSON.stringify(user))
           );
         }
       }
-
-      await Promise.all(writes);
     } else if (session.authenticated && session.user) {
       userId = String(session.user.id);
     }
 
-    // Build randomized exam from server-side bank (seed + admin KV overrides)
-    const pool = await getMergedExamBank(env, trackId);
-    const generated = buildDynamicExamFromPool(pool, trackId, isWarmupMock);
+    // Build randomized exam directly from Cloudflare D1 using indexed point sampling (~12 KB RAM)
+    const generated = await buildDynamicExamFromD1(env, trackId, isWarmupMock);
 
     const examSessionId = 'exs_' + crypto.randomUUID().replace(/-/g, '');
     const startedAtMs = Date.now();
     // Allow exam duration + 5 minutes grace for submission latency
     const expiresAtMs = startedAtMs + (generated.timeLimitSeconds + 300) * 1000;
 
-    await env.DEVFORGE_KV.put(
-      `exam_session:${examSessionId}`,
-      JSON.stringify({
-        examSessionId,
-        userId,
-        userEmail: session.user?.email || null,
-        trackId,
-        isWarmupMock,
-        attemptNumber,
-        startedAtMs,
-        expiresAtMs,
-        timeLimitSeconds: generated.timeLimitSeconds,
-        answerKey: generated.answerKey,
-        serverFocusViolations: 0,
-        strikeLog: [],
-        submittedAt: null,
-      }),
-      { expirationTtl: generated.timeLimitSeconds + 900 }
-    );
+    await Promise.all([
+      ...pendingStatusWrites,
+      env.DEVFORGE_KV.put(
+        `exam_session:${examSessionId}`,
+        JSON.stringify({
+          examSessionId,
+          userId,
+          userEmail: session.user?.email || null,
+          trackId,
+          isWarmupMock,
+          attemptNumber,
+          startedAtMs,
+          expiresAtMs,
+          timeLimitSeconds: generated.timeLimitSeconds,
+          answerKey: generated.answerKey,
+          serverFocusViolations: 0,
+          strikeLog: [],
+          submittedAt: null,
+        }),
+        { expirationTtl: generated.timeLimitSeconds + 900 }
+      ),
+    ]);
 
     return JSON_RESPONSE(
       {

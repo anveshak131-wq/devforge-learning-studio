@@ -7,10 +7,28 @@ compatibility_flags = ["nodejs_compat"]
 binding = "DEVFORGE_KV"
 id = "221384fa172142629d1ef9e716d34995"
 
+[[d1_databases]]
+binding = "EXAM_DB"
+database_name = "devforge-exams"
+database_id = "6e8cfdb0-7a4d-42c2-9199-213dda67ef28"
+migrations_dir = "migrations"
+
 [[env.production.kv_namespaces]]
 binding = "DEVFORGE_KV"
 id = "221384fa172142629d1ef9e716d34995"
 
+[[env.production.d1_databases]]
+binding = "EXAM_DB"
+database_name = "devforge-exams"
+database_id = "6e8cfdb0-7a4d-42c2-9199-213dda67ef28"
+migrations_dir = "migrations"
+
 [[env.preview.kv_namespaces]]
 binding = "DEVFORGE_KV"
 id = "221384fa172142629d1ef9e716d34995"
+
+[[env.preview.d1_databases]]
+binding = "EXAM_DB"
+database_name = "devforge-exams"
+database_id = "6e8cfdb0-7a4d-42c2-9199-213dda67ef28"
+migrations_dir = "migrations"

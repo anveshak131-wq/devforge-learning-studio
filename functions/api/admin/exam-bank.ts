@@ -1,12 +1,13 @@
 import { Env, verifyAdminSession } from '../_auth';
 import {
+  deleteQuestionFromD1,
   EXAM_TRACK_IDS,
   ExamTrackId,
-  getExamBankOverrides,
   getExamTrackMeta,
-  getMergedExamBank,
+  getTrackQuestionCountsFromD1,
+  getTrackQuestionsFromD1,
   isValidExamTrack,
-  saveExamBankOverrides,
+  upsertQuestionInD1,
 } from '../_examBank';
 import { QuizQuestion, QuizQuestionType } from '../_examBankTypes';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
@@ -95,8 +96,8 @@ export const onRequestOptions = async (context: { request: Request }) => {
 };
 
 /**
- * GET /api/admin/exam-bank?track=python|sql|all
- * Strict SuperAdmin-only endpoint returning full exam questions & answer keys.
+ * GET /api/admin/exam-bank?track=summary|<trackId>|all
+ * Strict SuperAdmin-only endpoint backed by Cloudflare D1.
  */
 export const onRequestGet = async (context: { request: Request; env: Env }) => {
   try {
@@ -104,7 +105,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
 
     const rateLimit = checkRateLimit(request, {
       keyPrefix: 'admin_exam_bank_get',
-      maxRequests: 30,
+      maxRequests: 60,
       windowSeconds: 60,
     });
     if (!rateLimit.allowed) {
@@ -120,16 +121,25 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       );
     }
 
+    if (!env?.EXAM_DB) {
+      return JSON_RESPONSE({ success: false, error: 'D1 EXAM_DB binding unavailable.' }, 500, request);
+    }
+
     const url = new URL(request.url);
-    const track = (url.searchParams.get('track') || 'all').toLowerCase().trim();
+    const track = (url.searchParams.get('track') || 'summary').toLowerCase().trim();
+
+    if (track === 'summary') {
+      const counts = await getTrackQuestionCountsFromD1(env);
+      return JSON_RESPONSE({ success: true, counts }, 200, request);
+    }
 
     if (isValidExamTrack(track)) {
-      const questions = await getMergedExamBank(env, track);
+      const questions = await getTrackQuestionsFromD1(env, track);
       return JSON_RESPONSE({ success: true, track, questions }, 200, request);
     }
 
     const pools = await Promise.all(
-      EXAM_TRACK_IDS.map(async (tid) => [tid, await getMergedExamBank(env, tid)] as const)
+      EXAM_TRACK_IDS.map(async (tid) => [tid, await getTrackQuestionsFromD1(env, tid)] as const)
     );
     return JSON_RESPONSE({ success: true, ...Object.fromEntries(pools) }, 200, request);
   } catch (err: any) {
@@ -143,7 +153,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
 
 /**
  * POST /api/admin/exam-bank
- * Strict SuperAdmin-only endpoint to add, update, or delete exam bank questions in Cloudflare KV.
+ * Strict SuperAdmin-only endpoint to add, update, or delete exam bank questions in Cloudflare D1.
  */
 export const onRequestPost = async (context: { request: Request; env: Env }) => {
   try {
@@ -167,8 +177,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       );
     }
 
-    if (!env?.DEVFORGE_KV) {
-      return JSON_RESPONSE({ success: false, error: 'Database service unavailable.' }, 500, request);
+    if (!env?.EXAM_DB) {
+      return JSON_RESPONSE({ success: false, error: 'D1 EXAM_DB binding unavailable.' }, 500, request);
     }
 
     const body = (await request.json().catch(() => null)) as any;
@@ -183,22 +193,14 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       );
     }
 
-    const overrides = await getExamBankOverrides(env, trackId);
-
     if (action === 'delete') {
       const questionId = String(body?.questionId || '').trim();
       if (!questionId) {
         return JSON_RESPONSE({ success: false, error: 'Missing questionId.' }, 400, request);
       }
 
-      overrides.added = overrides.added.filter((q) => q.id !== questionId);
-      delete overrides.updated[questionId];
-      if (!overrides.deleted.includes(questionId)) {
-        overrides.deleted.push(questionId);
-      }
-
-      await saveExamBankOverrides(env, trackId, overrides);
-      const questions = await getMergedExamBank(env, trackId);
+      await deleteQuestionFromD1(env, trackId, questionId);
+      const questions = await getTrackQuestionsFromD1(env, trackId);
       return JSON_RESPONSE(
         { success: true, trackId, questions, message: `Deleted question ${questionId}.` },
         200,
@@ -213,32 +215,18 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       }
 
       const q = checked.question;
-      // Ensure deleted flag is cleared if re-adding
-      overrides.deleted = overrides.deleted.filter((id) => id !== q.id);
-
-      const addedIdx = overrides.added.findIndex((item) => item.id === q.id);
-      const currentPool = await getMergedExamBank(env, trackId);
-      const existsInPool = currentPool.some((item) => item.id === q.id);
-
-      if (action === 'add' && !existsInPool) {
-        overrides.added.unshift(q);
-      } else if (addedIdx >= 0) {
-        overrides.added[addedIdx] = q;
-      } else if (existsInPool) {
-        overrides.updated[q.id] = q;
-      } else {
-        overrides.added.unshift(q);
-      }
-
-      await saveExamBankOverrides(env, trackId, overrides);
-      const questions = await getMergedExamBank(env, trackId);
+      await upsertQuestionInD1(env, trackId, q);
+      const questions = await getTrackQuestionsFromD1(env, trackId);
       return JSON_RESPONSE(
         {
           success: true,
           trackId,
           question: q,
           questions,
-          message: action === 'add' ? `Added question ${q.id} to ${trackId.toUpperCase()} bank.` : `Updated question ${q.id}.`,
+          message:
+            action === 'add'
+              ? `Added question ${q.id} to ${trackId.toUpperCase()} bank.`
+              : `Updated question ${q.id}.`,
         },
         200,
         request

@@ -69,19 +69,45 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
   // Track Selector across all secured flagship tracks
   const [selectedTrack, setSelectedTrack] = useState<SecuredExamTrackId>('python');
 
-  // Server-loaded question pools (strictly admin-only via /api/admin/exam-bank)
+  // Server-loaded question pools (strictly admin-only via /api/admin/exam-bank backed by D1)
   const [poolsByTrack, setPoolsByTrack] = useState<Record<string, QuizQuestion[]>>({});
+  const [trackCounts, setTrackCounts] = useState<Record<string, number>>({});
   const [loadingBank, setLoadingBank] = useState<boolean>(true);
   const [bankError, setBankError] = useState<string | null>(null);
   const [savingQuestion, setSavingQuestion] = useState<boolean>(false);
 
+  // Load summary counts once on mount
   React.useEffect(() => {
     let active = true;
-    async function loadAdminExamBank() {
+    fetch('/api/admin/exam-bank?track=summary', {
+      method: 'GET',
+      credentials: 'include',
+    })
+      .then((res) => res.json().catch(() => ({})))
+      .then((data) => {
+        if (!active) return;
+        if (data?.success && data.counts && typeof data.counts === 'object') {
+          setTrackCounts(data.counts);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Lazy-load selected track questions on demand from D1
+  React.useEffect(() => {
+    if (poolsByTrack[selectedTrack]) {
+      setLoadingBank(false);
+      return;
+    }
+    let active = true;
+    async function loadSelectedTrack() {
       setLoadingBank(true);
       setBankError(null);
       try {
-        const res = await fetch('/api/admin/exam-bank?track=all', {
+        const res = await fetch(`/api/admin/exam-bank?track=${encodeURIComponent(selectedTrack)}`, {
           method: 'GET',
           credentials: 'include',
         });
@@ -92,22 +118,20 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
           setLoadingBank(false);
           return;
         }
-        const nextPools: Record<string, QuizQuestion[]> = {};
-        for (const tid of SECURED_EXAM_TRACK_IDS) {
-          nextPools[tid] = Array.isArray(data[tid]) ? data[tid] : [];
-        }
-        setPoolsByTrack(nextPools);
+        const rows = Array.isArray(data.questions) ? data.questions : [];
+        setPoolsByTrack((prev) => ({ ...prev, [selectedTrack]: rows }));
+        setTrackCounts((prev) => ({ ...prev, [selectedTrack]: rows.length }));
       } catch (err: any) {
         if (active) setBankError(err?.message || 'Network error loading question bank.');
       } finally {
         if (active) setLoadingBank(false);
       }
     }
-    loadAdminExamBank();
+    loadSelectedTrack();
     return () => {
       active = false;
     };
-  }, []);
+  }, [selectedTrack, poolsByTrack]);
 
   // Filters for question bank
   const [searchQuery, setSearchQuery] = useState('');
@@ -166,7 +190,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
 
   const currentPool = poolsByTrack[selectedTrack] || [];
   const totalQuestionCount = SECURED_EXAM_TRACK_IDS.reduce(
-    (sum, tid) => sum + (poolsByTrack[tid]?.length || 0),
+    (sum, tid) => sum + (poolsByTrack[tid]?.length ?? trackCounts[tid] ?? 0),
     0
   );
 
@@ -231,6 +255,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
 
       if (Array.isArray(data.questions)) {
         setPoolsByTrack((prev) => ({ ...prev, [selectedTrack]: data.questions }));
+        setTrackCounts((prev) => ({ ...prev, [selectedTrack]: data.questions.length }));
       }
       onShowToast(
         data.message ||
@@ -271,6 +296,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
       }
       if (Array.isArray(data.questions)) {
         setPoolsByTrack((prev) => ({ ...prev, [selectedTrack]: data.questions }));
+        setTrackCounts((prev) => ({ ...prev, [selectedTrack]: data.questions.length }));
       }
       onShowToast(data.message || `Deleted question ${questionId}.`, 'info');
     } catch (err: any) {
@@ -501,7 +527,7 @@ export const AdminExamStudioTab: React.FC<AdminExamStudioTabProps> = ({ onShowTo
               <div className="flex flex-wrap items-center gap-2">
                 {SECURED_EXAM_TRACK_IDS.map((tid) => {
                   const meta = EXAM_TRACK_DISPLAY[tid];
-                  const count = poolsByTrack[tid]?.length || 0;
+                  const count = poolsByTrack[tid]?.length ?? trackCounts[tid] ?? 0;
                   const active = selectedTrack === tid;
                   return (
                     <button
