@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Certificate, FounderStats, PaymentReceipt, PurchaseRecord, UpgradeEligibility, User as UserType } from '../../types/auth';
 import { PRICING_CATALOG } from '../../config/pricing';
+import { downloadReceiptPdf } from '../../utils/receiptPdfGenerator';
 import { UserStats } from '../../types';
 import { CourseStorageService } from '../../services/courseStorageService';
 import { ALL_PROJECTS } from '../../data/projects';
@@ -448,11 +449,18 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
 
                         <div className="flex flex-wrap items-center gap-2">
                           <button
-                            onClick={() => onViewReceipt && onViewReceipt(asReceipt)}
+                            onClick={() => downloadReceiptPdf(asReceipt)}
                             className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-1.5 transition"
                           >
+                            <Download className="w-3.5 h-3.5" />
+                            <span>Download PDF</span>
+                          </button>
+                          <button
+                            onClick={() => onViewReceipt && onViewReceipt(asReceipt)}
+                            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition"
+                          >
                             <Printer className="w-3.5 h-3.5" />
-                            <span>Receipt / PDF</span>
+                            <span>View / Print</span>
                           </button>
                           {p.canRequestRefund && (
                             <button
@@ -553,13 +561,20 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                       </span>
                     </div>
 
-                    <div className="flex items-center space-x-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
-                        onClick={() => onViewReceipt && onViewReceipt(rcp)}
+                        onClick={() => downloadReceiptPdf(rcp)}
                         className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-md shadow-indigo-600/30 transition"
                       >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download PDF</span>
+                      </button>
+                      <button
+                        onClick={() => onViewReceipt && onViewReceipt(rcp)}
+                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 transition"
+                      >
                         <Printer className="w-3.5 h-3.5" />
-                        <span>View / Print Receipt</span>
+                        <span>View / Print</span>
                       </button>
                     </div>
                   </div>

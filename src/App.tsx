@@ -171,7 +171,8 @@ export function App() {
   // Check if direct URL requested viewing a specific payment receipt
   useEffect(() => {
     if (initialRoute.view === 'receipt' && initialRoute.payload?.receiptId) {
-      fetch(`/api/payment/receipt?id=${encodeURIComponent(initialRoute.payload.receiptId)}`, {
+      const targetId = initialRoute.payload.receiptId;
+      fetch(`/api/payment/receipt?id=${encodeURIComponent(targetId)}`, {
         credentials: 'include',
       })
         .then(r => r.json())
@@ -179,9 +180,25 @@ export function App() {
           if (data.success && data.receipt) {
             setActiveReceipt(data.receipt);
             setIsReceiptModalOpen(true);
+          } else {
+            const localMatch = PaymentService.getLocalReceipts().find(
+              (r) => r.receiptNumber === targetId || r.paymentId === targetId || r.orderId === targetId
+            );
+            if (localMatch) {
+              setActiveReceipt(localMatch);
+              setIsReceiptModalOpen(true);
+            }
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          const localMatch = PaymentService.getLocalReceipts().find(
+            (r) => r.receiptNumber === targetId || r.paymentId === targetId || r.orderId === targetId
+          );
+          if (localMatch) {
+            setActiveReceipt(localMatch);
+            setIsReceiptModalOpen(true);
+          }
+        });
     }
   }, []);
 
@@ -853,7 +870,7 @@ export function App() {
         onOpenPublicVerify={(credId) => handleNavigate('verify', { credentialId: credId })}
       />
 
-      {/* Official Payment Receipt / Tax Invoice Modal */}
+      {/* Official Payment Receipt Modal */}
       <PaymentReceiptModal
         isOpen={isReceiptModalOpen}
         onClose={() => setIsReceiptModalOpen(false)}

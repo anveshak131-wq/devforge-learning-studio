@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Receipt,
   Printer,
@@ -11,20 +12,16 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { PaymentReceipt } from '../../types/auth';
+import {
+  downloadReceiptPdf,
+  formatReceiptIstDate,
+  getReceiptPdfFilename,
+} from '../../utils/receiptPdfGenerator';
 
 interface PaymentReceiptModalProps {
   isOpen: boolean;
   onClose: () => void;
   receipt: PaymentReceipt | null;
-}
-
-function escapeHtml(raw: string): string {
-  return String(raw || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
@@ -33,22 +30,15 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
   receipt,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   if (!isOpen || !receipt) return null;
 
-  const formattedIst =
-    receipt.issuedAtIst ||
-    new Date(receipt.timestamp).toLocaleString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true,
-    }) + ' IST';
-
+  const formattedIst = formatReceiptIstDate(receipt);
   const isRefunded = receipt.status === 'refunded';
   const isRefundPending = receipt.status === 'refund_pending';
   const statusLabel = isRefunded
@@ -62,6 +52,8 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
       ? receipt.selectedCourses.join(', ')
       : '';
 
+  const pdfFilename = getReceiptPdfFilename(receipt);
+
   const handleCopyReceiptId = () => {
     try {
       navigator.clipboard.writeText(receipt.receiptNumber || receipt.paymentId);
@@ -70,132 +62,255 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
     } catch {}
   };
 
-  const handlePrint = () => {
-    window.print();
+  const handleDownloadPdf = () => {
+    downloadReceiptPdf(receipt);
   };
 
-  const handleDownloadHtml = () => {
-    const html = `<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <title>DevForge Payment Receipt ${escapeHtml(receipt.receiptNumber)}</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #0f172a; max-width: 720px; margin: 32px auto; padding: 24px; line-height: 1.5; }
-    .header { display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 20px; font-size: 13px; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
-    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
-    th { background: #f1f5f9; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .footer { font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 14px; }
-  </style>
-</head>
-<body>
-  <div class="header">
-    <div>
-      <h1 style="margin:0;font-size:20px;">DevForge Learning Studio</h1>
-      <p style="margin:4px 0 0;color:#475569;font-size:13px;">Official Payment Receipt (Not a GST Tax Invoice)</p>
-    </div>
-    <div style="text-align:right">
-      <span class="badge">${escapeHtml(statusLabel)}</span>
-      <div style="margin-top:6px;font-weight:700;">Receipt #: ${escapeHtml(receipt.receiptNumber)}</div>
-      <div style="font-size:12px;color:#475569;">Date: ${escapeHtml(formattedIst)}</div>
-    </div>
-  </div>
-  <div class="grid">
-    <div>
-      <strong>Buyer</strong><br/>
-      ${escapeHtml(receipt.userName || 'DevForge Learner')}<br/>
-      ${escapeHtml(receipt.userEmail)}<br/>
-      ${receipt.userId ? `Account ID: ${escapeHtml(receipt.userId)}` : ''}
-    </div>
-    <div>
-      <strong>Razorpay Reference</strong><br/>
-      Payment ID: ${escapeHtml(receipt.paymentId)}<br/>
-      ${receipt.orderId ? `Order ID: ${escapeHtml(receipt.orderId)}<br/>` : ''}
-      Method: ${escapeHtml(receipt.paymentMethod || 'ONLINE')}
-    </div>
-  </div>
-  <table>
-    <thead><tr><th>Product</th><th>Selected Courses / Scope</th><th style="text-align:right">Amount Paid (INR)</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><strong>${escapeHtml(receipt.itemTitle)}</strong></td>
-        <td>${escapeHtml(selectedCoursesText || receipt.itemId || receipt.itemType)}</td>
-        <td style="text-align:right"><strong>₹${escapeHtml(String(receipt.amountInr))}.00</strong></td>
-      </tr>
-    </tbody>
-  </table>
-  <div class="footer">
-    <p><strong>Document Note:</strong> Payment receipt issued by DevForge Learning Studio. Not a GST tax invoice.</p>
-    <p><strong>Refund Policy:</strong> Eligible within 7 days of purchase if less than 20% of purchased content is completed. Support: support.privatetoolbox@gmail.com</p>
-    <p><strong>Verification Seal:</strong> ${escapeHtml(receipt.verificationHash)}</p>
-  </div>
-</body>
-</html>`;
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${receipt.receiptNumber || receipt.paymentId}.html`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const handlePrint = () => {
+    const prevTitle = document.title;
+    document.title = pdfFilename.replace(/\.pdf$/i, '');
+    const restore = () => {
+      document.title = prevTitle;
+      window.removeEventListener('afterprint', restore);
+    };
+    window.addEventListener('afterprint', restore);
+    setTimeout(() => {
+      window.print();
+      setTimeout(restore, 1500);
+    }, 50);
   };
+
+  // Dedicated light-mode A4 print portal mounted directly on document.body (outside #root and .no-print)
+  const printSheet =
+    mounted && typeof document !== 'undefined'
+      ? createPortal(
+          <div id="devforge-print-sheet" aria-hidden="true">
+            <style>{`
+              #devforge-print-sheet {
+                display: none;
+              }
+              @page {
+                size: A4 portrait;
+                margin: 12mm;
+              }
+              @media print {
+                html, body {
+                  background: #ffffff !important;
+                  color: #0f172a !important;
+                  margin: 0 !important;
+                  padding: 0 !important;
+                  width: 100% !important;
+                  height: auto !important;
+                  overflow: visible !important;
+                  -webkit-print-color-adjust: exact !important;
+                  print-color-adjust: exact !important;
+                }
+                #root, .no-print {
+                  display: none !important;
+                }
+                #devforge-print-sheet {
+                  display: block !important;
+                  position: static !important;
+                  width: 100% !important;
+                  max-width: 100% !important;
+                  margin: 0 auto !important;
+                  padding: 0 !important;
+                  background: #ffffff !important;
+                  color: #0f172a !important;
+                  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+                }
+                #devforge-print-sheet * {
+                  visibility: visible !important;
+                  box-sizing: border-box !important;
+                }
+                .df-print-card {
+                  border: 1px solid #cbd5e1;
+                  border-radius: 10px;
+                  padding: 20px;
+                  background: #ffffff;
+                  color: #0f172a;
+                }
+                .df-print-header {
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: flex-start;
+                  gap: 16px;
+                  border-bottom: 2px solid #0f172a;
+                  padding-bottom: 14px;
+                  margin-bottom: 16px;
+                }
+                .df-print-grid {
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 16px;
+                  background: #f8fafc;
+                  border: 1px solid #cbd5e1;
+                  border-radius: 8px;
+                  padding: 12px 14px;
+                  margin-bottom: 16px;
+                  font-size: 12px;
+                  line-height: 1.5;
+                }
+                .df-print-table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  margin-bottom: 16px;
+                  font-size: 12px;
+                }
+                .df-print-table th, .df-print-table td {
+                  border: 1px solid #cbd5e1;
+                  padding: 9px 11px;
+                  text-align: left;
+                  vertical-align: top;
+                }
+                .df-print-table th {
+                  background: #f1f5f9;
+                  color: #334155;
+                  font-size: 10px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.05em;
+                }
+                .df-print-footer {
+                  border-top: 1px solid #cbd5e1;
+                  padding-top: 12px;
+                  font-size: 11px;
+                  color: #334155;
+                  line-height: 1.5;
+                }
+              }
+            `}</style>
+            <div className="df-print-card">
+              <div className="df-print-header">
+                <div>
+                  <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#0f172a' }}>
+                    DevForge Learning Studio
+                  </h1>
+                  <p style={{ margin: '4px 0 0', fontSize: '13px', fontWeight: 700, color: '#1e293b' }}>
+                    Payment Receipt — Not a GST Tax Invoice
+                  </p>
+                  <p style={{ margin: '2px 0 0', fontSize: '11px', color: '#475569' }}>
+                    Support: support.privatetoolbox@gmail.com
+                  </p>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      padding: '3px 9px',
+                      borderRadius: '999px',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      border: '1px solid #10b981',
+                      color: '#065f46',
+                      background: '#ecfdf5',
+                    }}
+                  >
+                    {statusLabel}
+                  </span>
+                  <div style={{ marginTop: '6px', fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>
+                    Receipt #: {receipt.receiptNumber}
+                  </div>
+                  <div style={{ marginTop: '2px', fontSize: '11px', color: '#475569' }}>
+                    Date: {formattedIst}
+                  </div>
+                </div>
+              </div>
+
+              <div className="df-print-grid">
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', color: '#475569', marginBottom: '4px' }}>
+                    Buyer Details
+                  </div>
+                  <div style={{ fontWeight: 700, fontSize: '13px', color: '#0f172a' }}>
+                    {receipt.userName || 'DevForge Learner'}
+                  </div>
+                  <div>{receipt.userEmail}</div>
+                  {receipt.userId && <div style={{ color: '#475569', fontSize: '11px' }}>Account ID: {receipt.userId}</div>}
+                </div>
+
+                <div>
+                  <div style={{ fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', color: '#475569', marginBottom: '4px' }}>
+                    Payment Reference
+                  </div>
+                  <div><strong>Gateway:</strong> Razorpay</div>
+                  <div><strong>Payment ID:</strong> {receipt.paymentId}</div>
+                  {receipt.orderId && <div><strong>Order ID:</strong> {receipt.orderId}</div>}
+                  <div><strong>Method:</strong> {receipt.paymentMethod || 'ONLINE'}</div>
+                  <div><strong>Status:</strong> {statusLabel}</div>
+                </div>
+              </div>
+
+              <table className="df-print-table">
+                <thead>
+                  <tr>
+                    <th>Product &amp; Course Access</th>
+                    <th>Plan Code</th>
+                    <th style={{ textAlign: 'center' }}>Qty</th>
+                    <th style={{ textAlign: 'right' }}>Amount Paid (INR)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong style={{ fontSize: '13px', color: '#0f172a' }}>{receipt.itemTitle}</strong>
+                      {selectedCoursesText && (
+                        <div style={{ marginTop: '3px', color: '#334155', fontSize: '11px' }}>
+                          Selected Courses: {selectedCoursesText}
+                        </div>
+                      )}
+                    </td>
+                    <td>{receipt.productCode || receipt.itemType}</td>
+                    <td style={{ textAlign: 'center' }}>1</td>
+                    <td style={{ textAlign: 'right', fontWeight: 700 }}>₹{receipt.amountInr}.00 (INR)</td>
+                  </tr>
+                  <tr>
+                    <td colSpan={3} style={{ textAlign: 'right', color: '#475569' }}>
+                      Document Type:
+                    </td>
+                    <td style={{ textAlign: 'right', color: '#1e293b' }}>
+                      Payment Receipt (Not a GST Tax Invoice)
+                    </td>
+                  </tr>
+                  <tr style={{ background: '#eef2ff' }}>
+                    <td colSpan={3} style={{ textAlign: 'right', fontWeight: 700, fontSize: '13px' }}>
+                      Total Amount Paid:
+                    </td>
+                    <td style={{ textAlign: 'right', fontWeight: 800, fontSize: '14px', color: '#065f46' }}>
+                      ₹{receipt.amountInr}.00
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div className="df-print-footer">
+                <p style={{ margin: '0 0 6px' }}>
+                  <strong>Refund Policy:</strong> Eligible within 7 days of purchase if less than 20% of purchased content is completed. Submit refund requests in My Purchases or email support.privatetoolbox@gmail.com.
+                </p>
+                <p style={{ margin: '0 0 6px' }}>
+                  <strong>Notice:</strong> This Payment Receipt confirms your Razorpay transaction on DevForge Learning Studio. It is not a GST tax invoice.
+                </p>
+                <p style={{ margin: 0, wordBreak: 'break-all', color: '#475569' }}>
+                  <strong>Verification Hash:</strong> {receipt.verificationHash}
+                </p>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <>
-      <style>{`
-        @media print {
-          body * {
-            visibility: hidden !important;
-          }
-          #devforge-receipt-printable, #devforge-receipt-printable * {
-            visibility: visible !important;
-          }
-          #devforge-receipt-printable {
-            position: fixed !important;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100vw !important;
-            height: auto !important;
-            margin: 0 !important;
-            padding: 36px 48px !important;
-            background: #ffffff !important;
-            color: #0f172a !important;
-            box-shadow: none !important;
-            border: none !important;
-            z-index: 9999999 !important;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-          }
-          .no-print {
-            display: none !important;
-          }
-          .print-border {
-            border: 1px solid #cbd5e1 !important;
-          }
-          .print-bg-slate {
-            background-color: #f8fafc !important;
-          }
-          .print-text-dark {
-            color: #0f172a !important;
-          }
-          .print-text-muted {
-            color: #475569 !important;
-          }
-        }
-      `}</style>
+      {printSheet}
 
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto no-print"
+        className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto no-print"
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
       >
-        <div className="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden my-8">
-          <div className="flex items-center justify-between px-4 sm:px-6 py-4 bg-slate-800/80 border-b border-slate-700/70 gap-2">
+        <div className="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden my-4 sm:my-8">
+          <div className="flex flex-wrap items-center justify-between px-4 sm:px-6 py-4 bg-slate-800/80 border-b border-slate-700/70 gap-2">
             <div className="flex items-center space-x-2">
               <span className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
                 <Receipt className="w-4 h-4" />
@@ -212,24 +327,27 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
 
             <div className="flex items-center space-x-2">
               <button
-                onClick={handleDownloadHtml}
-                className="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold flex items-center space-x-1.5 transition"
-                title="Download Receipt File"
+                type="button"
+                onClick={handleDownloadPdf}
+                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-md shadow-indigo-600/30 transition"
+                title={`Download ${pdfFilename}`}
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download</span>
+                <span>Download PDF</span>
               </button>
 
               <button
+                type="button"
                 onClick={handlePrint}
-                className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-md shadow-indigo-600/30 transition"
-                title="Print or Save PDF"
+                className="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold flex items-center space-x-1.5 transition"
+                title="Print or Save as PDF"
               >
                 <Printer className="w-3.5 h-3.5" />
-                <span>Print / PDF</span>
+                <span>Print</span>
               </button>
 
               <button
+                type="button"
                 onClick={onClose}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
                 title="Close"
@@ -240,19 +358,22 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
             </div>
           </div>
 
-          <div id="devforge-receipt-printable" className="p-6 md:p-8 space-y-6 text-slate-200 bg-slate-900">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800 print-border">
+          <div id="devforge-receipt-printable" className="p-5 sm:p-6 md:p-8 space-y-5 text-slate-200 bg-slate-900">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-800">
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
                   <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-indigo-500 to-cyan-400 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-indigo-500/20">
                     DF
                   </div>
-                  <span className="text-lg font-black text-white tracking-tight print-text-dark">
+                  <span className="text-lg font-black text-white tracking-tight">
                     DevForge Learning Studio
                   </span>
                 </div>
-                <p className="text-xs text-slate-400 print-text-muted">
-                  Payment Receipt (Not a GST Tax Invoice) • support.privatetoolbox@gmail.com
+                <p className="text-xs text-slate-300 font-semibold">
+                  Payment Receipt • Not a GST Tax Invoice
+                </p>
+                <p className="text-[11px] text-slate-400">
+                  Support: support.privatetoolbox@gmail.com
                 </p>
               </div>
 
@@ -273,24 +394,24 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
                   )}
                   <span>{statusLabel}</span>
                 </span>
-                <p className="text-xs font-mono text-slate-400 print-text-muted">
-                  Receipt #: <span className="text-white font-bold print-text-dark">{receipt.receiptNumber}</span>
+                <p className="text-xs font-mono text-slate-400">
+                  Receipt #: <span className="text-white font-bold">{receipt.receiptNumber}</span>
                 </p>
-                <p className="text-[11px] text-slate-400 print-text-muted">
+                <p className="text-[11px] text-slate-400">
                   Date: {formattedIst}
                 </p>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800 print-bg-slate print-border text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-800/40 border border-slate-800 text-xs">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase print-text-muted">
+                <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
                   Buyer Details:
                 </span>
-                <p className="font-bold text-white text-sm print-text-dark">
+                <p className="font-bold text-white text-sm">
                   {receipt.userName || 'DevForge Learner'}
                 </p>
-                <p className="text-slate-300 print-text-muted font-mono break-all">
+                <p className="text-slate-300 font-mono break-all">
                   {receipt.userEmail}
                 </p>
                 {receipt.userId && (
@@ -300,68 +421,75 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
                 )}
               </div>
 
-              <div className="space-y-1.5">
-                <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase print-text-muted">
-                  Razorpay Payment Reference:
+              <div className="space-y-1">
+                <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                  Payment Reference:
                 </span>
-                <p className="font-mono text-indigo-300 font-bold print-text-dark break-all">
-                  Payment: {receipt.paymentId}
+                <p className="text-slate-300">
+                  Gateway: <span className="font-semibold text-white">Razorpay</span>
+                </p>
+                <p className="font-mono text-indigo-300 font-bold break-all">
+                  Payment ID: {receipt.paymentId}
                 </p>
                 {receipt.orderId && (
-                  <p className="text-[11px] text-slate-300 print-text-muted font-mono break-all">
-                    Order: {receipt.orderId}
+                  <p className="text-[11px] text-slate-300 font-mono break-all">
+                    Order ID: {receipt.orderId}
                   </p>
                 )}
-                <p className="text-[11px] text-slate-400 print-text-muted">
+                <p className="text-[11px] text-slate-400">
                   Method: {receipt.paymentMethod || 'ONLINE'}
                 </p>
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-slate-800 print-border">
+            <div className="overflow-x-auto rounded-xl border border-slate-800">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-800/60 print-bg-slate text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800 print-border">
+                <thead className="bg-slate-800/60 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
                   <tr>
-                    <th className="py-3 px-4">Product & Selected Courses</th>
+                    <th className="py-3 px-4">Product &amp; Selected Courses</th>
                     <th className="py-3 px-4 text-center">Plan Code</th>
+                    <th className="py-3 px-4 text-center">Qty</th>
                     <th className="py-3 px-4 text-right">Amount Paid (INR)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800 print-border">
+                <tbody className="divide-y divide-slate-800">
                   <tr>
                     <td className="py-3.5 px-4 space-y-1">
-                      <p className="font-bold text-white print-text-dark text-sm">
+                      <p className="font-bold text-white text-sm">
                         {receipt.itemTitle}
                       </p>
                       {selectedCoursesText && (
-                        <p className="text-[11px] text-indigo-300 print-text-muted font-mono">
+                        <p className="text-[11px] text-indigo-300 font-mono">
                           Selected Courses: {selectedCoursesText}
                         </p>
                       )}
-                      <p className="text-[11px] text-slate-400 print-text-muted">
+                      <p className="text-[11px] text-slate-400">
                         Lifetime access under DevForge Learning Studio terms.
                       </p>
                     </td>
-                    <td className="py-3.5 px-4 text-center text-slate-300 print-text-muted font-mono">
+                    <td className="py-3.5 px-4 text-center text-slate-300 font-mono">
                       {receipt.productCode || receipt.itemType}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono font-bold text-white print-text-dark text-sm">
+                    <td className="py-3.5 px-4 text-center text-slate-300 font-mono">
+                      1
+                    </td>
+                    <td className="py-3.5 px-4 text-right font-mono font-bold text-white text-sm">
                       ₹{receipt.amountInr}.00
                     </td>
                   </tr>
-                  <tr className="bg-slate-800/20 print-bg-slate">
-                    <td colSpan={2} className="py-2.5 px-4 text-right text-slate-400 print-text-muted">
-                      Tax Classification:
+                  <tr className="bg-slate-800/20">
+                    <td colSpan={3} className="py-2.5 px-4 text-right text-slate-400">
+                      Document Type:
                     </td>
-                    <td className="py-2.5 px-4 text-right text-slate-300 print-text-muted">
-                      Payment receipt (not a GST invoice)
+                    <td className="py-2.5 px-4 text-right text-slate-300">
+                      Not a GST Tax Invoice
                     </td>
                   </tr>
-                  <tr className="bg-indigo-950/20 print-bg-slate border-t border-indigo-500/30 print-border">
-                    <td colSpan={2} className="py-3 px-4 text-right font-bold text-white print-text-dark text-sm">
+                  <tr className="bg-indigo-950/20 border-t border-indigo-500/30">
+                    <td colSpan={3} className="py-3 px-4 text-right font-bold text-white text-sm">
                       Total Amount Paid:
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-extrabold text-emerald-400 print-text-dark text-base">
+                    <td className="py-3 px-4 text-right font-mono font-extrabold text-emerald-400 text-base">
                       ₹{receipt.amountInr}.00
                     </td>
                   </tr>
@@ -369,22 +497,23 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
               </table>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 print-border flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+            <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
               <div className="space-y-1">
-                <div className="flex items-center space-x-1 text-slate-400 print-text-muted">
+                <div className="flex items-center space-x-1 text-slate-400">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  <span className="font-semibold text-slate-300 print-text-dark">Receipt Verification Seal:</span>
+                  <span className="font-semibold text-slate-300">Receipt Verification Seal:</span>
                 </div>
-                <p className="font-mono text-[11px] text-slate-400 print-text-muted break-all">
+                <p className="font-mono text-[11px] text-slate-400 break-all">
                   {receipt.verificationHash}
                 </p>
-                <p className="text-[11px] text-slate-400 print-text-muted leading-relaxed">
-                  Refund policy: Eligible within 7 days if less than 20% of purchased content is completed (via My Purchases or support.privatetoolbox@gmail.com).
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Refund policy: Eligible within 7 days of purchase if less than 20% of purchased content is completed (via My Purchases or support.privatetoolbox@gmail.com).
                 </p>
               </div>
 
-              <div className="no-print flex items-center space-x-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
+                  type="button"
                   onClick={handleCopyReceiptId}
                   className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1.5 border border-slate-700 transition"
                 >
@@ -393,11 +522,12 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
                 </button>
 
                 <button
-                  onClick={handleDownloadHtml}
+                  type="button"
+                  onClick={handleDownloadPdf}
                   className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow-lg shadow-indigo-600/30 transition"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download</span>
+                  <span>Download PDF</span>
                 </button>
               </div>
             </div>
