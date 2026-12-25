@@ -136,11 +136,18 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         return JSON_RESPONSE({ success: true, ignored: true }, 200, request);
       }
 
-      const existingRefund = await env.EXAM_DB.prepare(
-        `SELECT * FROM refunds WHERE razorpay_refund_id = ? OR payment_id = ? ORDER BY created_at DESC LIMIT 1`
+      let existingRefund = await env.EXAM_DB.prepare(
+        `SELECT * FROM refunds WHERE razorpay_refund_id = ? LIMIT 1`
       )
-        .bind(rzpRefundId, paymentId)
+        .bind(rzpRefundId)
         .first<any>();
+      if (!existingRefund) {
+        existingRefund = await env.EXAM_DB.prepare(
+          `SELECT * FROM refunds WHERE payment_id = ? AND status != 'failed' ORDER BY created_at DESC LIMIT 1`
+        )
+          .bind(paymentId)
+          .first<any>();
+      }
 
       const orderRow = existingRefund
         ? await env.EXAM_DB.prepare(`SELECT * FROM orders WHERE id = ? LIMIT 1`)
@@ -153,10 +160,27 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
             .first<any>();
 
       if (eventType === 'refund.failed') {
-        if (existingRefund) {
-          await env.EXAM_DB.prepare(`UPDATE refunds SET status = 'failed', raw_payload_json = ? WHERE id = ?`)
-            .bind(rawBody, existingRefund.id)
-            .run();
+        if (existingRefund && existingRefund.status !== 'processed') {
+          await env.EXAM_DB.batch([
+            env.EXAM_DB.prepare(`UPDATE refunds SET status = 'failed', raw_payload_json = ? WHERE id = ?`).bind(
+              rawBody,
+              existingRefund.id
+            ),
+            env.EXAM_DB.prepare(`UPDATE orders SET status = 'paid', updated_at = ? WHERE id = ? AND status = 'refund_pending'`).bind(
+              nowIso,
+              existingRefund.order_id
+            ),
+            env.EXAM_DB.prepare(`UPDATE receipts SET status = 'paid' WHERE order_id = ? AND status = 'refund_pending'`).bind(
+              existingRefund.order_id
+            ),
+            ...(existingRefund.refund_request_id
+              ? [
+                  env.EXAM_DB.prepare(
+                    `UPDATE refund_requests SET status = 'pending', updated_at = ? WHERE id = ? AND status = 'approved'`
+                  ).bind(nowIso, existingRefund.refund_request_id),
+                ]
+              : []),
+          ]);
         }
         return JSON_RESPONSE({ success: true, event: eventType }, 200, request);
       }
@@ -166,7 +190,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           const id = 'rfnd_loc_' + crypto.randomUUID().replace(/-/g, '').slice(0, 10);
           await env.EXAM_DB.prepare(
             `INSERT INTO refunds (id, razorpay_refund_id, order_id, payment_id, user_id, user_email, amount_inr, amount_paise, status, reason, processed_by_admin, raw_payload_json, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'Razorpay Dashboard Refund', 'razorpay:dashboard', ?, ?)`
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'Razorpay Refund Created', 'razorpay:webhook', ?, ?)
+             ON CONFLICT(razorpay_refund_id) DO NOTHING`
           )
             .bind(
               id,

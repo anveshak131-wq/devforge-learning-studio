@@ -675,6 +675,7 @@ export async function finalizeRefundRevocation(
     .first<any>();
   if (!order) return;
 
+  const alreadyFinalized = order.status === 'refunded';
   const stmts = [
     env.EXAM_DB.prepare(
       `UPDATE refunds
@@ -720,15 +721,17 @@ export async function finalizeRefundRevocation(
 
   await env.EXAM_DB.batch(stmts);
 
-  await appendAdminAuditLog(env, {
-    adminEmail: params.adminEmail || 'system:razorpay_webhook',
-    action: 'refund_processed_revoked',
-    targetUserId: order.user_id,
-    targetEmail: order.user_email,
-    referenceId: params.razorpayRefundId || params.refundId,
-    details: `Refund processed for order ${order.id} (${order.item_title}, ₹${order.amount_inr}). Entitlement revoked & founder status updated.`,
-    metadata: { orderId: order.id, paymentId: params.paymentId, isFounder: Boolean(order.is_founder) },
-  });
+  if (!alreadyFinalized) {
+    await appendAdminAuditLog(env, {
+      adminEmail: params.adminEmail || 'system:razorpay_webhook',
+      action: 'refund_processed_revoked',
+      targetUserId: order.user_id,
+      targetEmail: order.user_email,
+      referenceId: params.razorpayRefundId || params.refundId,
+      details: `Refund processed for order ${order.id} (${order.item_title}, ₹${order.amount_inr}). Entitlement revoked & founder status updated.`,
+      metadata: { orderId: order.id, paymentId: params.paymentId, isFounder: Boolean(order.is_founder) },
+    });
+  }
 
   const canonical = await resolveCanonicalUser(env, { userId: order.user_id, email: order.user_email });
   if (canonical) {

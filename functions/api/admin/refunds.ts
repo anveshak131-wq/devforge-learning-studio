@@ -161,7 +161,9 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     }
 
     if (action === 'approve_refund') {
-      if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) {
+      const keyId = env?.RAZORPAY_KEY_ID ? String(env.RAZORPAY_KEY_ID).trim() : '';
+      const keySecret = env?.RAZORPAY_KEY_SECRET ? String(env.RAZORPAY_KEY_SECRET).trim() : '';
+      if (!keyId || !keySecret) {
         return JSON_RESPONSE(
           { success: false, error: 'Razorpay credentials are missing from Cloudflare environment variables.' },
           500,
@@ -171,18 +173,19 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
       const refundRequestId = body?.refundRequestId ? String(body.refundRequestId).trim() : null;
       let orderId = body?.orderId ? String(body.orderId).trim() : '';
-      let paymentId = body?.paymentId ? String(body.paymentId).trim() : '';
-      const adminNote = String(body?.adminNote || 'Approved by DevForge Admin').trim();
+      let requestedPaymentId = body?.paymentId ? String(body.paymentId).trim() : '';
+      const adminNote = String(body?.adminNote || 'Approved by DevForge Admin').trim().slice(0, 240);
 
+      let reqRow: any = null;
       if (refundRequestId) {
-        const reqRow = await env.EXAM_DB.prepare(`SELECT * FROM refund_requests WHERE id = ? LIMIT 1`)
+        reqRow = await env.EXAM_DB.prepare(`SELECT * FROM refund_requests WHERE id = ? LIMIT 1`)
           .bind(refundRequestId)
           .first<any>();
         if (!reqRow) {
           return JSON_RESPONSE({ success: false, error: 'Refund request not found.' }, 404, request);
         }
         orderId = reqRow.order_id;
-        paymentId = reqRow.payment_id;
+        requestedPaymentId = reqRow.payment_id || requestedPaymentId;
       }
 
       const order = await env.EXAM_DB.prepare(`SELECT * FROM orders WHERE id = ? LIMIT 1`)
@@ -191,20 +194,114 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       if (!order) {
         return JSON_RESPONSE({ success: false, error: 'Order not found.' }, 404, request);
       }
-      if (order.status === 'refunded') {
-        return JSON_RESPONSE({ success: false, error: 'Order has already been refunded.' }, 400, request);
+
+      // Strictly look up the authoritative Razorpay captured payment record from D1
+      const capturedPayment = await env.EXAM_DB.prepare(
+        `SELECT id, amount_paise, currency, status FROM payments
+         WHERE order_id = ? AND status IN ('captured', 'refunded')
+         ORDER BY created_at DESC LIMIT 1`
+      )
+        .bind(order.id)
+        .first<{ id: string; amount_paise: number; currency: string; status: string }>();
+
+      const paymentId = String(capturedPayment?.id || requestedPaymentId || '').trim();
+      if (!paymentId || !/^pay_[A-Za-z0-9]+$/.test(paymentId)) {
+        return JSON_RESPONSE(
+          {
+            success: false,
+            error: `Valid captured Razorpay payment_id (pay_...) not found for order ${order.id}.`,
+          },
+          400,
+          request
+        );
       }
 
-      if (!paymentId) {
-        const p = await env.EXAM_DB.prepare(
-          `SELECT id FROM payments WHERE order_id = ? AND status = 'captured' LIMIT 1`
-        )
-          .bind(order.id)
-          .first<{ id: string }>();
-        paymentId = p?.id || '';
+      // D1 idempotency: if a processed or pending refund already exists for this order/payment, never create a duplicate
+      const existingRefund = await env.EXAM_DB.prepare(
+        `SELECT * FROM refunds
+         WHERE (order_id = ? OR payment_id = ?) AND status IN ('processed', 'pending')
+         ORDER BY created_at DESC LIMIT 1`
+      )
+        .bind(order.id, paymentId)
+        .first<any>();
+
+      if (existingRefund) {
+        if (existingRefund.status === 'processed') {
+          if (order.status !== 'refunded') {
+            await finalizeRefundRevocation(env, {
+              refundId: existingRefund.id,
+              razorpayRefundId: existingRefund.razorpay_refund_id,
+              orderId: order.id,
+              paymentId,
+              refundRequestId: refundRequestId || existingRefund.refund_request_id,
+              adminEmail,
+            });
+          }
+          return JSON_RESPONSE(
+            {
+              success: true,
+              idempotent: true,
+              refundId: existingRefund.id,
+              razorpayRefundId: existingRefund.razorpay_refund_id,
+              refundStatus: 'processed',
+              entitlementRevoked: true,
+              message: `Refund ${existingRefund.razorpay_refund_id} was already processed (no duplicate created).`,
+            },
+            200,
+            request
+          );
+        }
+
+        // Sync pending refund status from Razorpay instead of initiating another refund
+        const authHeaderSync = 'Basic ' + btoa(`${keyId}:${keySecret}`);
+        const syncRes = await fetch(
+          `https://api.razorpay.com/v1/refunds/${encodeURIComponent(existingRefund.razorpay_refund_id)}`,
+          {
+            headers: {
+              Authorization: authHeaderSync,
+              'User-Agent': 'DevForge-Refund-Processor/1.0',
+            },
+          }
+        );
+        const syncData: any = await syncRes.json().catch(() => null);
+        const latestStatus = String(syncData?.status || 'pending').toLowerCase();
+        if (syncRes.ok && latestStatus === 'processed') {
+          await finalizeRefundRevocation(env, {
+            refundId: existingRefund.id,
+            razorpayRefundId: existingRefund.razorpay_refund_id,
+            orderId: order.id,
+            paymentId,
+            refundRequestId: refundRequestId || existingRefund.refund_request_id,
+            adminEmail,
+            rawPayload: syncData,
+          });
+        }
+        return JSON_RESPONSE(
+          {
+            success: true,
+            idempotent: true,
+            refundId: existingRefund.id,
+            razorpayRefundId: existingRefund.razorpay_refund_id,
+            refundStatus: latestStatus,
+            entitlementRevoked: latestStatus === 'processed',
+            message: `Existing refund ${existingRefund.razorpay_refund_id} synced (${latestStatus}); no duplicate refund created.`,
+          },
+          200,
+          request
+        );
       }
-      if (!paymentId) {
-        return JSON_RESPONSE({ success: false, error: 'Captured payment ID not found for order.' }, 404, request);
+
+      if (order.status === 'refunded') {
+        return JSON_RESPONSE({ success: false, error: 'Order is already marked refunded.' }, 400, request);
+      }
+
+      const refundPaise = Math.trunc(Number(capturedPayment?.amount_paise || order.amount_paise || 0));
+      if (!Number.isInteger(refundPaise) || refundPaise <= 0) {
+        return JSON_RESPONSE(
+          { success: false, error: `Invalid refund amount in paise (${refundPaise}) for order ${order.id}.` },
+          400,
+          request
+        );
       }
 
       const receipt = await env.EXAM_DB.prepare(`SELECT receipt_number FROM receipts WHERE order_id = ? LIMIT 1`)
@@ -212,35 +309,113 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         .first<{ receipt_number: string }>()
         .catch(() => null);
 
-      const authHeader = 'Basic ' + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
-      const refundPaise = Number(order.amount_paise);
+      // Deterministic idempotency key (>= 10 chars, [A-Za-z0-9_-]) and deterministic body so retries match 1:1
+      const failedCountRow = await env.EXAM_DB.prepare(
+        `SELECT COUNT(*) AS cnt FROM refunds WHERE order_id = ? AND status = 'failed'`
+      )
+        .bind(order.id)
+        .first<{ cnt: number }>()
+        .catch(() => ({ cnt: 0 }));
+      const retrySuffix = Number(failedCountRow?.cnt || 0) > 0 ? `-r${Number(failedCountRow?.cnt || 0)}` : '';
+      const rawIdemSource = `df-refund-${refundRequestId || order.id}${retrySuffix}`;
+      const idempotencyKey = rawIdemSource.replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 64);
 
+      const receiptRef = String(receipt?.receipt_number || refundRequestId || order.id)
+        .replace(/[^A-Za-z0-9_-]/g, '-')
+        .slice(0, 40);
+
+      const notes: Record<string, string> = {
+        order_id: String(order.id).slice(0, 250),
+        receipt_number: String(receipt?.receipt_number || order.id).slice(0, 250),
+        refund_request_id: String(refundRequestId || 'direct').slice(0, 250),
+        buyer_email: String(order.user_email || '').slice(0, 250),
+      };
+
+      const razorpayPayload = {
+        amount: refundPaise,
+        speed: 'normal' as const,
+        receipt: receiptRef,
+        notes,
+      };
+
+      const authHeader = 'Basic ' + btoa(`${keyId}:${keySecret}`);
       const rzpRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/refund`, {
         method: 'POST',
         headers: {
           Authorization: authHeader,
           'Content-Type': 'application/json',
+          'User-Agent': 'DevForge-Refund-Processor/1.0',
+          'X-Refund-Idempotency': idempotencyKey,
         },
-        body: JSON.stringify({
-          amount: refundPaise,
-          speed: 'normal',
-          notes: {
-            orderId: order.id,
-            receiptNumber: receipt?.receipt_number || '',
-            approvedBy: adminEmail,
-            reason: adminNote,
-          },
-        }),
+        body: JSON.stringify(razorpayPayload),
       });
 
-      const rzpData: any = await rzpRes.json().catch(() => null);
+      const rzpRawText = await rzpRes.text();
+      let rzpData: any = null;
+      try {
+        rzpData = JSON.parse(rzpRawText);
+      } catch {
+        rzpData = null;
+      }
+
       if (!rzpRes.ok || !rzpData?.id) {
+        const errObj = rzpData?.error && typeof rzpData.error === 'object' ? rzpData.error : {};
+        const errorDetails = {
+          httpStatus: rzpRes.status,
+          code: errObj.code || null,
+          description: errObj.description || rzpRawText.slice(0, 300) || 'Razorpay refund API call failed.',
+          field: errObj.field || null,
+          source: errObj.source || null,
+          step: errObj.step || null,
+          reason: errObj.reason || null,
+          metadata: errObj.metadata || null,
+        };
+
+        console.error('Razorpay refund API rejected', {
+          paymentId,
+          orderId: order.id,
+          refundRequestId,
+          idempotencyKey,
+          requestBody: razorpayPayload,
+          errorDetails,
+        });
+
+        // Record sanitized failure in admin audit log; keep refund_request pending and entitlement active
+        await appendAdminAuditLog(env, {
+          adminEmail,
+          action: 'refund_api_error',
+          targetUserId: order.user_id,
+          targetEmail: order.user_email,
+          referenceId: paymentId,
+          details: `Razorpay refund rejected (${errorDetails.httpStatus} ${errorDetails.code || 'ERROR'}): ${errorDetails.description}${errorDetails.field ? ` [field: ${errorDetails.field}]` : ''}${errorDetails.reason ? ` [reason: ${errorDetails.reason}]` : ''}`,
+          metadata: {
+            orderId: order.id,
+            paymentId,
+            refundRequestId,
+            idempotencyKey,
+            requestPayload: razorpayPayload,
+            razorpayError: errorDetails,
+          },
+        });
+
+        const formattedMsg = [
+          errorDetails.code ? `[${errorDetails.code}]` : `[HTTP ${errorDetails.httpStatus}]`,
+          errorDetails.description,
+          errorDetails.field ? `field=${errorDetails.field}` : null,
+          errorDetails.reason ? `reason=${errorDetails.reason}` : null,
+          errorDetails.source ? `source=${errorDetails.source}` : null,
+          errorDetails.step ? `step=${errorDetails.step}` : null,
+        ]
+          .filter(Boolean)
+          .join(' • ');
+
         return JSON_RESPONSE(
           {
             success: false,
-            error: rzpData?.error?.description || 'Razorpay refund API call failed.',
+            error: formattedMsg,
+            razorpayError: errorDetails,
           },
-          502,
+          rzpRes.status >= 400 && rzpRes.status < 500 ? 400 : 502,
           request
         );
       }
@@ -255,7 +430,11 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
              id, razorpay_refund_id, refund_request_id, order_id, payment_id,
              receipt_number, user_id, user_email, amount_inr, amount_paise,
              status, reason, processed_by_admin, raw_payload_json, created_at, processed_at
-           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+           ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(razorpay_refund_id) DO UPDATE SET
+             refund_request_id = COALESCE(excluded.refund_request_id, refunds.refund_request_id),
+             processed_by_admin = excluded.processed_by_admin,
+             raw_payload_json = excluded.raw_payload_json`
         ).bind(
           refundId,
           rzpData.id,
@@ -275,10 +454,10 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           rzpStatus === 'processed' ? nowIso : null
         ),
         env.EXAM_DB.prepare(
-          `UPDATE orders SET status = 'refund_pending', updated_at = ? WHERE id = ?`
+          `UPDATE orders SET status = 'refund_pending', updated_at = ? WHERE id = ? AND status != 'refunded'`
         ).bind(nowIso, order.id),
         env.EXAM_DB.prepare(
-          `UPDATE receipts SET status = 'refund_pending' WHERE order_id = ?`
+          `UPDATE receipts SET status = 'refund_pending' WHERE order_id = ? AND status != 'refunded'`
         ).bind(order.id),
       ]);
 
@@ -297,7 +476,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         targetEmail: order.user_email,
         referenceId: rzpData.id,
         details: `Initiated Razorpay refund ${rzpData.id} (${rzpStatus}) for ${receipt?.receipt_number || order.id}, ₹${order.amount_inr}.`,
-        metadata: { refundId, orderId: order.id, paymentId, rzpStatus },
+        metadata: { refundId, orderId: order.id, paymentId, rzpStatus, idempotencyKey },
       });
 
       // Entitlement is removed ONLY when Razorpay refund is confirmed 'processed'
@@ -331,7 +510,9 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     }
 
     if (action === 'sync_refund') {
-      if (!env.RAZORPAY_KEY_ID || !env.RAZORPAY_KEY_SECRET) {
+      const keyId = env?.RAZORPAY_KEY_ID ? String(env.RAZORPAY_KEY_ID).trim() : '';
+      const keySecret = env?.RAZORPAY_KEY_SECRET ? String(env.RAZORPAY_KEY_SECRET).trim() : '';
+      if (!keyId || !keySecret) {
         return JSON_RESPONSE({ success: false, error: 'Razorpay credentials missing.' }, 500, request);
       }
       const razorpayRefundId = String(body?.razorpayRefundId || '').trim();
@@ -348,10 +529,15 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         return JSON_RESPONSE({ success: false, error: 'Refund record not found.' }, 404, request);
       }
 
-      const authHeader = 'Basic ' + btoa(`${env.RAZORPAY_KEY_ID}:${env.RAZORPAY_KEY_SECRET}`);
+      const authHeader = 'Basic ' + btoa(`${keyId}:${keySecret}`);
       const rzpRes = await fetch(
         `https://api.razorpay.com/v1/refunds/${encodeURIComponent(refundRow.razorpay_refund_id)}`,
-        { headers: { Authorization: authHeader } }
+        {
+          headers: {
+            Authorization: authHeader,
+            'User-Agent': 'DevForge-Refund-Processor/1.0',
+          },
+        }
       );
       const rzpData: any = await rzpRes.json().catch(() => null);
       if (!rzpRes.ok || !rzpData?.status) {
@@ -381,6 +567,13 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           env.EXAM_DB.prepare(`UPDATE receipts SET status = 'paid' WHERE order_id = ? AND status = 'refund_pending'`).bind(
             refundRow.order_id
           ),
+          ...(refundRow.refund_request_id
+            ? [
+                env.EXAM_DB.prepare(
+                  `UPDATE refund_requests SET status = 'pending', updated_at = datetime('now') WHERE id = ? AND status = 'approved'`
+                ).bind(refundRow.refund_request_id),
+              ]
+            : []),
         ]);
       }
 

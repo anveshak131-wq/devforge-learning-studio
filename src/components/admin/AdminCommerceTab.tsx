@@ -25,6 +25,8 @@ export const AdminCommerceTab: React.FC<AdminCommerceTabProps> = ({ onShowToast 
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [refundError, setRefundError] = useState<string | null>(null);
+  const [refundSuccessMsg, setRefundSuccessMsg] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [busyActionId, setBusyActionId] = useState<string | null>(null);
 
@@ -67,6 +69,8 @@ export const AdminCommerceTab: React.FC<AdminCommerceTabProps> = ({ onShowToast 
 
   const runRefundAction = async (payload: any, busyKey: string) => {
     setBusyActionId(busyKey);
+    setRefundError(null);
+    setRefundSuccessMsg(null);
     try {
       const res = await fetch('/api/admin/refunds', {
         method: 'POST',
@@ -76,13 +80,19 @@ export const AdminCommerceTab: React.FC<AdminCommerceTabProps> = ({ onShowToast 
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.success) {
-        onShowToast?.(json?.error || 'Refund action failed.', 'error');
+        const msg = json?.error || 'Refund action failed.';
+        setRefundError(msg);
+        onShowToast?.(msg, 'error');
       } else {
-        onShowToast?.(json.message || 'Refund action completed.', 'success');
+        const msg = json.message || 'Refund action completed.';
+        setRefundSuccessMsg(msg);
+        onShowToast?.(msg, 'success');
         await loadCommerce(searchQuery);
       }
     } catch (err: any) {
-      onShowToast?.(err?.message || 'Network error performing refund action.', 'error');
+      const msg = err?.message || 'Network error performing refund action.';
+      setRefundError(msg);
+      onShowToast?.(msg, 'error');
     } finally {
       setBusyActionId(null);
     }
@@ -185,6 +195,41 @@ export const AdminCommerceTab: React.FC<AdminCommerceTabProps> = ({ onShowToast 
         <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
+        </div>
+      )}
+
+      {refundError && (
+        <div className="p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs flex items-start justify-between gap-3">
+          <div className="flex items-start gap-2">
+            <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <div className="space-y-0.5">
+              <div className="font-bold text-rose-300">Razorpay Refund Action Rejected</div>
+              <div className="font-mono break-all">{refundError}</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRefundError(null)}
+            className="text-rose-300 underline shrink-0"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {refundSuccessMsg && (
+        <div className="p-4 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-emerald-200 text-xs flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <span>{refundSuccessMsg}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRefundSuccessMsg(null)}
+            className="text-emerald-300 underline shrink-0"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 
