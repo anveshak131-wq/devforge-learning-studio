@@ -172,6 +172,7 @@ export interface UserStats {
   reviewedFlashcardIds: string[];
   completedBugIds?: string[];
   completedDailySprintDates?: string[];
+  completedDailySprintIds?: string[];
   streakFreezeActive?: boolean;
   completedSystemDesignLevelIds?: string[];
   completedLessonVersions?: Record<string, number>;

@@ -71,7 +71,7 @@ export const TracksCatalogView: React.FC<TracksCatalogViewProps> = ({
   });
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-6 md:p-8 space-y-8 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-4 sm:p-6 md:p-8 space-y-8 font-sans selection:bg-indigo-500 selection:text-white">
       {/* Top Banner */}
       <div className="flex flex-col gap-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -81,11 +81,11 @@ export const TracksCatalogView: React.FC<TracksCatalogViewProps> = ({
                 Interactive Career Curriculum
               </h1>
               <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 text-xs font-semibold">
-                {totalAllLessons}+ In-Depth Topics Across {tracks.length} Dedicated Courses
+                {totalAllLessons.toLocaleString()} Topics Across {tracks.length} Dedicated Courses
               </span>
             </div>
             <p className="text-xs text-slate-400 mt-1 max-w-2xl">
-              Select any course to explore its dedicated syllabus, progression tiers, and interactive coding playground. Each course awards a verified mastery certificate.
+              Select any course to explore its dedicated syllabus, progression tiers, and interactive coding playground. Complete a track to earn a DevForge certificate of completion.
             </p>
           </div>
 

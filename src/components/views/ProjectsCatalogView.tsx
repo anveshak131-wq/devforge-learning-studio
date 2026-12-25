@@ -29,8 +29,10 @@ interface ProjectsCatalogViewProps {
 }
 
 const COURSE_FILTERS = [
-  { id: 'all', label: 'All Courses' },
+  { id: 'all', label: 'All Tracks' },
   { id: 'python', label: 'Python & PyShark' },
+  { id: 'data-science', label: 'Data Science' },
+  { id: 'react', label: 'React' },
   { id: 'javascript', label: 'JavaScript' },
   { id: 'typescript', label: 'TypeScript' },
   { id: 'sql', label: 'SQL' },
@@ -38,7 +40,7 @@ const COURSE_FILTERS = [
   { id: 'cloud', label: 'Cloud & K8s' },
   { id: 'dsa', label: 'DSA' },
   { id: 'bash', label: 'Linux & Bash' },
-  { id: 'r', label: 'R Data Science' },
+  { id: 'r', label: 'R Language' },
   { id: 'rust', label: 'Rust' },
   { id: 'golang', label: 'Go' },
   { id: 'java', label: 'Java' },
@@ -48,6 +50,23 @@ const COURSE_FILTERS = [
   { id: 'git', label: 'Git' },
   { id: 'docker', label: 'Docker' }
 ];
+
+const matchesProjectFilter = (p: GuidedProject, filterId: string): boolean => {
+  if (filterId === 'all') return true;
+  if (filterId === 'data-science') {
+    const text = `${p.title} ${p.description} ${p.skillsLearned.join(' ')}`.toLowerCase();
+    return (
+      p.language === 'r' ||
+      text.includes('data science') ||
+      text.includes('statistics') ||
+      text.includes('regression') ||
+      text.includes('eda') ||
+      text.includes('analytics') ||
+      text.includes('machine learning')
+    );
+  }
+  return p.language === filterId;
+};
 
 export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
   userStats,
@@ -61,8 +80,13 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
   const [paymentError, setPaymentError] = useState<string | null>(null);
   const [, setRefreshKey] = useState<number>(0);
 
+  const availableFilters = COURSE_FILTERS.map((f) => ({
+    ...f,
+    count: ALL_PROJECTS.filter((p) => matchesProjectFilter(p, f.id)).length,
+  })).filter((f) => f.id === 'all' || f.count > 0);
+
   const filtered = ALL_PROJECTS.filter(p => {
-    if (filterLang !== 'all' && p.language !== filterLang) return false;
+    if (!matchesProjectFilter(p, filterLang)) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       const matchTitle = p.title.toLowerCase().includes(q);
@@ -121,7 +145,7 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
   };
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-6 md:p-8 space-y-6 font-sans">
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-4 sm:p-6 md:p-8 space-y-6 font-sans">
       {/* Payment Error Toast Banner */}
       {paymentError && (
         <div className="p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs flex items-center justify-between shadow-lg">
@@ -189,11 +213,12 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
         </div>
       </div>
 
-      {/* Filter Chips Bar */}
-      <div className="flex items-center space-x-1.5 overflow-x-auto pb-2 scrollbar-none">
-        {COURSE_FILTERS.map(f => (
+      {/* Filter Chips Bar (auto-hides filters with 0 matching projects) */}
+      <div className="flex items-center space-x-1.5 overflow-x-auto pb-2 scrollbar-none" role="tablist" aria-label="Filter projects by track">
+        {availableFilters.map(f => (
           <button
             key={f.id}
+            type="button"
             onClick={() => setFilterLang(f.id)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap font-mono transition ${
               filterLang === f.id
@@ -201,7 +226,7 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
                 : 'bg-slate-900/90 border border-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-800'
             }`}
           >
-            {f.label}
+            {f.label} ({f.count})
           </button>
         ))}
       </div>
@@ -275,14 +300,16 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
                   </p>
                 </div>
 
-                {/* Milestones list preview with Sequential Progression Indicator */}
+                {/* Milestones list preview */}
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 space-y-1.5">
                   <div className="flex items-center justify-between text-[11px]">
                     <span className="font-bold text-slate-400 uppercase tracking-wider text-[10px]">
-                      Milestones ({completedMilestones}/{project.milestones.length})
+                      {project.milestones.length === 1
+                        ? `1 Milestone${completedMilestones === 1 ? ' (Done)' : ''}`
+                        : `Milestones (${completedMilestones}/${project.milestones.length})`}
                     </span>
                     <span className="text-[10px] text-slate-500 font-mono">
-                      Sequential
+                      {project.milestones.length === 1 ? 'Single-Stage Build' : 'Sequential'}
                     </span>
                   </div>
                   <div className="space-y-1">

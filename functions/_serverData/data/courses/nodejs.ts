@@ -2,7 +2,7 @@ import { Track } from '../../types';
 
 export const NODEJS_TRACK: Track = {
   id: "nodejs",
-  title: "Node.js: Backend & API Engineering (150 Topics)",
+  title: "Node.js: Backend & API Engineering (155 Topics)",
   slug: "nodejs",
   language: "nodejs",
   icon: "Server",
@@ -21,7 +21,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master What is Node.js? V8 and Libuv Architecture in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master What is Node.js? V8 and Libuv Architecture in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "What is Node.js? V8 and Libuv Architecture",
       "Node.js"
@@ -63,7 +63,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The Single-Threaded Event Loop Mental Model in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The Single-Threaded Event Loop Mental Model in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The Single-Threaded Event Loop Mental Model",
       "Node.js"
@@ -105,7 +105,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The global Object vs Browser window in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The global Object vs Browser window in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The global Object vs Browser window",
       "Node.js"
@@ -147,7 +147,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Node.js Process Object: process.argv and env in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Node.js Process Object: process.argv and env in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Node.js Process Object",
       "Node.js"
@@ -189,7 +189,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Exiting Processes with process.exit() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Exiting Processes with process.exit() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Exiting Processes with process.exit()",
       "Node.js"
@@ -231,7 +231,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Timers: setTimeout and setInterval in Node in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Timers: setTimeout and setInterval in Node in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Timers",
       "Node.js"
@@ -273,7 +273,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Immediate Execution: setImmediate vs setTimeout(0) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Immediate Execution: setImmediate vs setTimeout(0) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Immediate Execution",
       "Node.js"
@@ -315,7 +315,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Microtasks: process.nextTick Priority in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Microtasks: process.nextTick Priority in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Microtasks",
       "Node.js"
@@ -357,7 +357,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master CommonJS Module System: require & module.exports in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master CommonJS Module System: require & module.exports in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "CommonJS Module System",
       "Node.js"
@@ -399,7 +399,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master ECMAScript Modules (ESM) in Node.js in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master ECMAScript Modules (ESM) in Node.js in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "ECMAScript Modules (ESM) in Node.js",
       "Node.js"
@@ -441,7 +441,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The package.json Manifest and Scripts in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The package.json Manifest and Scripts in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The package.json Manifest and Scripts",
       "Node.js"
@@ -483,7 +483,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master NPM Dependency Management: dependencies vs devDependencies in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master NPM Dependency Management: dependencies vs devDependencies in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "NPM Dependency Management",
       "Node.js"
@@ -525,7 +525,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Semantic Versioning (SemVer) in Node.js (^ and ~) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Semantic Versioning (SemVer) in Node.js (^ and ~) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Semantic Versioning (SemVer) in Node.js (^ and ~)",
       "Node.js"
@@ -567,7 +567,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The package-lock.json Deterministic Lockfile in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The package-lock.json Deterministic Lockfile in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The package-lock.json Deterministic Lockfile",
       "Node.js"
@@ -609,7 +609,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Node.js Module Resolution Algorithm in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Node.js Module Resolution Algorithm in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Node.js Module Resolution Algorithm",
       "Node.js"
@@ -651,7 +651,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The EventEmitter Class: Core of Node.js in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The EventEmitter Class: Core of Node.js in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The EventEmitter Class",
       "Node.js"
@@ -693,7 +693,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Emitting Events with .emit() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Emitting Events with .emit() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Emitting Events with .emit()",
       "Node.js"
@@ -735,7 +735,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Subscribing to Events with .on() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Subscribing to Events with .on() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Subscribing to Events with .on()",
       "Node.js"
@@ -777,7 +777,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master One-Time Listeners with .once() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master One-Time Listeners with .once() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "One-Time Listeners with .once()",
       "Node.js"
@@ -819,7 +819,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Unregistering Listeners with .off() / .removeListener() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Unregistering Listeners with .off() / .removeListener() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Unregistering Listeners with .off() / .removeListener()",
       "Node.js"
@@ -861,7 +861,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Special 'error' Event Convention in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The Special 'error' Event Convention in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The Special 'error' Event Convention",
       "Node.js"
@@ -903,7 +903,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Passing Multiple Data Arguments to Listeners in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Passing Multiple Data Arguments to Listeners in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Passing Multiple Data Arguments to Listeners",
       "Node.js"
@@ -945,7 +945,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Memory Leak Warnings: setMaxListeners in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Memory Leak Warnings: setMaxListeners in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Memory Leak Warnings",
       "Node.js"
@@ -987,7 +987,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Creating Custom Domain Event Classes in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Creating Custom Domain Event Classes in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Creating Custom Domain Event Classes",
       "Node.js"
@@ -1029,7 +1029,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Synchronous Execution of Listeners in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Synchronous Execution of Listeners in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Synchronous Execution of Listeners",
       "Node.js"
@@ -1071,7 +1071,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Asynchronous Listener Coordination with setImmediate in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Asynchronous Listener Coordination with setImmediate in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Asynchronous Listener Coordination with setImmediate",
       "Node.js"
@@ -1113,7 +1113,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Prepending Listeners with .prependListener() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Prepending Listeners with .prependListener() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Prepending Listeners with .prependListener()",
       "Node.js"
@@ -1155,7 +1155,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Listing Registered Listeners with .rawListeners() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Listing Registered Listeners with .rawListeners() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Listing Registered Listeners with .rawListeners()",
       "Node.js"
@@ -1197,7 +1197,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Decoupled Architecture with Pub/Sub Patterns in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Decoupled Architecture with Pub/Sub Patterns in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Decoupled Architecture with Pub/Sub Patterns",
       "Node.js"
@@ -1239,7 +1239,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 2 Review: Event-Driven Order Processing in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Module 2 Review: Event-Driven Order Processing in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Module 2 Review",
       "Node.js"
@@ -1281,7 +1281,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master What is a Buffer? Fixed-Length Raw Memory in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master What is a Buffer? Fixed-Length Raw Memory in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "What is a Buffer? Fixed-Length Raw Memory",
       "Node.js"
@@ -1323,7 +1323,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Buffer.alloc vs Buffer.allocUnsafe in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Buffer.alloc vs Buffer.allocUnsafe in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Buffer.alloc vs Buffer.allocUnsafe",
       "Node.js"
@@ -1365,7 +1365,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Creating Buffers from Strings with Buffer.from() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Creating Buffers from Strings with Buffer.from() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Creating Buffers from Strings with Buffer.from()",
       "Node.js"
@@ -1407,7 +1407,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Character Encodings: utf-8, hex, base64 in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Character Encodings: utf-8, hex, base64 in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Character Encodings",
       "Node.js"
@@ -1449,7 +1449,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Reading and Writing Buffer Bytes by Index in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Reading and Writing Buffer Bytes by Index in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Reading and Writing Buffer Bytes by Index",
       "Node.js"
@@ -1491,7 +1491,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Buffer Length vs String Length (Multi-byte characters) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Buffer Length vs String Length (Multi-byte characters) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Buffer Length vs String Length (Multi-byte characters)",
       "Node.js"
@@ -1533,7 +1533,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Slicing Buffers with .subarray() (Zero-Copy Views) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Slicing Buffers with .subarray() (Zero-Copy Views) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Slicing Buffers with .subarray() (Zero-Copy Views)",
       "Node.js"
@@ -1575,7 +1575,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Concatenating Buffers with Buffer.concat() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Concatenating Buffers with Buffer.concat() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Concatenating Buffers with Buffer.concat()",
       "Node.js"
@@ -1617,7 +1617,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Copying Memory with .copy() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Copying Memory with .copy() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Copying Memory with .copy()",
       "Node.js"
@@ -1659,7 +1659,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Comparing Buffers with Buffer.compare() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Comparing Buffers with Buffer.compare() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Comparing Buffers with Buffer.compare()",
       "Node.js"
@@ -1701,7 +1701,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Converting Buffers to JSON and Back in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Converting Buffers to JSON and Back in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Converting Buffers to JSON and Back",
       "Node.js"
@@ -1743,7 +1743,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master StringDecoder for Safe Multi-Byte Chunk Decoding in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master StringDecoder for Safe Multi-Byte Chunk Decoding in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "StringDecoder for Safe Multi-Byte Chunk Decoding",
       "Node.js"
@@ -1785,7 +1785,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Binary Protocol Parsing (Header + Payload) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Binary Protocol Parsing (Header + Payload) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Binary Protocol Parsing (Header + Payload)",
       "Node.js"
@@ -1827,7 +1827,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Buffer Security: Preventing Memory Leaks in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Buffer Security: Preventing Memory Leaks in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Buffer Security",
       "Node.js"
@@ -1869,7 +1869,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 3 Review: High-Performance Binary Serializer in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Module 3 Review: High-Performance Binary Serializer in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Module 3 Review",
       "Node.js"
@@ -1911,7 +1911,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Why Streams Matter: Memory Efficiency in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Why Streams Matter: Memory Efficiency in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Why Streams Matter",
       "Node.js"
@@ -1953,7 +1953,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Readable Streams: Reading Data in Chunks in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Readable Streams: Reading Data in Chunks in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Readable Streams",
       "Node.js"
@@ -1995,7 +1995,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Writable Streams: Writing Data Incrementally in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Writable Streams: Writing Data Incrementally in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Writable Streams",
       "Node.js"
@@ -2037,7 +2037,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Duplex Streams: Two-Way Communication in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Duplex Streams: Two-Way Communication in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Duplex Streams",
       "Node.js"
@@ -2079,7 +2079,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Transform Streams: Modifying Data on the Fly in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Transform Streams: Modifying Data on the Fly in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Transform Streams",
       "Node.js"
@@ -2121,7 +2121,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Piping Streams with .pipe() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Piping Streams with .pipe() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Piping Streams with .pipe()",
       "Node.js"
@@ -2163,7 +2163,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Understanding Stream Backpressure in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Understanding Stream Backpressure in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Understanding Stream Backpressure",
       "Node.js"
@@ -2205,7 +2205,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The 'drain' Event: Resuming Production in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The 'drain' Event: Resuming Production in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The 'drain' Event",
       "Node.js"
@@ -2247,7 +2247,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The modern pipeline() API with Promises in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The modern pipeline() API with Promises in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The modern pipeline() API with Promises",
       "Node.js"
@@ -2289,7 +2289,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Streaming File Copies (Fast & Low Memory) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Streaming File Copies (Fast & Low Memory) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Streaming File Copies (Fast & Low Memory)",
       "Node.js"
@@ -2331,7 +2331,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Gzip Compression Streams with zlib in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Gzip Compression Streams with zlib in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Gzip Compression Streams with zlib",
       "Node.js"
@@ -2373,7 +2373,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Streaming HTTP Video and Audio Playback in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Streaming HTTP Video and Audio Playback in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Streaming HTTP Video and Audio Playback",
       "Node.js"
@@ -2415,7 +2415,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Creating Custom Transform Streams in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Creating Custom Transform Streams in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Creating Custom Transform Streams",
       "Node.js"
@@ -2457,7 +2457,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Stream Destruction & Error Cleanup in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Stream Destruction & Error Cleanup in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Stream Destruction & Error Cleanup",
       "Node.js"
@@ -2499,7 +2499,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Module 4 Review: High-Throughput Log Processor in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Module 4 Review: High-Throughput Log Processor in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Module 4 Review",
       "Node.js"
@@ -2541,7 +2541,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The fs.promises API (Modern Async/Await) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The fs.promises API (Modern Async/Await) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The fs.promises API (Modern Async/Await)",
       "Node.js"
@@ -2583,7 +2583,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Reading Files with readFile() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Reading Files with readFile() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Reading Files with readFile()",
       "Node.js"
@@ -2625,7 +2625,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Writing Files with writeFile() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Writing Files with writeFile() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Writing Files with writeFile()",
       "Node.js"
@@ -2667,7 +2667,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Appending to Files with appendFile() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Appending to Files with appendFile() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Appending to Files with appendFile()",
       "Node.js"
@@ -2709,7 +2709,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Deleting Files with unlink() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Deleting Files with unlink() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Deleting Files with unlink()",
       "Node.js"
@@ -2751,7 +2751,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Inspecting Metadata with fs.stat() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Inspecting Metadata with fs.stat() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Inspecting Metadata with fs.stat()",
       "Node.js"
@@ -2793,7 +2793,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Directory Operations: mkdir and readdir in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Directory Operations: mkdir and readdir in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Directory Operations",
       "Node.js"
@@ -2835,7 +2835,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Recursive Directory Walks in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Recursive Directory Walks in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Recursive Directory Walks",
       "Node.js"
@@ -2877,7 +2877,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Cross-Platform Paths: path.join() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Cross-Platform Paths: path.join() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Cross-Platform Paths",
       "Node.js"
@@ -2919,7 +2919,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Resolving Absolute Paths: path.resolve() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Resolving Absolute Paths: path.resolve() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Resolving Absolute Paths",
       "Node.js"
@@ -2961,7 +2961,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Path Decomposition: basename, dirname, extname in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Path Decomposition: basename, dirname, extname in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Path Decomposition",
       "Node.js"
@@ -3003,7 +3003,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Watching File Changes with fs.watch() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Watching File Changes with fs.watch() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Watching File Changes with fs.watch()",
       "Node.js"
@@ -3045,7 +3045,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master File Permissions and chmod in Node in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master File Permissions and chmod in Node in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "File Permissions and chmod in Node",
       "Node.js"
@@ -3087,7 +3087,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Atomic File Writes (Safe File Replacement) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Atomic File Writes (Safe File Replacement) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Atomic File Writes (Safe File Replacement)",
       "Node.js"
@@ -3129,7 +3129,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 5 Review: Resilient Configuration Manager in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Module 5 Review: Resilient Configuration Manager in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Module 5 Review",
       "Node.js"
@@ -3171,7 +3171,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Built-In http Module: http.createServer() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The Built-In http Module: http.createServer() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The Built-In http Module",
       "Node.js"
@@ -3213,7 +3213,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The IncomingMessage Request Object (req) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The IncomingMessage Request Object (req) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The IncomingMessage Request Object (req)",
       "Node.js"
@@ -3255,7 +3255,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The ServerResponse Object (res) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The ServerResponse Object (res) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The ServerResponse Object (res)",
       "Node.js"
@@ -3297,7 +3297,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Parsing Request URLs & Query Parameters (URL API) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Parsing Request URLs & Query Parameters (URL API) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Parsing Request URLs & Query Parameters (URL API)",
       "Node.js"
@@ -3339,7 +3339,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Reading Request Bodies via Stream Chunks in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Reading Request Bodies via Stream Chunks in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Reading Request Bodies via Stream Chunks",
       "Node.js"
@@ -3381,7 +3381,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master HTTP Status Codes Best Practices in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master HTTP Status Codes Best Practices in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "HTTP Status Codes Best Practices",
       "Node.js"
@@ -3423,7 +3423,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Content-Type Negotiation (JSON, HTML, Plaintext) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Content-Type Negotiation (JSON, HTML, Plaintext) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Content-Type Negotiation (JSON, HTML, Plaintext)",
       "Node.js"
@@ -3465,7 +3465,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Building a Pure Node.js Router Without Frameworks in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Building a Pure Node.js Router Without Frameworks in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Building a Pure Node.js Router Without Frameworks",
       "Node.js"
@@ -3507,7 +3507,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Serving Static Files with Core HTTP and Streams in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Serving Static Files with Core HTTP and Streams in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Serving Static Files with Core HTTP and Streams",
       "Node.js"
@@ -3549,7 +3549,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master CORS (Cross-Origin Resource Sharing) Headers in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master CORS (Cross-Origin Resource Sharing) Headers in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "CORS (Cross-Origin Resource Sharing) Headers",
       "Node.js"
@@ -3591,7 +3591,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Handling HTTP OPTIONS Preflight Requests in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Handling HTTP OPTIONS Preflight Requests in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Handling HTTP OPTIONS Preflight Requests",
       "Node.js"
@@ -3633,7 +3633,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Making Outbound HTTP Requests with Native fetch() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Making Outbound HTTP Requests with Native fetch() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Making Outbound HTTP Requests with Native fetch()",
       "Node.js"
@@ -3675,7 +3675,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master HTTP Connection Keep-Alive and Agent Pooling in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master HTTP Connection Keep-Alive and Agent Pooling in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "HTTP Connection Keep-Alive and Agent Pooling",
       "Node.js"
@@ -3717,7 +3717,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Graceful Server Shutdown (SIGTERM / SIGINT) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Graceful Server Shutdown (SIGTERM / SIGINT) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Graceful Server Shutdown (SIGTERM / SIGINT)",
       "Node.js"
@@ -3759,7 +3759,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Module 6 Review: Robust Microservice Server in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Module 6 Review: Robust Microservice Server in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Module 6 Review",
       "Node.js"
@@ -3801,7 +3801,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master What is Express.js? The Minimalist Web Framework in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master What is Express.js? The Minimalist Web Framework in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "What is Express.js? The Minimalist Web Framework",
       "Node.js"
@@ -3843,7 +3843,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Defining Routes: app.get, app.post, app.put, app.delete in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Defining Routes: app.get, app.post, app.put, app.delete in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Defining Routes",
       "Node.js"
@@ -3885,7 +3885,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master URL Route Parameters (req.params) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master URL Route Parameters (req.params) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "URL Route Parameters (req.params)",
       "Node.js"
@@ -3927,7 +3927,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Query Strings Handling (req.query) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Query Strings Handling (req.query) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Query Strings Handling (req.query)",
       "Node.js"
@@ -3969,7 +3969,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Parsing JSON Request Bodies (express.json()) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Parsing JSON Request Bodies (express.json()) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Parsing JSON Request Bodies (express.json())",
       "Node.js"
@@ -4011,7 +4011,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Middleware Pipeline Architecture (req, res, next) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The Middleware Pipeline Architecture (req, res, next) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The Middleware Pipeline Architecture (req, res, next)",
       "Node.js"
@@ -4053,7 +4053,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Writing Custom Application-Level Middleware in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Writing Custom Application-Level Middleware in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Writing Custom Application-Level Middleware",
       "Node.js"
@@ -4095,7 +4095,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Error Handling Middleware (err, req, res, next) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Error Handling Middleware (err, req, res, next) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Error Handling Middleware (err, req, res, next)",
       "Node.js"
@@ -4137,7 +4137,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Modular Sub-Routers with express.Router() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Modular Sub-Routers with express.Router() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Modular Sub-Routers with express.Router()",
       "Node.js"
@@ -4179,7 +4179,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master RESTful API Principles and Resource Modeling in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master RESTful API Principles and Resource Modeling in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "RESTful API Principles and Resource Modeling",
       "Node.js"
@@ -4221,7 +4221,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Input Validation with Schema Parsers (Zod / Joi) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Input Validation with Schema Parsers (Zod / Joi) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Input Validation with Schema Parsers (Zod / Joi)",
       "Node.js"
@@ -4263,7 +4263,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Serving Static Assets with express.static in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Serving Static Assets with express.static in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Serving Static Assets with express.static",
       "Node.js"
@@ -4305,7 +4305,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Security Headers with Helmet Middleware in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Security Headers with Helmet Middleware in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Security Headers with Helmet Middleware",
       "Node.js"
@@ -4347,7 +4347,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master HTTP Request Logging with Morgan in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master HTTP Request Logging with Morgan in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "HTTP Request Logging with Morgan",
       "Node.js"
@@ -4389,7 +4389,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master CORS Middleware (cors package) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master CORS Middleware (cors package) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "CORS Middleware (cors package)",
       "Node.js"
@@ -4431,7 +4431,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Rate Limiting with express-rate-limit in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Rate Limiting with express-rate-limit in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Rate Limiting with express-rate-limit",
       "Node.js"
@@ -4473,7 +4473,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master File Uploads with Multer Middleware in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master File Uploads with Multer Middleware in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "File Uploads with Multer Middleware",
       "Node.js"
@@ -4515,7 +4515,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Cookie Parsing with cookie-parser in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Cookie Parsing with cookie-parser in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Cookie Parsing with cookie-parser",
       "Node.js"
@@ -4557,7 +4557,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master API Versioning Strategies (/api/v1 vs /api/v2) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master API Versioning Strategies (/api/v1 vs /api/v2) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "API Versioning Strategies (/api/v1 vs /api/v2)",
       "Node.js"
@@ -4599,7 +4599,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Express.js Capstone: RESTful API Engine in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Express.js Capstone: RESTful API Engine in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Express.js Capstone",
       "Node.js"
@@ -4641,7 +4641,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The Async/Await Concurrency Model in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The Async/Await Concurrency Model in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The Async/Await Concurrency Model",
       "Node.js"
@@ -4683,7 +4683,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Promise.allSettled for Resilient Batching in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Promise.allSettled for Resilient Batching in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Promise.allSettled for Resilient Batching",
       "Node.js"
@@ -4725,7 +4725,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Racing Async Operations with Promise.race() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Racing Async Operations with Promise.race() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Racing Async Operations with Promise.race()",
       "Node.js"
@@ -4767,7 +4767,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master AsyncLocalStorage: Context Tracing Across Async Calls in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master AsyncLocalStorage: Context Tracing Across Async Calls in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "AsyncLocalStorage",
       "Node.js"
@@ -4809,7 +4809,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The child_process Module: exec vs spawn in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The child_process Module: exec vs spawn in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The child_process Module",
       "Node.js"
@@ -4851,7 +4851,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Inter-Process Communication (IPC) with fork() in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Inter-Process Communication (IPC) with fork() in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Inter-Process Communication (IPC) with fork()",
       "Node.js"
@@ -4893,7 +4893,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The worker_threads Module: Multi-Core Computing in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The worker_threads Module: Multi-Core Computing in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The worker_threads Module",
       "Node.js"
@@ -4935,7 +4935,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Parent-Worker Communication with MessageChannel in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Parent-Worker Communication with MessageChannel in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Parent-Worker Communication with MessageChannel",
       "Node.js"
@@ -4977,7 +4977,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Offloading Heavy CPU Tasks (Image Processing, Crypto) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Offloading Heavy CPU Tasks (Image Processing, Crypto) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Offloading Heavy CPU Tasks (Image Processing, Crypto)",
       "Node.js"
@@ -5019,7 +5019,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Worker Thread Pools with Piscina in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Worker Thread Pools with Piscina in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Worker Thread Pools with Piscina",
       "Node.js"
@@ -5061,7 +5061,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The cluster Module: Multi-Process Core Scaling in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The cluster Module: Multi-Process Core Scaling in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The cluster Module",
       "Node.js"
@@ -5103,7 +5103,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Zero-Downtime Rolling Restarts with Cluster in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Zero-Downtime Rolling Restarts with Cluster in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Zero-Downtime Rolling Restarts with Cluster",
       "Node.js"
@@ -5145,7 +5145,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Process Management with PM2 in Production in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Process Management with PM2 in Production in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Process Management with PM2 in Production",
       "Node.js"
@@ -5187,7 +5187,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Catching unhandledRejection & uncaughtException in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Catching unhandledRejection & uncaughtException in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Catching unhandledRejection & uncaughtException",
       "Node.js"
@@ -5229,7 +5229,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Memory Profiling & Heap Snapshot Dumps in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Memory Profiling & Heap Snapshot Dumps in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Memory Profiling & Heap Snapshot Dumps",
       "Node.js"
@@ -5271,7 +5271,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Connecting to Relational Databases (pg / mysql2) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Connecting to Relational Databases (pg / mysql2) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Connecting to Relational Databases (pg / mysql2)",
       "Node.js"
@@ -5313,7 +5313,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Parameterized Queries to Stop SQL Injection in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Parameterized Queries to Stop SQL Injection in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Parameterized Queries to Stop SQL Injection",
       "Node.js"
@@ -5355,7 +5355,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Database Transactions in Node.js (BEGIN / COMMIT / ROLLBACK) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Database Transactions in Node.js (BEGIN / COMMIT / ROLLBACK) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Database Transactions in Node.js (BEGIN / COMMIT / ROLLBACK)",
       "Node.js"
@@ -5397,7 +5397,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master MongoDB & Mongoose Schemas in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master MongoDB & Mongoose Schemas in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "MongoDB & Mongoose Schemas",
       "Node.js"
@@ -5439,7 +5439,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Prisma ORM: Declarative Schema & Migrations in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Prisma ORM: Declarative Schema & Migrations in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Prisma ORM",
       "Node.js"
@@ -5481,7 +5481,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master High-Speed In-Memory Caching with Redis in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master High-Speed In-Memory Caching with Redis in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "High-Speed In-Memory Caching with Redis",
       "Node.js"
@@ -5523,7 +5523,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The Cache-Aside (Lazy Loading) Pattern in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The Cache-Aside (Lazy Loading) Pattern in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The Cache-Aside (Lazy Loading) Pattern",
       "Node.js"
@@ -5565,7 +5565,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Redis Pub/Sub for Real-Time Notification Pipelines in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Redis Pub/Sub for Real-Time Notification Pipelines in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Redis Pub/Sub for Real-Time Notification Pipelines",
       "Node.js"
@@ -5607,7 +5607,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Session Storage in Redis in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Session Storage in Redis in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Session Storage in Redis",
       "Node.js"
@@ -5649,7 +5649,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Database Indexing from a Backend Perspective in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Database Indexing from a Backend Perspective in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Database Indexing from a Backend Perspective",
       "Node.js"
@@ -5691,7 +5691,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Connection Retry with Exponential Backoff in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Connection Retry with Exponential Backoff in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Connection Retry with Exponential Backoff",
       "Node.js"
@@ -5733,7 +5733,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Database Health Check Probes (/healthz) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Database Health Check Probes (/healthz) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Database Health Check Probes (/healthz)",
       "Node.js"
@@ -5775,7 +5775,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Database Migration Automation Scripts in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Database Migration Automation Scripts in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Database Migration Automation Scripts",
       "Node.js"
@@ -5817,7 +5817,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Optimistic Concurrency Control with Version Columns in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Optimistic Concurrency Control with Version Columns in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Optimistic Concurrency Control with Version Columns",
       "Node.js"
@@ -5859,7 +5859,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Module 9 Review: Enterprise Data Layer Architecture in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Module 9 Review: Enterprise Data Layer Architecture in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Module 9 Review",
       "Node.js"
@@ -5901,7 +5901,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Password Hashing with Argon2 and Bcrypt in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Password Hashing with Argon2 and Bcrypt in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Password Hashing with Argon2 and Bcrypt",
       "Node.js"
@@ -5943,7 +5943,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master JWT (JSON Web Tokens) Authentication Flow in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master JWT (JSON Web Tokens) Authentication Flow in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "JWT (JSON Web Tokens) Authentication Flow",
       "Node.js"
@@ -5985,7 +5985,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Refresh Token Rotation Architecture in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Refresh Token Rotation Architecture in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Refresh Token Rotation Architecture",
       "Node.js"
@@ -6027,7 +6027,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Role-Based Access Control (RBAC) Middleware in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Role-Based Access Control (RBAC) Middleware in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Role-Based Access Control (RBAC) Middleware",
       "Node.js"
@@ -6069,7 +6069,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Protecting Against Cross-Site Scripting (XSS) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Protecting Against Cross-Site Scripting (XSS) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Protecting Against Cross-Site Scripting (XSS)",
       "Node.js"
@@ -6111,7 +6111,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master CSRF (Cross-Site Request Forgery) Defenses in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master CSRF (Cross-Site Request Forgery) Defenses in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "CSRF (Cross-Site Request Forgery) Defenses",
       "Node.js"
@@ -6153,7 +6153,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Secure Cookie Flags: httpOnly, secure, sameSite in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Secure Cookie Flags: httpOnly, secure, sameSite in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Secure Cookie Flags",
       "Node.js"
@@ -6195,7 +6195,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Environment Variables Validation with Dotenv & Zod in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Environment Variables Validation with Dotenv & Zod in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Environment Variables Validation with Dotenv & Zod",
       "Node.js"
@@ -6237,7 +6237,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Dockerizing Node.js Applications (Dockerfile) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Dockerizing Node.js Applications (Dockerfile) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Dockerizing Node.js Applications (Dockerfile)",
       "Node.js"
@@ -6279,7 +6279,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Multi-Stage Docker Builds for Node.js in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Multi-Stage Docker Builds for Node.js in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Multi-Stage Docker Builds for Node.js",
       "Node.js"
@@ -6321,7 +6321,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The Twelve-Factor App Methodology for Node in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master The Twelve-Factor App Methodology for Node in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "The Twelve-Factor App Methodology for Node",
       "Node.js"
@@ -6363,7 +6363,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Structured JSON Logging with Pino in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Structured JSON Logging with Pino in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Structured JSON Logging with Pino",
       "Node.js"
@@ -6405,7 +6405,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Distributed Tracing with OpenTelemetry in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Distributed Tracing with OpenTelemetry in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Distributed Tracing with OpenTelemetry",
       "Node.js"
@@ -6447,7 +6447,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Prometheus Metrics Collection (/metrics) in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Prometheus Metrics Collection (/metrics) in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Prometheus Metrics Collection (/metrics)",
       "Node.js"
@@ -6489,7 +6489,7 @@ export const NODEJS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Node.js Masterclass Capstone: Enterprise Microservice in Node.js: Backend & API Engineering (150 Topics).",
+    "description": "Master Node.js Masterclass Capstone: Enterprise Microservice in Node.js: Backend & API Engineering (155 Topics).",
     "concepts": [
       "Node.js Masterclass Capstone",
       "Node.js"

@@ -34,24 +34,32 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
   onNavigate
 }) => {
   const todayStr = new Date().toISOString().split('T')[0];
-  const [selectedSprint, setSelectedSprint] = useState<DailySprint>(() => getDailySprintForDate(todayStr));
+  const todaysSprint = getDailySprintForDate(todayStr);
+  const [selectedSprint, setSelectedSprint] = useState<DailySprint>(() => todaysSprint);
   const [code, setCode] = useState<string>('');
   const [isRunning, setIsRunning] = useState<boolean>(false);
   const [testResults, setTestResults] = useState<TestResultItem[] | null>(null);
   const [executionResult, setExecutionResult] = useState<ExecutionResult | null>(null);
-  const [hasSolvedToday, setHasSolvedToday] = useState<boolean>(false);
+  const [hasSolvedSelected, setHasSolvedSelected] = useState<boolean>(false);
   const [showArchive, setShowArchive] = useState<boolean>(false);
 
   const completedDates = userStats.completedDailySprintDates || [];
+  const completedSprintIds = userStats.completedDailySprintIds || [];
   const isTodayCompleted = completedDates.includes(todayStr);
+  const isArchivePractice = selectedSprint.id !== todaysSprint.id;
+  const archiveXpReward = Math.min(25, selectedSprint.xpReward);
 
   useEffect(() => {
     const saved = ProgressStorage.getSavedCode(`sprint_${selectedSprint.id}`, selectedSprint.starterCode);
     setCode(saved);
     setTestResults(null);
     setExecutionResult(null);
-    setHasSolvedToday(completedDates.includes(todayStr));
-  }, [selectedSprint.id]);
+    setHasSolvedSelected(
+      selectedSprint.id === todaysSprint.id
+        ? completedDates.includes(todayStr)
+        : completedSprintIds.includes(selectedSprint.id)
+    );
+  }, [selectedSprint.id, todaysSprint.id, todayStr, completedDates, completedSprintIds]);
 
   const handleRunTests = async () => {
     setIsRunning(true);
@@ -62,13 +70,15 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
 
       const allPassed = results.length > 0 && results.every(r => r.passed);
       if (allPassed) {
-        setHasSolvedToday(true);
+        setHasSolvedSelected(true);
         confetti({
           particleCount: 110,
           spread: 80,
           origin: { y: 0.6 }
         });
-        const updated = ProgressStorage.markDailySprintComplete(todayStr, selectedSprint.xpReward);
+        const updated = isArchivePractice
+          ? ProgressStorage.markArchiveSprintPractice(selectedSprint.id, archiveXpReward)
+          : ProgressStorage.markDailySprintComplete(todayStr, selectedSprint.xpReward, selectedSprint.id);
         onStatsUpdate(updated);
       }
     } catch (err: any) {
@@ -95,9 +105,9 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
   const currentDayNum = now.getDate();
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-950 font-sans">
+    <div className="flex flex-col min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] lg:overflow-hidden bg-slate-950 font-sans">
       {/* Top Header Bar */}
-      <div className="h-14 border-b border-slate-800 bg-slate-900/90 px-4 flex items-center justify-between select-none">
+      <div className="min-h-14 border-b border-slate-800 bg-slate-900/90 px-4 py-2 flex flex-wrap items-center justify-between gap-2 select-none">
         <div className="flex items-center space-x-3">
           <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center">
             <Flame className="w-4 h-4 fill-amber-500 text-amber-500 animate-pulse" />
@@ -137,10 +147,10 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
         </div>
       </div>
 
-      {/* Main Grid: Left Challenge Card, Right Editor */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        {/* Main Grid: Left Challenge Card, Right Editor */}
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
         {/* Left Column: Calendar & Daily Task (5 cols) */}
-        <div className="lg:col-span-5 border-r border-slate-800 bg-slate-900/40 flex flex-col overflow-y-auto p-4 space-y-4">
+        <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-slate-800 bg-slate-900/40 flex flex-col lg:overflow-y-auto p-4 space-y-4">
           {/* Streak Banner */}
           <div className="rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-950 border border-amber-500/30 p-4 space-y-3 shadow-lg">
             <div className="flex items-center justify-between">
@@ -158,7 +168,7 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
                 </h3>
               </div>
               <div className="text-right">
-                <span className="text-xs text-slate-400">Total Solved</span>
+                <span className="text-xs text-slate-400">Days Completed</span>
                 <p className="text-base font-bold text-amber-400 font-mono">
                   {completedDates.length} Sprints
                 </p>
@@ -211,7 +221,7 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
                 </span>
               </div>
               <span className="text-amber-400 font-mono font-bold text-xs">
-                +{selectedSprint.xpReward} XP
+                +{isArchivePractice ? archiveXpReward : selectedSprint.xpReward} XP
               </span>
             </div>
 
@@ -225,13 +235,17 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
           </div>
 
           {/* Solved celebration notification */}
-          {hasSolvedToday && (
+          {hasSolvedSelected && (
             <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-500/50 text-emerald-200 text-xs space-y-1 animate-fadeIn">
               <div className="flex items-center space-x-2 font-bold text-emerald-300">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Daily Sprint Completed!</span>
+                <span>{isArchivePractice ? 'Practice Sprint Completed!' : 'Daily Sprint Completed!'}</span>
               </div>
-              <p>You earned +{selectedSprint.xpReward} XP and your learning streak is preserved for today!</p>
+              <p>
+                {isArchivePractice
+                  ? `You solved this archive sprint (+${archiveXpReward} XP). Complete today's sprint to mark today on your calendar.`
+                  : `You earned +${selectedSprint.xpReward} XP and your learning streak is recorded for today!`}
+              </p>
             </div>
           )}
 
@@ -267,12 +281,12 @@ export const DailySprintView: React.FC<DailySprintViewProps> = ({
         </div>
 
         {/* Right Column: Code Editor & Test Results (7 cols) */}
-        <div className="lg:col-span-7 flex flex-col overflow-hidden bg-slate-950 p-3 space-y-3">
+        <div className="lg:col-span-7 flex flex-col lg:overflow-hidden bg-slate-950 p-3 space-y-3">
           {/* Action Bar */}
-          <div className="h-10 bg-slate-900 border border-slate-800 rounded-xl px-3 flex items-center justify-between select-none">
+          <div className="min-h-10 bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 select-none">
             <span className="text-xs font-mono text-slate-400 flex items-center space-x-1.5">
               <Code2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>solution.{selectedSprint.language === 'python' ? 'py' : 'js'}</span>
+              <span>solution.{selectedSprint.language === 'python' ? 'py' : selectedSprint.language === 'sql' ? 'sql' : selectedSprint.language === 'typescript' ? 'ts' : 'js'}</span>
             </span>
 
             <div className="flex items-center space-x-2">

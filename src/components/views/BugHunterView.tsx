@@ -107,9 +107,9 @@ export const BugHunterView: React.FC<BugHunterViewProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-950 font-sans">
+    <div className="flex flex-col min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] lg:overflow-hidden bg-slate-950 font-sans">
       {/* Top Header Bar */}
-      <div className="h-14 border-b border-slate-800 bg-slate-900/90 px-4 flex items-center justify-between select-none">
+      <div className="min-h-14 border-b border-slate-800 bg-slate-900/90 px-4 py-2 flex flex-wrap items-center justify-between gap-2 select-none">
         <div className="flex items-center space-x-3">
           <div className="w-8 h-8 rounded-lg bg-rose-500/20 border border-rose-500/40 flex items-center justify-center">
             <Bug className="w-4 h-4 text-rose-400" />
@@ -139,9 +139,9 @@ export const BugHunterView: React.FC<BugHunterViewProps> = ({
       </div>
 
       {/* Main Multi-Column Arena */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
         {/* Left Column: Bug List & Navigation (3 cols) */}
-        <div className="lg:col-span-3 border-r border-slate-800 bg-slate-900/50 flex flex-col overflow-hidden">
+        <div className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-800 bg-slate-900/50 flex flex-col lg:overflow-hidden max-h-72 lg:max-h-none">
           {/* Category Filter */}
           <div className="p-3 border-b border-slate-800 flex items-center space-x-1.5 overflow-x-auto text-xs">
             <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-1" />

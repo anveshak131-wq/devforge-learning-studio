@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { getDailySprintForDate } from '../../data/dailySprints';
 import { UserStats, Track } from '../../types';
+import { User as UserType } from '../../types/auth';
 import { CourseStorageService } from '../../services/courseStorageService';
 import { AuthService } from '../../services/authService';
 import { ALL_PROJECTS } from '../../data/projects';
@@ -27,6 +28,7 @@ import { LanguageIcon } from '../common/LanguageIcon';
 
 interface DashboardViewProps {
   userStats: UserStats;
+  currentUser?: UserType | null;
   onNavigate: (view: string, payload?: any) => void;
   onOpenPlacementQuiz: () => void;
   onOpenFlashcards: () => void;
@@ -34,6 +36,7 @@ interface DashboardViewProps {
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
   userStats,
+  currentUser = null,
   onNavigate,
   onOpenPlacementQuiz,
   onOpenFlashcards
@@ -62,8 +65,78 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   const isTodaySprintDone = (userStats.completedDailySprintDates || []).includes(todayStr);
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-6 md:p-8 space-y-8 font-sans">
-      {/* Friendly Hero Banner */}
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-4 sm:p-6 md:p-8 space-y-8 font-sans">
+      {/* First-Time Visitor Landing Intro (signed-out visitors) */}
+      {!currentUser && (
+        <section
+          aria-label="About DevForge Learning Studio"
+          className="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950/50 to-slate-900 border border-indigo-500/30 p-6 md:p-8 space-y-6 shadow-2xl"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <span className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Try Topics 1–3, Daily Sprint &amp; Playground Free — No Account Required</span>
+              </span>
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                Learn Coding by Writing &amp; Testing Real Code in Your Browser
+              </h1>
+              <p className="text-sm text-slate-300 leading-relaxed">
+                DevForge Learning Studio gives learners interactive coding tracks across {tracks.length} technologies ({totalLessons.toLocaleString()} structured topics) and {ALL_PROJECTS.length} guided builds—combining visual slides, worked examples, live code execution, and automated test checks with zero local installation.
+              </p>
+              <div className="pt-1 flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => nextRecommended ? onNavigate('lesson', { trackSlug: nextRecommended.track.slug, lessonId: nextRecommended.lesson.id }) : onNavigate('tracks')}
+                  className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-2 shadow-lg shadow-indigo-600/30 transition"
+                >
+                  <Play className="w-3.5 h-3.5 fill-white" />
+                  <span>Try First Free Lesson</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('tracks')}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold flex items-center space-x-2 transition"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Browse All {tracks.length} Courses</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('playground')}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-2 transition"
+                >
+                  <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Open Code Playground</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3 lg:w-80 shrink-0">
+              <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+                <div className="text-xs font-bold text-white">1. Who It Is For</div>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Beginners writing their first line of Python or JavaScript, plus developers sharpening SQL, TypeScript, DSA, and architecture skills.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+                <div className="text-xs font-bold text-white">2. What Is Free</div>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Topics 1–3 of every track, the browser Playground, Daily Code Sprint, Bug Hunter PR drills, System Design Studio, and Cheat Sheets.
+                </p>
+              </div>
+              <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+                <div className="text-xs font-bold text-white">3. How Learning Works</div>
+                <p className="text-xs text-slate-400 leading-relaxed">
+                  Read concise notes or slides, run code right in the browser, check automated tests with hints, and earn XP once per completed lesson.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Friendly Hero / Progress Banner */}
       <div className="relative rounded-2xl bg-gradient-to-r from-indigo-950 via-slate-900 to-slate-950 border border-indigo-500/30 p-6 md:p-8 overflow-hidden shadow-2xl">
         <div className="absolute -top-12 -right-12 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 -left-12 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -80,11 +153,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </span>
             </div>
             
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-              Learn Programming with Ease
-            </h1>
+            <h2 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+              {currentUser ? `Welcome back, ${currentUser.fullName.split(' ')[0]}` : 'Your Current Learning Progress'}
+            </h2>
             <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
-              Step-by-step interactive courses in JavaScript, Python, SQL, and TypeScript. We explain each concept with simple everyday analogies before you write code.
+              Step-by-step interactive courses across {tracks.length} programming tracks. Each concept pairs plain-English analogies with live code verification.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-2.5">
@@ -302,7 +375,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-extrabold text-white tracking-tight">Choose What to Learn</h2>
-            <p className="text-xs text-slate-400">All courses include interactive code execution, guided exercises, and verifiable certificates.</p>
+            <p className="text-xs text-slate-400">All courses include interactive code execution, guided exercises, and completion certificates.</p>
           </div>
           <button
             onClick={() => onNavigate('tracks')}

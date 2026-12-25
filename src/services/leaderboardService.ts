@@ -82,36 +82,44 @@ export class LeaderboardService {
       }
     });
 
-    const isAnon = this.isAnonymous();
-    const myName = currentUser
-      ? isAnon
-        ? `Developer #${currentUser.id ? currentUser.id.slice(-4) : '942'}`
-        : currentUser.fullName || currentUser.email.split('@')[0]
-      : 'You (Guest)';
+      const isAnon = this.isAnonymous();
 
-    const myAvatar = currentUser?.avatarUrl || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(myName)}`;
-    const myTotalLessons = userStats.completedLessonIds.length;
-    const myXp = typeof userStats.xp === 'number' ? userStats.xp : 0;
-
-    // Build current user entry with genuine, non-inflated data
-    const { tier: myTier, color: myTierColor } = this.getTier(myXp);
-    const myEntry: LeaderboardEntry = {
-      rank: 1,
-      userId: currentUser?.id || 'current_user',
-      fullName: myName,
-      avatarUrl: myAvatar,
-      email: currentUser?.email,
-      totalXp: myXp,
-      weeklyXp: myXp,
-      streakDays: userStats.streakDays || 1,
-      tierName: myTier,
-      tierColor: myTierColor,
-      completedLessonsCount: myTotalLessons,
-      bestExamScore: myBestExam,
-      distinctionBadge: myDistinction,
-      isCurrentUser: true,
-      isDemo: false,
-    };
+      // Check current user entry only when signed in
+      const myEntry: LeaderboardEntry | null = currentUser
+        ? (() => {
+            const myTrackDone =
+              trackFilter === 'python'
+                ? userStats.completedLessonIds.filter((id) => id.startsWith('py-')).length
+                : trackFilter === 'sql'
+                ? userStats.completedLessonIds.filter((id) => id.startsWith('sql-')).length
+                : userStats.completedLessonIds.length;
+            const myName = isAnon
+              ? `Developer #${currentUser.id ? currentUser.id.slice(-4) : '942'}`
+              : currentUser.fullName || currentUser.email.split('@')[0];
+            const myAvatar =
+              currentUser.avatarUrl ||
+              `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(myName)}`;
+            const myXp = typeof userStats.xp === 'number' ? userStats.xp : 0;
+            const { tier: myTier, color: myTierColor } = this.getTier(myXp);
+            return {
+              rank: 1,
+              userId: currentUser.id || 'current_user',
+              fullName: myName,
+              avatarUrl: myAvatar,
+              email: currentUser.email,
+              totalXp: myXp,
+              weeklyXp: myXp,
+              streakDays: userStats.streakDays || 0,
+              tierName: myTier,
+              tierColor: myTierColor,
+              completedLessonsCount: myTrackDone,
+              bestExamScore: myBestExam,
+              distinctionBadge: myDistinction,
+              isCurrentUser: true,
+              isDemo: false,
+            };
+          })()
+        : null;
 
     const entries: LeaderboardEntry[] = [];
     const seenUserIds = new Set<string>();
@@ -202,8 +210,10 @@ export class LeaderboardService {
         });
       });
 
-    // Add current user
-    entries.push(myEntry);
+    // Add signed-in current user only when authenticated
+    if (myEntry) {
+      entries.push(myEntry);
+    }
 
     // Sort by period
     entries.sort((a, b) => {
@@ -242,7 +252,7 @@ export class LeaderboardService {
                 email: l.email,
                 totalXp: l.xp || 0,
                 weeklyXp: l.weeklyXp || l.xp || 0,
-                streakDays: l.streakDays || 1,
+                streakDays: Number(l.streakDays || 0),
                 tierName: tier,
                 tierColor: color,
                 completedLessonsCount: l.completedLessonsCount || 0,

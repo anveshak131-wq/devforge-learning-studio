@@ -171,9 +171,9 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
   ];
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 font-sans selection:bg-indigo-500 selection:text-white">
       {/* Top Breadcrumb Header */}
-      <div className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-20 px-6 py-3 flex items-center justify-between">
+      <div className="border-b border-slate-800/80 bg-slate-900/60 backdrop-blur sticky top-0 z-20 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
         <button
           onClick={onBackToTracks}
           className="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center space-x-1.5 group"

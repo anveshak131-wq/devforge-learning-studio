@@ -7,14 +7,15 @@ const DEFAULT_STATS: UserStats = {
   completedLessonIds: [],
   completedMilestoneIds: [],
   completedProjectIds: [],
-  streakDays: 1,
-  lastActiveDate: new Date().toISOString().split('T')[0],
+  streakDays: 0,
+  lastActiveDate: '',
   savedCode: {},
-  unlockedBadgeIds: ['badge-welcome'],
+  unlockedBadgeIds: [],
   diagnosedTier: 1,
   reviewedFlashcardIds: [],
   completedBugIds: [],
   completedDailySprintDates: [],
+  completedDailySprintIds: [],
   streakFreezeActive: false,
   completedSystemDesignLevelIds: [],
   completedLessonVersions: {},
@@ -71,21 +72,44 @@ export class ProgressStorage {
     try {
       const data = localStorage.getItem(STORAGE_KEY);
       if (!data) {
-        this.saveStats(DEFAULT_STATS, false);
-        return DEFAULT_STATS;
+        return { ...DEFAULT_STATS };
       }
       const parsed: UserStats = JSON.parse(data);
       if (!parsed.reviewedFlashcardIds) parsed.reviewedFlashcardIds = [];
       if (!parsed.completedBugIds) parsed.completedBugIds = [];
       if (!parsed.completedDailySprintDates) parsed.completedDailySprintDates = [];
+      if (!parsed.completedDailySprintIds) parsed.completedDailySprintIds = [];
       if (!parsed.completedSystemDesignLevelIds) parsed.completedSystemDesignLevelIds = [];
       if (!parsed.completedLessonVersions) parsed.completedLessonVersions = {};
       if (!parsed.starterCodeHashes) parsed.starterCodeHashes = {};
       if (!parsed.savedCode) parsed.savedCode = {};
+      if (!parsed.unlockedBadgeIds) parsed.unlockedBadgeIds = [];
+
+      const hasAnyActivity =
+        (parsed.xp || 0) > 0 ||
+        (parsed.completedLessonIds?.length || 0) > 0 ||
+        (parsed.completedMilestoneIds?.length || 0) > 0 ||
+        (parsed.completedProjectIds?.length || 0) > 0 ||
+        (parsed.completedDailySprintDates?.length || 0) > 0 ||
+        (parsed.completedDailySprintIds?.length || 0) > 0 ||
+        (parsed.completedBugIds?.length || 0) > 0 ||
+        (parsed.completedSystemDesignLevelIds?.length || 0) > 0 ||
+        (parsed.reviewedFlashcardIds?.length || 0) > 0;
+
+      if (!hasAnyActivity) {
+        if (parsed.streakDays !== 0 || parsed.lastActiveDate !== '') {
+          parsed.streakDays = 0;
+          parsed.lastActiveDate = '';
+          parsed.unlockedBadgeIds = [];
+          this.saveStats(parsed, false);
+        }
+        return parsed;
+      }
+
       this.updateStreakIfNeeded(parsed);
       return parsed;
     } catch {
-      return DEFAULT_STATS;
+      return { ...DEFAULT_STATS };
     }
   }
 
@@ -96,6 +120,7 @@ export class ProgressStorage {
         progressUpdatedAt: syncCloud ? Date.now() : (stats.progressUpdatedAt || 0)
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      this.notify(next);
       if (syncCloud && !this.isPullingFromCloud) {
         this.scheduleCloudPush();
       }
@@ -164,7 +189,7 @@ export class ProgressStorage {
         completedLessonIds: uniqueStrings(local.completedLessonIds, remote.completedLessonIds),
         completedMilestoneIds: uniqueStrings(local.completedMilestoneIds, remote.completedMilestoneIds),
         completedProjectIds: uniqueStrings(local.completedProjectIds, remote.completedProjectIds),
-        streakDays: Math.max(1, local.streakDays || 1, Number(remote.streakDays || 1)),
+        streakDays: Math.max(0, local.streakDays || 0, Number(remote.streakDays || 0)),
         lastActiveDate:
           remote.lastActiveDate && (!local.lastActiveDate || remote.lastActiveDate >= local.lastActiveDate)
             ? remote.lastActiveDate
@@ -177,6 +202,7 @@ export class ProgressStorage {
         reviewedFlashcardIds: uniqueStrings(local.reviewedFlashcardIds, remote.reviewedFlashcardIds),
         completedBugIds: uniqueStrings(local.completedBugIds, remote.completedBugIds),
         completedDailySprintDates: uniqueStrings(local.completedDailySprintDates, remote.completedDailySprintDates),
+        completedDailySprintIds: uniqueStrings(local.completedDailySprintIds, remote.completedDailySprintIds),
         streakFreezeActive: Boolean(remoteNewer ? remote.streakFreezeActive : local.streakFreezeActive),
         completedSystemDesignLevelIds: uniqueStrings(local.completedSystemDesignLevelIds, remote.completedSystemDesignLevelIds),
         completedLessonVersions: mergedVersions,
@@ -277,26 +303,57 @@ export class ProgressStorage {
     };
   }
 
+  private static getUtcDayDiff(fromDateStr: string, toDateStr: string): number {
+    if (!fromDateStr || !toDateStr) return 0;
+    const fromMs = Date.parse(`${fromDateStr}T00:00:00Z`);
+    const toMs = Date.parse(`${toDateStr}T00:00:00Z`);
+    if (!Number.isFinite(fromMs) || !Number.isFinite(toMs)) return 0;
+    return Math.round((toMs - fromMs) / (1000 * 60 * 60 * 24));
+  }
+
   private static updateStreakIfNeeded(stats: UserStats) {
+    if (!stats.lastActiveDate) return;
     const today = new Date().toISOString().split('T')[0];
     if (stats.lastActiveDate === today) return;
 
-    const last = new Date(stats.lastActiveDate);
-    const curr = new Date(today);
-    const diffTime = Math.abs(curr.getTime() - last.getTime());
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffDays = this.getUtcDayDiff(stats.lastActiveDate, today);
+    if (diffDays <= 1) return;
 
+    if (stats.streakFreezeActive) {
+      stats.streakFreezeActive = false;
+      const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
+      stats.lastActiveDate = yesterday;
+    } else {
+      stats.streakDays = 0;
+      stats.lastActiveDate = '';
+    }
+    this.saveStats(stats, false);
+  }
+
+  private static recordDailyActivity(stats: UserStats) {
+    const today = new Date().toISOString().split('T')[0];
+    if (!stats.lastActiveDate) {
+      stats.streakDays = Math.max(1, stats.streakDays || 0);
+      stats.lastActiveDate = today;
+      return;
+    }
+    if (stats.lastActiveDate === today) {
+      if ((stats.streakDays || 0) < 1) stats.streakDays = 1;
+      return;
+    }
+
+    const diffDays = this.getUtcDayDiff(stats.lastActiveDate, today);
     if (diffDays === 1) {
-      stats.streakDays += 1;
+      stats.streakDays = Math.max(0, stats.streakDays || 0) + 1;
     } else if (diffDays > 1) {
       if (stats.streakFreezeActive) {
         stats.streakFreezeActive = false;
+        stats.streakDays = Math.max(1, stats.streakDays || 1);
       } else {
         stats.streakDays = 1;
       }
     }
     stats.lastActiveDate = today;
-    this.saveStats(stats, false);
   }
 
   static markLessonComplete(lessonId: string, xpReward: number, contentVersion: number = 1): UserStats {
@@ -306,6 +363,7 @@ export class ProgressStorage {
     if (!stats.completedLessonIds.includes(lessonId)) {
       stats.completedLessonIds.push(lessonId);
       stats.xp += xpReward;
+      this.recordDailyActivity(stats);
       changed = true;
     }
 
@@ -327,6 +385,7 @@ export class ProgressStorage {
     if (!stats.completedMilestoneIds.includes(milestoneId)) {
       stats.completedMilestoneIds.push(milestoneId);
       stats.xp += xpReward;
+      this.recordDailyActivity(stats);
       this.saveStats(stats);
     }
     return stats;
@@ -335,6 +394,7 @@ export class ProgressStorage {
   static addXp(amount: number): UserStats {
     const stats = this.getStats();
     stats.xp += Math.max(0, amount);
+    this.recordDailyActivity(stats);
     this.saveStats(stats);
     return stats;
   }
@@ -344,6 +404,7 @@ export class ProgressStorage {
     if (!stats.completedProjectIds.includes(projectId)) {
       stats.completedProjectIds.push(projectId);
       stats.xp += xpReward;
+      this.recordDailyActivity(stats);
       this.saveStats(stats);
     }
     return stats;
@@ -412,6 +473,7 @@ export class ProgressStorage {
     if (!stats.reviewedFlashcardIds.includes(cardId)) {
       stats.reviewedFlashcardIds.push(cardId);
       stats.xp += 15;
+      this.recordDailyActivity(stats);
       this.saveStats(stats);
     }
     return stats;
@@ -423,22 +485,40 @@ export class ProgressStorage {
     if (!stats.completedBugIds.includes(bugId)) {
       stats.completedBugIds.push(bugId);
       stats.xp += xpReward;
+      this.recordDailyActivity(stats);
       this.saveStats(stats);
     }
     return stats;
   }
 
-  static markDailySprintComplete(dateStr: string, xpReward: number = 50): UserStats {
+  static markDailySprintComplete(dateStr: string, xpReward: number = 50, sprintId?: string): UserStats {
     const stats = this.getStats();
     if (!stats.completedDailySprintDates) stats.completedDailySprintDates = [];
+    if (!stats.completedDailySprintIds) stats.completedDailySprintIds = [];
+    let changed = false;
     if (!stats.completedDailySprintDates.includes(dateStr)) {
       stats.completedDailySprintDates.push(dateStr);
       stats.xp += xpReward;
-      const today = new Date().toISOString().split('T')[0];
-      if (stats.lastActiveDate !== today) {
-        stats.streakDays += 1;
-        stats.lastActiveDate = today;
-      }
+      this.recordDailyActivity(stats);
+      changed = true;
+    }
+    if (sprintId && !stats.completedDailySprintIds.includes(sprintId)) {
+      stats.completedDailySprintIds.push(sprintId);
+      changed = true;
+    }
+    if (changed) {
+      this.saveStats(stats);
+    }
+    return stats;
+  }
+
+  static markArchiveSprintPractice(sprintId: string, xpReward: number = 25): UserStats {
+    const stats = this.getStats();
+    if (!stats.completedDailySprintIds) stats.completedDailySprintIds = [];
+    if (!stats.completedDailySprintIds.includes(sprintId)) {
+      stats.completedDailySprintIds.push(sprintId);
+      stats.xp += xpReward;
+      this.recordDailyActivity(stats);
       this.saveStats(stats);
     }
     return stats;
@@ -457,6 +537,7 @@ export class ProgressStorage {
     if (!stats.completedSystemDesignLevelIds.includes(levelId)) {
       stats.completedSystemDesignLevelIds.push(levelId);
       stats.xp += xpReward;
+      this.recordDailyActivity(stats);
       this.saveStats(stats);
     }
     return stats;
@@ -470,8 +551,14 @@ export class ProgressStorage {
   }
 
   static resetProgress(): UserStats {
+    if (this.cloudSyncTimer) {
+      clearTimeout(this.cloudSyncTimer);
+      this.cloudSyncTimer = null;
+    }
     localStorage.removeItem(STORAGE_KEY);
-    return DEFAULT_STATS;
+    const clean = { ...DEFAULT_STATS };
+    this.notify(clean);
+    return clean;
   }
 
   static getLevelInfo(xp: number): { level: number; title: string; nextLevelXp: number; progressPercent: number } {

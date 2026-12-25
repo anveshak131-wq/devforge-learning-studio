@@ -155,11 +155,23 @@ export function checkRateLimit(request: Request, config: RateLimitConfig): RateL
 
 /**
  * Strict CORS Origin check:
- * Only allows the exact production origin and local dev http://localhost:<port> / http://127.0.0.1:<port>.
+ * Allows configured custom domains, the deployment origin, and local dev http://localhost:<port> / http://127.0.0.1:<port>.
  */
-export function isAllowedCorsOrigin(origin: string | null): boolean {
+export function isAllowedCorsOrigin(origin: string | null, request?: Request): boolean {
   if (!origin) return false;
-  if (origin === 'https://devforge-65f.pages.dev') return true;
+  if (request) {
+    try {
+      const reqOrigin = new URL(request.url).origin;
+      if (origin === reqOrigin) return true;
+    } catch {}
+  }
+  if (
+    origin === 'https://devforge.academy' ||
+    origin === 'https://www.devforge.academy' ||
+    origin === 'https://devforge-65f.pages.dev'
+  ) {
+    return true;
+  }
   if (/^http:\/\/localhost(:\d{1,5})?$/.test(origin)) return true;
   if (/^http:\/\/127\.0\.0\.1(:\d{1,5})?$/.test(origin)) return true;
   return false;
@@ -171,10 +183,16 @@ export function isAllowedCorsOrigin(origin: string | null): boolean {
  */
 export function getCorsHeaders(request?: Request): Record<string, string> {
   const origin = request ? request.headers.get('Origin') : null;
-  const allowed = isAllowedCorsOrigin(origin);
+  const allowed = isAllowedCorsOrigin(origin, request);
+  let fallbackOrigin = 'https://devforge.academy';
+  if (request) {
+    try {
+      fallbackOrigin = new URL(request.url).origin;
+    } catch {}
+  }
 
   return {
-    'Access-Control-Allow-Origin': allowed && origin ? origin : 'https://devforge-65f.pages.dev',
+    'Access-Control-Allow-Origin': allowed && origin ? origin : fallbackOrigin,
     'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     ...(allowed ? { 'Access-Control-Allow-Credentials': 'true' } : {}),

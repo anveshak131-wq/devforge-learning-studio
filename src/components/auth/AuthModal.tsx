@@ -215,7 +215,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
             <div className="flex items-start space-x-2.5 text-xs text-slate-300">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-              <span>Personalized graduation certificates with verifiable hash</span>
+              <span>Personalized completion certificates with a Credential ID lookup</span>
             </div>
             <div className="flex items-start space-x-2.5 text-xs text-slate-300">
               <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />

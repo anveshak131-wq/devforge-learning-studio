@@ -23,16 +23,20 @@ import { LeaderboardService } from '../../services/leaderboardService';
 import { StudentCRMService } from '../../services/studentCRMService';
 import { AuthService } from '../../services/authService';
 import { ProgressStorage } from '../../services/progressStorage';
+import { UserStats } from '../../types';
 
 interface LeaderboardViewProps {
   onNavigate: (view: string, payload?: any) => void;
+  userStats?: UserStats;
 }
 
-export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onNavigate }) => {
+export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onNavigate, userStats }) => {
   const [period, setPeriod] = useState<LeaderboardPeriod>('all_time');
   const [trackFilter, setTrackFilter] = useState<LeaderboardTrackFilter>('all');
   const [isAnonymous, setIsAnonymous] = useState<boolean>(() => LeaderboardService.isAnonymous());
   const [serverLeaders, setServerLeaders] = useState<LeaderboardEntry[]>([]);
+  const currentUser = AuthService.getCurrentUser();
+  const effectiveStats = userStats || ProgressStorage.getStats();
 
   // On mount: purge any legacy mock/fake demo profiles and sync genuine progress to KV
   useEffect(() => {
@@ -44,31 +48,30 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onNavigate }) 
       }
     });
 
-    const currentUser = AuthService.getCurrentUser();
-    const stats = ProgressStorage.getStats();
-    if (currentUser && stats.xp > 0) {
+    if (currentUser && effectiveStats.xp > 0) {
       fetch('/api/leaderboard', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
         body: JSON.stringify({
-          xp: stats.xp,
-          streakDays: stats.streakDays || 1,
+          xp: effectiveStats.xp,
+          streakDays: effectiveStats.streakDays || 0,
         }),
       }).catch(() => {});
     }
-  }, []);
+  }, [currentUser?.id, effectiveStats.xp, effectiveStats.streakDays]);
 
   // Current entries (strictly genuine users only)
   const entries = useMemo(() => {
     return LeaderboardService.getLeaderboard(period, trackFilter, serverLeaders);
-  }, [period, trackFilter, isAnonymous, serverLeaders]);
+  }, [period, trackFilter, isAnonymous, serverLeaders, effectiveStats.xp, effectiveStats.completedLessonIds.length, effectiveStats.streakDays, currentUser?.id]);
 
   // Standing of current user
   const userStanding = useMemo(() => {
     return LeaderboardService.getCurrentUserStanding(period, trackFilter, serverLeaders);
-  }, [period, trackFilter, isAnonymous, serverLeaders]);
+  }, [period, trackFilter, isAnonymous, serverLeaders, effectiveStats.xp, effectiveStats.completedLessonIds.length, effectiveStats.streakDays, currentUser?.id]);
 
+  const showPodium = entries.length >= 3;
   const top1 = entries[0];
   const top2 = entries[1];
   const top3 = entries[2];
@@ -173,9 +176,9 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onNavigate }) 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 w-full mt-8 space-y-8">
         
         {/* ================================================================= */}
-        {/* TOP 3 PODIUM */}
+        {/* TOP 3 PODIUM (shown only when >= 3 real participants exist) */}
         {/* ================================================================= */}
-        {entries.length > 0 && (
+        {showPodium && (
           <div className="pt-8 pb-4">
             <div className="flex items-end justify-center gap-2 sm:gap-6 max-w-2xl mx-auto">
               
@@ -303,16 +306,16 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onNavigate }) 
 
           <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
             <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">
-              🥉 Foundations (0–500 XP)
+              🥉 Foundations (0–499 XP)
             </span>
             <span className="px-2.5 py-1 rounded-lg bg-cyan-950/60 text-cyan-300 border border-cyan-800/40">
-              🥈 Practitioner (501–1,500 XP)
+              🥈 Practitioner (500–1,499 XP)
             </span>
             <span className="px-2.5 py-1 rounded-lg bg-indigo-950/60 text-indigo-300 border border-indigo-800/40">
-              🥇 Specialist (1,501–2,500 XP)
+              🥇 Specialist (1,500–2,499 XP)
             </span>
             <span className="px-2.5 py-1 rounded-lg bg-amber-950/60 text-amber-300 border border-amber-800/40 font-bold">
-              💎 Master (2,501+ XP)
+              💎 Master (2,500+ XP)
             </span>
           </div>
 
@@ -330,6 +333,30 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onNavigate }) 
         {/* ================================================================= */}
         {/* RANKS 4+ TABLE */}
         {/* ================================================================= */}
+        {entries.length === 0 ? (
+          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 text-center space-y-3 shadow-xl">
+            <Trophy className="w-10 h-10 text-amber-400/70 mx-auto" />
+            <h2 className="text-lg font-bold text-white">Early Leaderboard — No Ranked Accounts Yet</h2>
+            <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
+              DevForge only lists real registered learners with recorded XP—never sample or seeded accounts. Sign in and finish a lesson or daily sprint to claim Rank #1.
+            </p>
+            <div className="pt-2">
+              <button
+                onClick={() => onNavigate('tracks')}
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition inline-flex items-center space-x-1.5"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Start Free Lesson</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+        <>
+        {!showPodium && (
+          <div className="p-3.5 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 flex items-center justify-between gap-3">
+            <span>Early Leaderboard: showing {entries.length} real registered {entries.length === 1 ? 'learner' : 'learners'}. The Top-3 podium unlocks once 3 learners join the board.</span>
+          </div>
+        )}
         <div className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
@@ -446,6 +473,22 @@ export const LeaderboardView: React.FC<LeaderboardViewProps> = ({ onNavigate }) 
             </table>
           </div>
         </div>
+        </>
+        )}
+
+        {!currentUser && entries.length > 0 && (
+          <div className="p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <span className="text-slate-300">
+              You are browsing signed out. Sign in after trying a free lesson to save your XP and appear on the leaderboard.
+            </span>
+            <button
+              onClick={() => onNavigate('tracks')}
+              className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold shrink-0 transition"
+            >
+              Browse Free Lessons
+            </button>
+          </div>
+        )}
 
       </div>
 

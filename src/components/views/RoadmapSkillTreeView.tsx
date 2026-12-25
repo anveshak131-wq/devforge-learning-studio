@@ -21,7 +21,7 @@ export const RoadmapSkillTreeView: React.FC<RoadmapSkillTreeViewProps> = ({
   onOpenPlacementQuiz
 }) => {
   const [tracks, setTracks] = useState<Track[]>(() => CourseStorageService.getTracks());
-  const [selectedLanguage, setSelectedLanguage] = useState<Language>('javascript');
+  const [selectedTrackId, setSelectedTrackId] = useState<string>('javascript');
 
   useEffect(() => {
     return CourseStorageService.subscribe(() => {
@@ -29,7 +29,16 @@ export const RoadmapSkillTreeView: React.FC<RoadmapSkillTreeViewProps> = ({
     });
   }, []);
 
-  const track = tracks.find(t => t.language === selectedLanguage) || tracks[0];
+  const track = tracks.find(t => t.id === selectedTrackId) || tracks[0];
+
+  const getTrackTabLabel = (t: Track): string => {
+    if (t.id === 'python') return 'Python Core';
+    if (t.id === 'python-ds') return 'Python DS & AI';
+    if (t.id === 'python-network') return 'Python Security';
+    if (t.id === 'cloud') return 'Cloud & K8s';
+    if (t.id === 'cpp') return 'Modern C++20';
+    return t.title.split(':')[0].replace(/\(.*?\)/g, '').trim();
+  };
 
   const tiers: { level: TierLevel; name: string; description: string; badgeColor: string }[] = [
     {
@@ -65,7 +74,7 @@ export const RoadmapSkillTreeView: React.FC<RoadmapSkillTreeViewProps> = ({
   ];
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-6 md:p-8 space-y-8 font-sans">
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-4 sm:p-6 md:p-8 space-y-8 font-sans">
       {/* Top Banner with Diagnostic placement CTA */}
       <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-indigo-500/30 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
         <div className="space-y-1">
@@ -77,36 +86,39 @@ export const RoadmapSkillTreeView: React.FC<RoadmapSkillTreeViewProps> = ({
           </div>
           <h1 className="text-2xl font-extrabold text-white">Engineering Mastery Tree</h1>
           <p className="text-xs text-slate-300 max-w-xl">
-            A structured visual roadmap across 14 industry tracks. Start at your current skill tier or test your level with the diagnostic quiz.
+            A structured visual roadmap across {tracks.length} industry tracks. Start at your current skill tier or test your level with the diagnostic quiz.
           </p>
         </div>
 
         <button
           onClick={onOpenPlacementQuiz}
-          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white text-xs font-bold flex items-center justify-center space-x-2 shadow-lg shadow-indigo-600/30 transition shrink-0"
+          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white text-xs font-bold flex items-center justify-center space-x-2 shadow-lg shadow-indigo-600/30 transition shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           <Brain className="w-4 h-4 text-cyan-200" />
           <span>Take Placement Quiz</span>
         </button>
       </div>
 
-      {/* Language Switcher Bar */}
-      <div className="flex items-center space-x-2 border-b border-slate-800 pb-4 overflow-x-auto max-w-full scrollbar-thin scrollbar-thumb-slate-800">
+      {/* Track Switcher Bar */}
+      <div className="flex items-center space-x-2 border-b border-slate-800 pb-4 overflow-x-auto max-w-full scrollbar-thin scrollbar-thumb-slate-800" role="tablist" aria-label="Skill tree tracks">
         {tracks.map(t => {
-          const isSelected = selectedLanguage === t.language;
-          const shortName = t.title.split(':')[0].replace(/\(.*?\)/g, '').trim();
+          const isSelected = selectedTrackId === t.id;
+          const tabLabel = getTrackTabLabel(t);
           return (
             <button
               key={t.id}
-              onClick={() => setSelectedLanguage(t.language)}
-              className={`px-3 py-2 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider flex items-center space-x-2 shrink-0 transition ${
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setSelectedTrackId(t.id)}
+              className={`px-3 py-2 rounded-xl text-xs font-mono font-semibold uppercase tracking-wider flex items-center space-x-2 shrink-0 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                 isSelected
                   ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
                   : 'bg-slate-900 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-800'
               }`}
             >
               <LanguageIcon language={t.language} className="w-3.5 h-3.5" />
-              <span>{shortName}</span>
+              <span>{tabLabel}</span>
             </button>
           );
         })}

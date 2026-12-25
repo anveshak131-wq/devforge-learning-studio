@@ -111,7 +111,7 @@ export function buildSampleReferenceCertificate(params: {
       credentialId: 'DF-PRJ-2026-SAMPLE',
       certificateType: 'project',
       userId: 'sample_preview_only',
-      userName: params.recipientName || 'Aarav Sharma (Sample)',
+      userName: params.recipientName || 'Alex Rivera (Sample)',
       trackId: params.itemId || 'project-python-expense-tracker',
       trackTitle: params.itemTitle || 'CLI Expense & Budget Tracker',
       language: params.language || 'python',
@@ -124,7 +124,7 @@ export function buildSampleReferenceCertificate(params: {
         'Unit Test Suite Passing',
       ],
       verificationHash: 'df_v_sample_preview_not_in_kv',
-      issuer: 'DevForge Academy of Software Engineering',
+      issuer: 'DevForge Learning Studio',
     };
   }
 
@@ -134,7 +134,7 @@ export function buildSampleReferenceCertificate(params: {
       credentialId: 'DF-BUG-2026-SAMPLE',
       certificateType: 'bughunter',
       userId: 'sample_preview_only',
-      userName: params.recipientName || 'Aarav Sharma (Sample)',
+      userName: params.recipientName || 'Alex Rivera (Sample)',
       trackId: 'bughunter-arena',
       trackTitle: params.itemTitle || 'BugHunter Production PR Debugging Arena (6/6 Incidents)',
       language: 'typescript',
@@ -149,7 +149,7 @@ export function buildSampleReferenceCertificate(params: {
         'Immutable Deep Clone',
       ],
       verificationHash: 'df_v_sample_preview_not_in_kv',
-      issuer: 'DevForge Academy of Software Engineering',
+      issuer: 'DevForge Learning Studio',
     };
   }
 
@@ -158,7 +158,7 @@ export function buildSampleReferenceCertificate(params: {
     credentialId: 'DF-PY-2026-SAMPLE',
     certificateType: 'course',
     userId: 'sample_preview_only',
-    userName: params.recipientName || 'Aarav Sharma (Sample)',
+    userName: params.recipientName || 'Alex Rivera (Sample)',
     trackId: params.itemId || 'python',
     trackTitle: params.itemTitle || 'Python: Beginner to Pro (150 Topics)',
     language: params.language || 'python',
@@ -173,6 +173,6 @@ export function buildSampleReferenceCertificate(params: {
       'File I/O & Async Python',
     ],
     verificationHash: 'df_v_sample_preview_not_in_kv',
-    issuer: 'DevForge Academy of Software Engineering',
+    issuer: 'DevForge Learning Studio',
   };
 }

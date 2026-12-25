@@ -26,7 +26,8 @@ import { ALL_BUG_CHALLENGES } from '../../data/bugChallenges';
 import { AuthService } from '../../services/authService';
 import { PaymentService } from '../../services/paymentService';
 import { ProgressStorage } from '../../services/progressStorage';
-import { getCertificateTheme } from '../../utils/certificateTemplates';
+import { getCertificateTheme, buildSampleReferenceCertificate } from '../../utils/certificateTemplates';
+import { CertificateDiplomaCard } from '../certificate/CertificateDiplomaCard';
 import { LanguageIcon } from '../common/LanguageIcon';
 
 const LinkedInIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3.5' }) => (
@@ -61,7 +62,12 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
   const [activeVaultTab, setActiveVaultTab] = useState<'certificates' | 'receipts'>('certificates');
   const [userCerts, setUserCerts] = useState<Certificate[]>(() => AuthService.getUserCertificates());
   const [claimingId, setClaimingId] = useState<string | null>(null);
+  const [showSamplePreview, setShowSamplePreview] = useState<boolean>(false);
   const receipts = PaymentService.getLocalReceipts();
+  const samplePreviewCert = buildSampleReferenceCertificate({
+    certificateType: 'course',
+    recipientName: currentUser?.fullName || 'Alex Rivera (Sample)',
+  });
 
   // Pull server-issued / recovered certificates from Cloudflare KV
   useEffect(() => {
@@ -117,22 +123,22 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
   };
 
   return (
-    <div className="h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-6 md:p-8 space-y-8 font-sans">
+    <div className="min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 p-4 sm:p-6 md:p-8 space-y-8 font-sans">
       {/* Header Banner */}
       <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-amber-950/40 to-slate-900 border border-amber-500/30 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-2xl">
         <div className="space-y-2">
           <div className="flex items-center space-x-2">
             <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center space-x-1">
               <Award className="w-3.5 h-3.5 text-amber-400" />
-              <span>Official Credentials Vault</span>
+              <span>Credentials Vault</span>
             </span>
-            <span className="text-xs text-slate-400">Verified by DevForge</span>
+            <span className="text-xs text-slate-400">Issued by DevForge Learning Studio</span>
           </div>
           <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
             My Course Certificates
           </h1>
           <p className="text-xs text-slate-300 max-w-xl leading-relaxed">
-            Every course you complete unlocks an official, cryptographically verified Certificate of Professional Mastery stamped with your name and verifiable online worldwide.
+            Every track, guided project milestone set, or debugging suite you complete unlocks a DevForge Certificate of Completion stamped with your name and a unique Credential ID verifiable on DevForge&rsquo;s verification page.
           </p>
 
           {/* Profile Name Management */}
@@ -298,6 +304,42 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
 
       {activeVaultTab === 'certificates' && (
       <>
+      {/* What a Certificate Proves + Interactive Sample Preview */}
+      <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="text-sm font-bold text-white flex items-center space-x-2">
+              <ShieldCheck className="w-4 h-4 text-indigo-400" />
+              <span>What a DevForge Certificate Proves</span>
+            </h2>
+            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
+              DevForge certificates are <strong className="text-slate-200">non-accredited course completion records</strong> issued by DevForge Learning Studio. Each issued certificate records your name, track title, completion date, optional exam score, and a unique Credential ID that anyone can look up at <code className="text-indigo-300">/verify/&lt;CREDENTIAL-ID&gt;</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowSamplePreview((v) => !v)}
+            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white shrink-0 transition"
+          >
+            {showSamplePreview ? 'Hide Sample Certificate' : 'View Sample Certificate Preview'}
+          </button>
+        </div>
+
+        {showSamplePreview && (
+          <div className="pt-2 space-y-2 border-t border-slate-800">
+            <p className="text-[11px] font-mono text-amber-300">
+              SAMPLE PREVIEW ONLY — This sample is not registered in DevForge verification records.
+            </p>
+            <div className="max-w-3xl mx-auto">
+              <CertificateDiplomaCard
+                certificate={samplePreviewCert}
+                compactIdPrefix="Sample Preview #"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Earned Certificates Grid */}
       <div className="space-y-4">
         <h2 className="text-lg font-bold text-white tracking-tight flex items-center space-x-2">

@@ -298,26 +298,37 @@ kubectl apply -f deployment.yaml`
 };
 
 export const PlaygroundWorkspace: React.FC = () => {
-  // Check if code was passed in URL hash / query
-  const getInitialState = (): { lang: Language; code: string } => {
+  const decodeSharedPayload = (rawSearch: string): { lang: Language; code: string } | null => {
     try {
-      const search = window.location.hash || window.location.search;
-      if (search.includes('code=')) {
-        const clean = search.replace(/^[#?]/, '');
-        const params = new URLSearchParams(clean);
-        const langParam = params.get('lang') as Language;
-        const codeParam = params.get('code');
-        if (codeParam) {
-          const decoded = decodeURIComponent(escape(atob(decodeURIComponent(codeParam))));
-          return {
-            lang: langParam || 'javascript',
-            code: decoded
-          };
-        }
+      if (!rawSearch || !rawSearch.includes('code=')) return null;
+      const clean = rawSearch.replace(/^[#?]/, '');
+      const params = new URLSearchParams(clean);
+      const langParam = (params.get('lang') || '').trim() as Language;
+      const codeParam = params.get('code');
+      if (!codeParam) return null;
+
+      let decoded = '';
+      const normalized = codeParam.replace(/ /g, '+');
+      try {
+        const b64 = decodeURIComponent(normalized).replace(/ /g, '+');
+        decoded = decodeURIComponent(escape(atob(b64)));
+      } catch {
+        decoded = decodeURIComponent(codeParam);
       }
+      const validLang = langParam && PLAYGROUND_TEMPLATES[langParam] !== undefined ? langParam : 'javascript';
+      return { lang: validLang, code: decoded };
     } catch (e) {
       console.warn('Could not decode shared fiddle:', e);
+      return null;
     }
+  };
+
+  // Check if code was passed in URL hash / query
+  const getInitialState = (): { lang: Language; code: string } => {
+    const fromHash = decodeSharedPayload(window.location.hash);
+    if (fromHash) return fromHash;
+    const fromQuery = decodeSharedPayload(window.location.search);
+    if (fromQuery) return fromQuery;
     return {
       lang: 'javascript',
       code: PLAYGROUND_TEMPLATES.javascript
@@ -330,7 +341,26 @@ export const PlaygroundWorkspace: React.FC = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [executionResult, setExecutionResult] = useState<ExecutionResult | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
+  const [shareUrlPreview, setShareUrlPreview] = useState<string | null>(null);
   const [viewMode, setViewMode] = useState<'split' | 'code' | 'preview'>('split');
+
+  // Re-sync if user navigates to another share URL via hashchange/popstate
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const parsed = decodeSharedPayload(window.location.hash) || decodeSharedPayload(window.location.search);
+      if (parsed) {
+        setSelectedLanguage(parsed.lang);
+        setCode(parsed.code);
+        setExecutionResult(null);
+      }
+    };
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
+  }, []);
   
   // SQL specific state
   const [selectedDbPreset, setSelectedDbPreset] = useState<string>('ecommerce');
@@ -397,15 +427,43 @@ export const PlaygroundWorkspace: React.FC = () => {
     setCode(q);
   };
 
-  const handleShare = () => {
+  const handleShare = async () => {
     try {
       const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(code))));
-      const shareUrl = `${window.location.origin}/playground#lang=${selectedLanguage}&code=${encoded}`;
-      navigator.clipboard.writeText(shareUrl);
-      setCopiedShare(true);
-      setTimeout(() => setCopiedShare(false), 2500);
+      const hash = `#lang=${selectedLanguage}&code=${encoded}`;
+      const shareUrl = `${window.location.origin}/playground${hash}`;
+      try {
+        window.history.replaceState(null, '', `/playground${hash}`);
+      } catch {}
+      setShareUrlPreview(shareUrl);
+
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copied = true;
+        } catch {}
+      }
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = shareUrl;
+        ta.setAttribute('readonly', 'true');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch {}
+        document.body.removeChild(ta);
+      }
+      setCopiedShare(copied);
+      if (copied) {
+        setTimeout(() => setCopiedShare(false), 2500);
+      }
     } catch {
-      alert('Could not copy share link');
+      setShareUrlPreview(window.location.href);
     }
   };
 
@@ -415,29 +473,51 @@ export const PlaygroundWorkspace: React.FC = () => {
       typescript: 'ts',
       python: 'py',
       sql: 'sql',
-      html: 'html'
+      html: 'html',
+      css: 'css',
+      java: 'java',
+      cpp: 'cpp',
+      rust: 'rs',
+      golang: 'go',
+      r: 'R',
+      bash: 'sh',
+      docker: 'Dockerfile',
+      git: 'sh',
+      cloud: 'yaml',
+      react: 'jsx',
+      nodejs: 'js',
+      dsa: 'js',
     };
     const ext = extensions[selectedLanguage] || 'txt';
     const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `devforge_fiddle_${selectedLanguage}.${ext}`;
+    a.download = ext === 'Dockerfile' ? 'Dockerfile' : `devforge_fiddle_${selectedLanguage}.${ext}`;
+    a.style.display = 'none';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 1000);
   };
 
+  const featuredLangs: Language[] = ['javascript', 'typescript', 'sql', 'python', 'html'];
+  const allPlaygroundLangs = Object.keys(PLAYGROUND_TEMPLATES) as Language[];
+
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-950 font-sans">
+    <div className="flex flex-col min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] lg:overflow-hidden bg-slate-950 font-sans">
       {/* Playground Top Bar */}
-      <div className="h-12 border-b border-slate-800 bg-slate-900/90 px-4 flex items-center justify-between select-none">
+      <div className="min-h-12 border-b border-slate-800 bg-slate-900/90 px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 select-none">
         {/* Language switcher */}
-        <div className="flex items-center space-x-1.5">
-          {(['javascript', 'typescript', 'sql', 'python', 'html'] as Language[]).map(lang => (
+        <div className="flex items-center space-x-1.5 overflow-x-auto max-w-full">
+          {featuredLangs.map(lang => (
             <button
               key={lang}
+              type="button"
               onClick={() => handleLanguageChange(lang)}
-              className={`px-3 py-1 rounded-lg text-xs font-medium uppercase tracking-wider font-mono transition ${
+              className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-medium uppercase tracking-wider font-mono transition shrink-0 ${
                 selectedLanguage === lang
                   ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                   : 'bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700'
@@ -446,6 +526,18 @@ export const PlaygroundWorkspace: React.FC = () => {
               {lang === 'html' ? 'HTML / Web' : lang}
             </button>
           ))}
+          <select
+            aria-label="Select playground language"
+            value={selectedLanguage}
+            onChange={(e) => handleLanguageChange(e.target.value as Language)}
+            className="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 font-mono uppercase focus:outline-none focus:border-indigo-500"
+          >
+            {allPlaygroundLangs.map((lang) => (
+              <option key={lang} value={lang}>
+                {lang.toUpperCase()}
+              </option>
+            ))}
+          </select>
         </div>
 
         {/* Database selector if SQL */}
@@ -490,15 +582,20 @@ export const PlaygroundWorkspace: React.FC = () => {
           </div>
 
           <button
+            type="button"
             onClick={handleDownload}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            aria-label="Download code file"
+            className="px-2.5 py-1 rounded-lg text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 text-xs font-medium flex items-center space-x-1 transition"
             title="Download code file"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Download</span>
           </button>
 
           <button
+            type="button"
             onClick={handleShare}
+            aria-label="Share snippet link"
             className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition ${
               copiedShare
                 ? 'bg-emerald-600 text-white shadow-emerald-600/30'
@@ -511,6 +608,30 @@ export const PlaygroundWorkspace: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Share URL Banner (ensures manual copy works on restricted mobile browsers) */}
+      {shareUrlPreview && (
+        <div className="px-3 sm:px-4 py-2 bg-indigo-950/50 border-b border-indigo-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center space-x-2 flex-1 min-w-[200px]">
+            <span className="text-indigo-300 font-semibold shrink-0">Share URL:</span>
+            <input
+              type="text"
+              readOnly
+              value={shareUrlPreview}
+              onFocus={(e) => e.currentTarget.select()}
+              aria-label="Shareable playground link"
+              className="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-md px-2 py-1 font-mono text-[11px] text-slate-200 focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => setShareUrlPreview(null)}
+            className="text-slate-400 hover:text-white text-[11px] px-2 py-1"
+          >
+            Close
+          </button>
+        </div>
+      )}
 
       {/* SQL Sample Query Quick Bar if SQL */}
       {selectedLanguage === 'sql' && SAMPLE_DATABASES[selectedDbPreset] && (
@@ -529,10 +650,10 @@ export const PlaygroundWorkspace: React.FC = () => {
       )}
 
       {/* Main Split Grid */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden p-3 gap-3">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden p-3 gap-3">
         {/* Editor */}
         {(viewMode === 'split' || viewMode === 'code') && (
-          <div className={`${viewMode === 'code' ? 'lg:col-span-12' : 'lg:col-span-7'} h-full flex flex-col`}>
+          <div className={`${viewMode === 'code' ? 'lg:col-span-12' : 'lg:col-span-7'} min-h-[340px] lg:h-full flex flex-col`}>
             <CodeEditor
               code={code}
               onChange={setCode}
@@ -546,9 +667,9 @@ export const PlaygroundWorkspace: React.FC = () => {
 
         {/* Output Panel / HTML Preview */}
         {(viewMode === 'split' || viewMode === 'preview') && (
-          <div className={`${viewMode === 'preview' ? 'lg:col-span-12' : 'lg:col-span-5'} h-full flex flex-col`}>
+          <div className={`${viewMode === 'preview' ? 'lg:col-span-12' : 'lg:col-span-5'} min-h-[280px] lg:h-full flex flex-col`}>
             {selectedLanguage === 'html' ? (
-              <div className="flex flex-col h-full bg-[#181818] border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+              <div className="flex flex-col h-full min-h-[280px] bg-[#181818] border border-slate-800 rounded-xl overflow-hidden shadow-xl">
                 <div className="h-10 bg-[#141414] border-b border-slate-800 px-3.5 flex items-center justify-between select-none">
                   <span className="text-xs font-semibold text-slate-300 flex items-center space-x-1.5">
                     <Eye className="w-3.5 h-3.5 text-cyan-400" />

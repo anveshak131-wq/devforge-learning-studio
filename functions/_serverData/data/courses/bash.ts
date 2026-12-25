@@ -2,7 +2,7 @@ import { Track } from '../../types';
 
 export const BASH_TRACK: Track = {
   id: "bash",
-  title: "Linux Terminal & Shell Scripting (150 Topics)",
+  title: "Linux Terminal & Shell Scripting (153 Topics)",
   slug: "bash",
   language: "bash",
   icon: "Terminal",
@@ -21,10 +21,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master What is the Shell? Anatomy of the Command Prompt in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master What is the Shell? Anatomy of the Command Prompt in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "What is the Shell? Anatomy of the Command Prompt",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A direct radio line to the engine room of a ship: typing commands sends instant electrical instructions to the engine.",
     "explanationMarkdown": "### What is the Shell? Anatomy of the Command Prompt\n\nThe Unix shell is a command-line interpreter providing an interactive interface to the operating system kernel.\n\n```bash\npwd\n```",
@@ -63,10 +63,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Printing the Working Directory: pwd in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Printing the Working Directory: pwd in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Printing the Working Directory",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Looking down at a GPS screen on your dashboard to see your exact street latitude and longitude.",
     "explanationMarkdown": "### Printing the Working Directory: pwd\n\n`pwd` (Print Working Directory) outputs the full absolute path of the directory you are currently located in.\n\n```bash\npwd\n```",
@@ -105,10 +105,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Listing Files and Folders: ls in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Listing Files and Folders: ls in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Listing Files and Folders",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Opening a storage closet door and glancing at the items sitting on the shelves.",
     "explanationMarkdown": "### Listing Files and Folders: ls\n\n`ls` lists the files and directories inside the target or current directory.\n\n```bash\nls\n```",
@@ -147,10 +147,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Detailed Long Listing: ls -l in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Detailed Long Listing: ls -l in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Detailed Long Listing",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Reading the detailed manifest paperwork attached to every crate in a shipping depot.",
     "explanationMarkdown": "### Detailed Long Listing: ls -l\n\n`-l` displays the long listing format: file permissions, link count, owner, group, byte size, and timestamp.\n\n```bash\nls -l\n```",
@@ -189,10 +189,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Revealing Hidden Files: ls -a in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Revealing Hidden Files: ls -a in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Revealing Hidden Files",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Shining a blacklight flashlight to reveal invisible ink markings on the wall.",
     "explanationMarkdown": "### Revealing Hidden Files: ls -a\n\nIn Linux, files starting with `.` (like `.bashrc`, `.git`) are hidden by default; `-a` forces them to display.\n\n```bash\nls -a\n```",
@@ -231,10 +231,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Human-Readable File Sizes: ls -lh in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Human-Readable File Sizes: ls -lh in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Human-Readable File Sizes",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Reading '2.5 GB' instead of having to count 2,684,354,560 individual bytes on your fingers.",
     "explanationMarkdown": "### Human-Readable File Sizes: ls -lh\n\n`-h` formats file sizes into human-readable units (K, M, G) for effortless reading.\n\n```bash\nls -lh\n```",
@@ -273,10 +273,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Navigating Directories with cd (., .., ~, -) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Navigating Directories with cd (., .., ~, -) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Navigating Directories with cd (., .., ~, -)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Walking down a hallway: `..` steps out into the hallway, `.` is where you stand, `~` is your home bedroom.",
     "explanationMarkdown": "### Navigating Directories with cd (., .., ~, -)\n\n`cd` (Change Directory) moves your shell context: `cd ..` goes up one level; `cd -` returns to previous directory.\n\n```bash\ncd ~\n```",
@@ -315,10 +315,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Creating Blank Files with touch in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Creating Blank Files with touch in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Creating Blank Files with touch",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Pulling a fresh, clean blank sheet of paper from the printer tray.",
     "explanationMarkdown": "### Creating Blank Files with touch\n\n`touch <filename>` creates a new empty file, or updates the last modified timestamp if it already exists.\n\n```bash\ntouch index.ts\n```",
@@ -357,10 +357,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Creating Directories with mkdir -p in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Creating Directories with mkdir -p in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Creating Directories with mkdir -p",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Building a filing cabinet, complete with all nested sub-folders, in a single carpentry step.",
     "explanationMarkdown": "### Creating Directories with mkdir -p\n\n`-p` (parents) creates any missing intermediate directories in the specified path without throwing errors.\n\n```bash\nmkdir -p src/controllers/auth\n```",
@@ -399,10 +399,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Copying Files with cp and Directories with cp -r in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Copying Files with cp and Directories with cp -r in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Copying Files with cp and Directories with cp -r",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Photocopying an entire folder of blueprints so you have a working copy on your desk.",
     "explanationMarkdown": "### Copying Files with cp and Directories with cp -r\n\n`cp` copies files; the recursive flag `-r` copies entire directory trees and their contents.\n\n```bash\ncp -r src/ src_backup/\n```",
@@ -441,10 +441,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Moving and Renaming Files with mv in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Moving and Renaming Files with mv in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Moving and Renaming Files with mv",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Picking up a folder and moving it to a new drawer, or crossing out the label and writing a new title.",
     "explanationMarkdown": "### Moving and Renaming Files with mv\n\nIn Unix, moving a file and renaming a file are the identical operation (`mv <src> <dest>`).\n\n```bash\nmv old_name.txt new_name.txt\n```",
@@ -483,10 +483,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Removing Files and Folders: rm -rf Caution! in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Removing Files and Folders: rm -rf Caution! in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Removing Files and Folders",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An industrial incinerator that instantly vaporizes whatever documents you drop into the chute.",
     "explanationMarkdown": "### Removing Files and Folders: rm -rf Caution!\n\n`-r` is recursive; `-f` ignores non-existent files and never prompts. Extreme caution: no trash can exists in CLI!\n\n```bash\nrm -rf /tmp/scratch\n```",
@@ -525,10 +525,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Displaying File Contents with cat in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Displaying File Contents with cat in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Displaying File Contents with cat",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Opening an entire letter flat on the table so you can read every sentence from top to bottom.",
     "explanationMarkdown": "### Displaying File Contents with cat\n\n`cat` (concatenate) prints the full contents of one or more files directly to the terminal stdout.\n\n```bash\ncat /etc/os-release\n```",
@@ -567,10 +567,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Viewing Large Files with less in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Viewing Large Files with less in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Viewing Large Files with less",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Reading a book through a magnifying pane where you can turn pages forward and backward freely.",
     "explanationMarkdown": "### Viewing Large Files with less\n\n`less` allows forward and backward pagination through massive files without loading the whole file into RAM.\n\n```bash\nless /var/log/system.log\n```",
@@ -609,10 +609,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Peeking at Extremes: head and tail -f in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Peeking at Extremes: head and tail -f in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Peeking at Extremes",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Watching a live teleprompter display the newest incoming news ticker sentences at the bottom of the screen.",
     "explanationMarkdown": "### Peeking at Extremes: head and tail -f\n\n`head -n 10` prints the first 10 lines; `tail -f` streams newly appended lines to the terminal in real time.\n\n```bash\ntail -f /var/log/app.log\n```",
@@ -651,10 +651,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Linux Multi-User Security Model in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The Linux Multi-User Security Model in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The Linux Multi-User Security Model",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A shared company computer where every employee logs in with their own restricted private account.",
     "explanationMarkdown": "### The Linux Multi-User Security Model\n\nEvery process and file in Linux belongs to a specific User (u) and Group (g) with explicit permissions.\n\n```bash\nwhoami\n```",
@@ -693,10 +693,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Deciphering Permission Strings (-rwxr-xr--) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Deciphering Permission Strings (-rwxr-xr--) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Deciphering Permission Strings (-rwxr-xr--)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Reading an access badge: 3 digits for Owner, 3 for Group members, and 3 for the General Public.",
     "explanationMarkdown": "### Deciphering Permission Strings (-rwxr-xr--)\n\nThe 10-character string indicates file type (`-` file, `d` directory) followed by rwx for user, group, and others.\n\n```bash\nls -l app.sh\n```",
@@ -735,10 +735,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Numeric Octal Permissions (4-2-1 Rule) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Numeric Octal Permissions (4-2-1 Rule) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Numeric Octal Permissions (4-2-1 Rule)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Binary math: Read=4, Write=2, Execute=1. Total sum = 7 (rwx), 5 (r-x), 4 (r--).",
     "explanationMarkdown": "### Numeric Octal Permissions (4-2-1 Rule)\n\nOctal values represent permissions concisely: 755 (executable script), 644 (standard file), 400 (secret key).\n\n```bash\nchmod 755 app.sh\n```",
@@ -777,10 +777,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Symbolic Permissions Modification (chmod +/-) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Symbolic Permissions Modification (chmod +/-) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Symbolic Permissions Modification (chmod +/-)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Stamping an official 'Approved to Drive' sticker onto a vehicle license plate.",
     "explanationMarkdown": "### Symbolic Permissions Modification (chmod +/-)\n\n`chmod +x <file>` adds execute permissions; `chmod u-w` removes write permissions for owner.\n\n```bash\nchmod +x deploy.sh\n```",
@@ -819,10 +819,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Changing File Owners with chown in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Changing File Owners with chown in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Changing File Owners with chown",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Signing over the legal deed of a house to a new homeowner at city hall.",
     "explanationMarkdown": "### Changing File Owners with chown\n\n`chown <user>:<group> <file>` transfers ownership of files and directories (requires root privileges).\n\n```bash\nchown deployer:appgroup server.js\n```",
@@ -861,10 +861,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Changing Group Ownership with chgrp in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Changing Group Ownership with chgrp in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Changing Group Ownership with chgrp",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Assigning a shared project binder to the engineering team's study room shelf.",
     "explanationMarkdown": "### Changing Group Ownership with chgrp\n\n`chgrp <group> <file>` reassigns the group ownership of files.\n\n```bash\nchgrp developers config.json\n```",
@@ -903,10 +903,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Understanding the Default umask in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Understanding the Default umask in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Understanding the Default umask",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A cookie cutter template: subtracting forbidden permissions from every newly created file by default.",
     "explanationMarkdown": "### Understanding the Default umask\n\nThe `umask` (e.g. `022`) specifies the permissions that are automatically stripped from newly created files.\n\n```bash\numask\n```",
@@ -945,10 +945,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Special Permission: SUID (Set User ID - 4xxx) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Special Permission: SUID (Set User ID - 4xxx) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Special Permission",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A guest using a locked company elevator because the elevator key is programmed with the manager's clearance.",
     "explanationMarkdown": "### Special Permission: SUID (Set User ID - 4xxx)\n\nSUID allows executable binaries to run with the privileges of the file owner (e.g. root for `passwd`).\n\n```bash\nls -l /usr/bin/passwd\n```",
@@ -987,10 +987,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Special Permission: SGID (Set Group ID - 2xxx) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Special Permission: SGID (Set Group ID - 2xxx) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Special Permission",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A communal filing cabinet where any document dropped inside automatically inherits the team's group tag.",
     "explanationMarkdown": "### Special Permission: SGID (Set Group ID - 2xxx)\n\nFiles created inside an SGID directory automatically inherit the group of the directory, not the creator!\n\n```bash\nchmod 2775 /var/shared\n```",
@@ -1029,10 +1029,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Special Permission: Sticky Bit (1xxx /tmp) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Special Permission: Sticky Bit (1xxx /tmp) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Special Permission",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A public bulletin board where anyone can pin a notice, but only the original author can tear it down.",
     "explanationMarkdown": "### Special Permission: Sticky Bit (1xxx /tmp)\n\nThe sticky bit (`+t` or `1777`) ensures that only the file owner or root can delete files in public directories like `/tmp`.\n\n```bash\nls -ld /tmp\n```",
@@ -1071,10 +1071,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Superuser Privileges with sudo in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Superuser Privileges with sudo in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Superuser Privileges with sudo",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A bank teller calling the bank branch manager to sign off on a \\$1,000,000 wire transfer.",
     "explanationMarkdown": "### Superuser Privileges with sudo\n\n`sudo` (SuperUser DO) executes commands with the security privileges of the superuser (root).\n\n```bash\nsudo systemctl restart nginx\n```",
@@ -1113,10 +1113,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Switching Users with su in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Switching Users with su in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Switching Users with su",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Logging out of your personal laptop account and logging into the test engineering account.",
     "explanationMarkdown": "### Switching Users with su\n\n`su - <user>` switches the active shell session to another user account, loading their environment.\n\n```bash\nsu - deployer\n```",
@@ -1155,10 +1155,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The sudoers Configuration File (visudo) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The sudoers Configuration File (visudo) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The sudoers Configuration File (visudo)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "The master rulebook locked in the administrative safe dictating who has clearance to sign checks.",
     "explanationMarkdown": "### The sudoers Configuration File (visudo)\n\nNever edit `/etc/sudoers` directly with a normal editor; always use `visudo` to prevent locking yourself out with syntax errors!\n\n```bash\nsudo cat /etc/sudoers\n```",
@@ -1197,10 +1197,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Immutable Files with chattr and lsattr in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Immutable Files with chattr and lsattr in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Immutable Files with chattr and lsattr",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Encasing a signed treaty in bulletproof glass: even the president cannot edit it without removing the lock.",
     "explanationMarkdown": "### Immutable Files with chattr and lsattr\n\n`chattr +i <file>` makes a file immutable: even root cannot delete, rename, or write to it until `-i` is removed!\n\n```bash\nlsattr config.json\n```",
@@ -1239,10 +1239,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 2 Review: Security & Access Control in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Module 2 Review: Security & Access Control in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Module 2 Review",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A master locksmith inspecting the bolts, padlocks, and keycard scanners on all facility doors.",
     "explanationMarkdown": "### Module 2 Review: Security & Access Control\n\nMastery over multi-user access rules, octal chmod math, ownership transfers, SUID/SGID, and sudo security.\n\n```bash\nls -la\n```",
@@ -1281,10 +1281,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Three Standard Streams: stdin (0), stdout (1), stderr (2) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The Three Standard Streams: stdin (0), stdout (1), stderr (2) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The Three Standard Streams",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A factory workstation with an in-box for raw materials (stdin), out-box for finished goods (stdout), and red bin for rejects (stderr).",
     "explanationMarkdown": "### The Three Standard Streams: stdin (0), stdout (1), stderr (2)\n\nStandard input (0) receives data; standard output (1) outputs results; standard error (2) outputs diagnostics.\n\n```bash\nls -l /dev/fd\n```",
@@ -1323,10 +1323,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Redirecting stdout to File (> Overwrite) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Redirecting stdout to File (> Overwrite) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Redirecting stdout to File (> Overwrite)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Wiping a whiteboard clean and writing a brand-new list of inventory numbers on it.",
     "explanationMarkdown": "### Redirecting stdout to File (> Overwrite)\n\n`>` redirects standard output to a file, completely overwriting any existing contents.\n\n```bash\nls -l > inventory.txt\n```",
@@ -1365,10 +1365,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Appending stdout to File (>> Append) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Appending stdout to File (>> Append) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Appending stdout to File (>> Append)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Adding a new line at the bottom of a paper notepad without erasing earlier notes.",
     "explanationMarkdown": "### Appending stdout to File (>> Append)\n\n`>>` redirects standard output to a file, preserving existing data and appending new text to the end.\n\n```bash\necho \"Server rebooted\" >> uptime.log\n```",
@@ -1407,10 +1407,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Redirecting stderr (2>) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Redirecting stderr (2>) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Redirecting stderr (2>)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Directing defective manufacturing parts down a separate conveyor belt into the scrap inspection room.",
     "explanationMarkdown": "### Redirecting stderr (2>)\n\n`2>` redirects standard error exclusively, preventing error messages from cluttering clean output streams.\n\n```bash\nls /nonexistent 2> errors.log\n```",
@@ -1449,10 +1449,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Combining stdout and stderr (2>&1 and &>) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Combining stdout and stderr (2>&1 and &>) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Combining stdout and stderr (2>&1 and &>)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Recording both the teacher's lecture and student questions onto the exact same tape recording.",
     "explanationMarkdown": "### Combining stdout and stderr (2>&1 and &>)\n\n`&> file` (or `> file 2>&1`) merges standard output and standard error into a single combined file.\n\n```bash\n./build.sh &> build.log\n```",
@@ -1491,10 +1491,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Discarding Output with /dev/null in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Discarding Output with /dev/null in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Discarding Output with /dev/null",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A black hole in outer space: anything thrown inside disappears forever with zero trace.",
     "explanationMarkdown": "### Discarding Output with /dev/null\n\n`/dev/null` is the Unix black hole device: any data written to it is permanently discarded.\n\n```bash\nls /secret 2> /dev/null\n```",
@@ -1533,10 +1533,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Redirecting stdin from File (<) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Redirecting stdin from File (<) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Redirecting stdin from File (<)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Loading a roll of pre-punched player piano sheet music into a player piano.",
     "explanationMarkdown": "### Redirecting stdin from File (<)\n\n`<` redirects the contents of a file directly into a command's standard input.\n\n```bash\nwc -l < data.csv\n```",
@@ -1575,10 +1575,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Here-Documents (<<EOF) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Here-Documents (<<EOF) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Here-Documents (<<EOF)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Dictating an entire paragraph letter to an assistant until you speak the secret word: 'FINISH'.",
     "explanationMarkdown": "### Here-Documents (<<EOF)\n\n`<<TOKEN` allows feeding multi-line text blocks directly to a command in a shell script until the matching delimiter token is reached.\n\n```bash\ncat <<EOF > config.env\nPORT=8080\nENV=production\nEOF\n```",
@@ -1617,10 +1617,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Here-Strings (<<<) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Here-Strings (<<<) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Here-Strings (<<<)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Whispering a single secret code word directly into the receiver's ear.",
     "explanationMarkdown": "### Here-Strings (<<<)\n\n`<<< \"string\"` passes a single string expression directly into a command's standard input.\n\n```bash\nbase64 -d <<< \"SGVsbG8=\"\n```",
@@ -1659,10 +1659,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Mighty Pipe Operator (|) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The Mighty Pipe Operator (|) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The Mighty Pipe Operator (|)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Connecting garden water hoses: the water coming out of Hose 1 flows straight into the nozzle of Hose 2.",
     "explanationMarkdown": "### The Mighty Pipe Operator (|)\n\nThe pipe `|` connects the standard output of the left command directly into the standard input of the right command!\n\n```bash\nls -l | grep \".ts\" | wc -l\n```",
@@ -1701,10 +1701,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Splitting Streams with tee in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Splitting Streams with tee in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Splitting Streams with tee",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A plumbing T-joint pipe splitting a water stream so it flows to both the kitchen sink and garden hose.",
     "explanationMarkdown": "### Splitting Streams with tee\n\n`tee` duplicates standard input to both standard output (screen) and one or more files (`-a` appends).\n\n```bash\necho \"Deployment complete\" | tee -a deploy.log\n```",
@@ -1743,10 +1743,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Converting stdin to Command Arguments with xargs in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Converting stdin to Command Arguments with xargs in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Converting stdin to Command Arguments with xargs",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An assistant picking up a list of student names and calling them one by one into the principal's office.",
     "explanationMarkdown": "### Converting stdin to Command Arguments with xargs\n\n`xargs` reads items from standard input and converts them into command-line arguments for another utility.\n\n```bash\nfind . -name \"*.tmp\" | xargs rm -f\n```",
@@ -1785,10 +1785,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Handling Filenames with Spaces in xargs (-0 / -print0) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Handling Filenames with Spaces in xargs (-0 / -print0) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Handling Filenames with Spaces in xargs (-0 / -print0)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Using physical plastic envelopes for each item so spaces between names never cause two items to blend together.",
     "explanationMarkdown": "### Handling Filenames with Spaces in xargs (-0 / -print0)\n\n`-print0` and `xargs -0` separate filenames with null bytes (`\\0`) preventing space-corruption bugs.\n\n```bash\nfind . -name \"*.log\" -print0 | xargs -0 rm\n```",
@@ -1827,10 +1827,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Process Substitution (<(command)) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Process Substitution (<(command)) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Process Substitution (<(command))",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Listening to two live radio stations simultaneously on two headphones to see if they are broadcasting the same song.",
     "explanationMarkdown": "### Process Substitution (<(command))\n\n`<(cmd)` runs a command and presents its output as a temporary file descriptor path, avoiding temporary files on disk!\n\n```bash\ndiff <(ls dirA) <(ls dirB)\n```",
@@ -1869,10 +1869,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 3 Review: Pipeline Processing Capstone in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Module 3 Review: Pipeline Processing Capstone in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Module 3 Review",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A multi-stage water filtration and distillation pipeline delivering pure crystal-clear water.",
     "explanationMarkdown": "### Module 3 Review: Pipeline Processing Capstone\n\nA command of Unix streams, input/output redirections, tee splitters, xargs pipelines, and process substitution.\n\n```bash\ncat /var/log/syslog | grep \"ERROR\" | cut -d' ' -f5- | sort | uniq -c\n```",
@@ -1911,10 +1911,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Word, Line, and Byte Counting with wc in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Word, Line, and Byte Counting with wc in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Word, Line, and Byte Counting with wc",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An automated clicker counting spectators as they pass through stadium turnstiles.",
     "explanationMarkdown": "### Word, Line, and Byte Counting with wc\n\n`wc` counts lines (`-l`), words (`-w`), and bytes/characters (`-c`) in files or stream inputs.\n\n```bash\nwc -l server.ts\n```",
@@ -1953,10 +1953,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Sorting Lines with sort (-n, -r, -k) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Sorting Lines with sort (-n, -r, -k) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Sorting Lines with sort (-n, -r, -k)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Sorting playing cards by rank from Ace down to 2.",
     "explanationMarkdown": "### Sorting Lines with sort (-n, -r, -k)\n\n`sort` orders lines alphabetically; `-n` sorts numerically; `-r` reverses; `-k` specifies column index.\n\n```bash\nsort -n -r scores.txt\n```",
@@ -1995,10 +1995,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Filtering Duplicate Adjacent Lines with uniq (-c) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Filtering Duplicate Adjacent Lines with uniq (-c) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Filtering Duplicate Adjacent Lines with uniq (-c)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A counter stamping a tally mark next to identical items stacked in a pile.",
     "explanationMarkdown": "### Filtering Duplicate Adjacent Lines with uniq (-c)\n\n`uniq` removes adjacent duplicate lines; `-c` prepends each line with its frequency count (requires sorted input).\n\n```bash\nsort access.log | uniq -c\n```",
@@ -2037,10 +2037,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Extracting Columns with cut (-d, -f) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Extracting Columns with cut (-d, -f) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Extracting Columns with cut (-d, -f)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Using a pair of scissors to cut out Column 1 from a printed table.",
     "explanationMarkdown": "### Extracting Columns with cut (-d, -f)\n\n`cut -d<delimiter> -f<field_index>` extracts specific fields from delimited text files.\n\n```bash\ncut -d: -f1 /etc/passwd\n```",
@@ -2079,10 +2079,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Translating & Deleting Characters with tr in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Translating & Deleting Characters with tr in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Translating & Deleting Characters with tr",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A substitution cipher replacing every letter 'a' with 'A' on a typewriter.",
     "explanationMarkdown": "### Translating & Deleting Characters with tr\n\n`tr` translates, squeezes (`-s`), or deletes (`-d`) characters from standard input.\n\n```bash\necho \"hello devforge\" | tr 'a-z' 'A-Z'\n```",
@@ -2121,10 +2121,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Pattern Searching with grep in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Pattern Searching with grep in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Pattern Searching with grep",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A search dog sniffing through a room to find a specific target aroma.",
     "explanationMarkdown": "### Pattern Searching with grep\n\n`grep` (Global Regular Expression Print) searches text for matching regular expressions, printing matching lines.\n\n```bash\ngrep \"DATABASE_URL\" .env\n```",
@@ -2163,10 +2163,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Case-Insensitive & Inverted Search (grep -i, -v) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Case-Insensitive & Inverted Search (grep -i, -v) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Case-Insensitive & Inverted Search (grep -i, -v)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Looking for anyone NOT wearing a red hat, regardless of whether their hat is crimson or scarlet.",
     "explanationMarkdown": "### Case-Insensitive & Inverted Search (grep -i, -v)\n\n`-i` ignores case; `-v` inverts match (prints lines that do NOT contain the pattern).\n\n```bash\ngrep -iv \"debug\" server.log\n```",
@@ -2205,10 +2205,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Line Numbers & Counting Matches (grep -n, -c) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Line Numbers & Counting Matches (grep -n, -c) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Line Numbers & Counting Matches (grep -n, -c)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A referee citing the exact page and paragraph number where a player committed a rule infraction.",
     "explanationMarkdown": "### Line Numbers & Counting Matches (grep -n, -c)\n\n`-n` prefixes matching lines with their line number; `-c` outputs the total count of matching lines.\n\n```bash\ngrep -n \"Error:\" build.log\n```",
@@ -2247,10 +2247,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Recursive Searching with grep -r / ripgrep (rg) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Recursive Searching with grep -r / ripgrep (rg) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Recursive Searching with grep -r / ripgrep (rg)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A librarian searching every shelf, book, and page in the entire library building.",
     "explanationMarkdown": "### Recursive Searching with grep -r / ripgrep (rg)\n\n`-r` searches all files recursively down directories; `ripgrep` (`rg`) is a modern Rust-powered ultra-fast alternative.\n\n```bash\ngrep -rn \"useAuth\" src/\n```",
@@ -2289,10 +2289,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Extended Regular Expressions with egrep / grep -E in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Extended Regular Expressions with egrep / grep -E in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Extended Regular Expressions with egrep / grep -E",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A security scanner checking for either 'plastic' OR 'metal' prohibited items.",
     "explanationMarkdown": "### Extended Regular Expressions with egrep / grep -E\n\n`grep -E` unlocks modern regex: `+`, `?`, `|`, and `()` grouping without escaping.\n\n```bash\ngrep -E \"(error|fatal)\" system.log\n```",
@@ -2331,10 +2331,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Stream Editing with sed (Find & Replace) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Stream Editing with sed (Find & Replace) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Stream Editing with sed (Find & Replace)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An editor running through a manuscript with a red pen, crossing out obsolete terms and writing replacements.",
     "explanationMarkdown": "### Stream Editing with sed (Find & Replace)\n\n`sed 's/find/replace/'` replaces the first occurrence on each line; append `g` for global replacement.\n\n```bash\nsed 's/http:/https:/' urls.txt\n```",
@@ -2373,10 +2373,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Global In-Place File Editing with sed -i in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Global In-Place File Editing with sed -i in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Global In-Place File Editing with sed -i",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Rewriting words directly in an ink ledger without creating a secondary photocopy.",
     "explanationMarkdown": "### Global In-Place File Editing with sed -i\n\n`-i` (in-place) modifies the file directly on disk without requiring output redirection.\n\n```bash\nsed -i 's/localhost/127.0.0.1/g' config.env\n```",
@@ -2415,10 +2415,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Deleting Lines with sed (/pattern/d) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Deleting Lines with sed (/pattern/d) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Deleting Lines with sed (/pattern/d)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Using scissors to snip out and discard all empty blank pages from a report.",
     "explanationMarkdown": "### Deleting Lines with sed (/pattern/d)\n\n`sed '/regex/d'` deletes all lines matching the regular expression.\n\n```bash\nsed -i '/^$/d' data.txt\n```",
@@ -2457,10 +2457,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master awk Introduction: The Column Processing Language in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master awk Introduction: The Column Processing Language in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "awk Introduction",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A spreadsheet formula extracting Column A and Column C across 1,000,000 rows instantly.",
     "explanationMarkdown": "### awk Introduction: The Column Processing Language\n\nawk is a Turing-complete text-processing language treating lines as records and whitespace-delimited tokens as fields (`$1`, `$2`, `$NF`).\n\n```bash\nawk '{print $1, $3}' access.log\n```",
@@ -2499,10 +2499,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master awk Filtering by Conditions in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master awk Filtering by Conditions in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "awk Filtering by Conditions",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Highlighting customers who spent over \\$100 in an accounting ledger.",
     "explanationMarkdown": "### awk Filtering by Conditions\n\nPrefix actions with conditions: `awk 'condition { action }'` filters records effortlessly.\n\n```bash\nawk '$2 > 100 {print $1, $2}' metrics.txt\n```",
@@ -2541,10 +2541,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master awk Built-in Variables (NR, NF, FS) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master awk Built-in Variables (NR, NF, FS) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "awk Built-in Variables (NR, NF, FS)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A calculator knowing how many items are on a receipt (`NF`) and what receipt number it is currently printing (`NR`).",
     "explanationMarkdown": "### awk Built-in Variables (NR, NF, FS)\n\n`FS` is field separator; `NR` is current row number; `NF` is total fields in current row; `$NF` is the last field!\n\n```bash\nawk 'BEGIN {FS=\":\"} {print NR, $NF}' /etc/passwd\n```",
@@ -2583,10 +2583,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Parsing Nginx/Apache Web Logs with awk & grep in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Parsing Nginx/Apache Web Logs with awk & grep in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Parsing Nginx/Apache Web Logs with awk & grep",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Security radar finding the top 5 most frequent visitors buzzing the front gate.",
     "explanationMarkdown": "### Parsing Nginx/Apache Web Logs with awk & grep\n\nExtract client IP, sort, count frequencies with `uniq -c`, and sort numerically to find top traffic consumers.\n\n```bash\nawk '{print $1}' access.log | sort | uniq -c | sort -nr | head -n 5\n```",
@@ -2625,10 +2625,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Module 4 Review: Text Engineering Capstone in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Module 4 Review: Text Engineering Capstone in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Module 4 Review",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A financial auditing suite generating quarterly sum reports from raw ledger books in seconds.",
     "explanationMarkdown": "### Module 4 Review: Text Engineering Capstone\n\nMastery over sorting, unique frequency tallying, recursive grepping, sed stream rewriting, and awk column math.\n\n```bash\nawk '{sum += $2} END {print \"Total:\", sum}' data.txt\n```",
@@ -2667,10 +2667,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The find Command: Locating Files by Name in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The find Command: Locating Files by Name in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The find Command",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A detective searching a multi-story warehouse for boxes marked with a blue star.",
     "explanationMarkdown": "### The find Command: Locating Files by Name\n\n`find <dir> -name \"pattern\"` searches the directory tree recursively for files matching the pattern.\n\n```bash\nfind . -name \"*.ts\"\n```",
@@ -2709,10 +2709,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Case-Insensitive File Search (-iname) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Case-Insensitive File Search (-iname) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Case-Insensitive File Search (-iname)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Looking for files labeled 'readme', 'README', or 'ReadMe' without worrying about capitalization.",
     "explanationMarkdown": "### Case-Insensitive File Search (-iname)\n\n`-iname` matches filenames case-insensitively.\n\n```bash\nfind . -iname \"readme*\"\n```",
@@ -2751,10 +2751,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Filtering by File Type with find -type in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Filtering by File Type with find -type in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Filtering by File Type with find -type",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Sorting luggage: searching only for suitcases, ignoring envelopes and parcels.",
     "explanationMarkdown": "### Filtering by File Type with find -type\n\n`-type f` finds regular files; `-type d` finds directories; `-type l` finds symbolic links.\n\n```bash\nfind . -type d -name \"controllers\"\n```",
@@ -2793,10 +2793,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Filtering by File Size (-size) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Filtering by File Size (-size) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Filtering by File Size (-size)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Using a freight scale to single out overweight shipping crates exceeding 100 kilograms.",
     "explanationMarkdown": "### Filtering by File Size (-size)\n\n`-size +100M` finds files larger than 100MB; `-size -10k` finds files under 10KB.\n\n```bash\nfind /var -size +100M\n```",
@@ -2835,10 +2835,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Filtering by Modification Time (-mtime, -mmin) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Filtering by Modification Time (-mtime, -mmin) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Filtering by Modification Time (-mtime, -mmin)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Looking at the security sign-in sheet for guests who entered the building during the last 24 hours.",
     "explanationMarkdown": "### Filtering by Modification Time (-mtime, -mmin)\n\n`-mtime -n` finds files modified less than n days ago; `-mmin -60` checks within the last 60 minutes.\n\n```bash\nfind . -mtime -1\n```",
@@ -2877,10 +2877,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Executing Actions on Search Results (-exec) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Executing Actions on Search Results (-exec) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Executing Actions on Search Results (-exec)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A robotic vacuum finding dust bunnies under furniture and immediately incinerating them.",
     "explanationMarkdown": "### Executing Actions on Search Results (-exec)\n\n`-exec <cmd> {} +` runs the command on matching files, replacing `{}` with the found file paths.\n\n```bash\nfind . -name \"*.tmp\" -exec rm -f {} +\n```",
@@ -2919,10 +2919,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Locating Executable Binaries with which & whereis in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Locating Executable Binaries with which & whereis in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Locating Executable Binaries with which & whereis",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Looking in the tool rack to find which shelf currently holds the electric drill.",
     "explanationMarkdown": "### Locating Executable Binaries with which & whereis\n\n`which <cmd>` prints the absolute path of the executable binary that will run when you type that command.\n\n```bash\nwhich node\n```",
@@ -2961,10 +2961,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Fast Indexed Searching with locate and updatedb in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Fast Indexed Searching with locate and updatedb in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Fast Indexed Searching with locate and updatedb",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Checking a pre-printed library card catalog index instead of walking through every aisle in the building.",
     "explanationMarkdown": "### Fast Indexed Searching with locate and updatedb\n\n`locate` searches a pre-indexed database (`updatedb`) instantly in milliseconds, faster than disk walks.\n\n```bash\nlocate nginx.conf\n```",
@@ -3003,10 +3003,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Tar Archives: Creating Tarballs (tar -czvf) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Tar Archives: Creating Tarballs (tar -czvf) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Tar Archives",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Vacuum-packing an entire winter wardrobe into a tight, airtight plastic travel pouch.",
     "explanationMarkdown": "### Tar Archives: Creating Tarballs (tar -czvf)\n\n`tar -czvf <archive.tar.gz> <dir>` packs files into an archive (`-c`), compresses with gzip (`-z`), and prints progress (`-v`).\n\n```bash\ntar -czvf backup.tar.gz src/\n```",
@@ -3045,10 +3045,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Extracting Tarballs (tar -xzvf) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Extracting Tarballs (tar -xzvf) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Extracting Tarballs (tar -xzvf)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Unzipping the vacuum travel pouch and fluffing all the winter jackets back onto hangers.",
     "explanationMarkdown": "### Extracting Tarballs (tar -xzvf)\n\n`tar -xzvf <archive.tar.gz>` extracts (`-x`) compressed files back into their original directory structure.\n\n```bash\ntar -xzvf backup.tar.gz\n```",
@@ -3087,10 +3087,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Gzip and Gunzip File Compression in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Gzip and Gunzip File Compression in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Gzip and Gunzip File Compression",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Squishing an empty cardboard box flat before loading it onto a recycling truck.",
     "explanationMarkdown": "### Gzip and Gunzip File Compression\n\n`gzip <file>` compresses a single file in-place, adding `.gz`; `gunzip` decompresses it.\n\n```bash\ngzip access.log\n```",
@@ -3129,10 +3129,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Inspecting Disk Space Usage with df -h in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Inspecting Disk Space Usage with df -h in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Inspecting Disk Space Usage with df -h",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A vehicle fuel gauge showing what percentage of your gas tank remains full.",
     "explanationMarkdown": "### Inspecting Disk Space Usage with df -h\n\n`df -h` (Disk Free) displays total, used, and available space on all mounted storage partitions.\n\n```bash\ndf -h\n```",
@@ -3171,10 +3171,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Inspecting Directory Sizes with du -sh in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Inspecting Directory Sizes with du -sh in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Inspecting Directory Sizes with du -sh",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Weighing an entire shipping container on a truck scale to get its total combined tonnage.",
     "explanationMarkdown": "### Inspecting Directory Sizes with du -sh\n\n`du -sh <dir>` (Disk Usage) computes the cumulative byte size of a directory and all nested files.\n\n```bash\ndu -sh .\n```",
@@ -3213,10 +3213,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Finding Top 10 Largest Folders in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Finding Top 10 Largest Folders in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Finding Top 10 Largest Folders",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Finding the 10 heaviest objects stored in your attic so you can clear space.",
     "explanationMarkdown": "### Finding Top 10 Largest Folders\n\nCombines `du` directory measurements with reverse human-numeric sorting to pinpoint disk hogs.\n\n```bash\ndu -sh * | sort -hr | head -n 10\n```",
@@ -3255,10 +3255,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 5 Review: Storage & Archiving Capstone in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Module 5 Review: Storage & Archiving Capstone in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Module 5 Review",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A master warehouse manager auditing storage rack capacities and archiving historical inventories.",
     "explanationMarkdown": "### Module 5 Review: Storage & Archiving Capstone\n\nMastery over recursive file searches, executive batch actions, gzip tarballing, and disk space auditing.\n\n```bash\ndf -h\n```",
@@ -3297,10 +3297,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master What is a Process? PIDs and Process Trees in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master What is a Process? PIDs and Process Trees in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "What is a Process? PIDs and Process Trees",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An actor walking onto a stage wearing a unique numbered bib on their jersey.",
     "explanationMarkdown": "### What is a Process? PIDs and Process Trees\n\nA process is a running instance of a program in memory, identified by a unique Process ID (PID).\n\n```bash\necho $$\n```",
@@ -3339,10 +3339,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Viewing Active Processes with ps aux in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Viewing Active Processes with ps aux in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Viewing Active Processes with ps aux",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A security control tower viewing binoculars across the entire city airport tarmac.",
     "explanationMarkdown": "### Viewing Active Processes with ps aux\n\n`ps aux` displays every running process, user, CPU%, memory%, start time, and full command string.\n\n```bash\nps aux\n```",
@@ -3381,10 +3381,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Interactive Real-Time Monitoring with top and htop in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Interactive Real-Time Monitoring with top and htop in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Interactive Real-Time Monitoring with top and htop",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A cardiac intensive care hospital monitor showing heart rate, blood pressure, and oxygen levels live.",
     "explanationMarkdown": "### Interactive Real-Time Monitoring with top and htop\n\n`top` and `htop` display a live interactive dashboard of CPU load, memory, and top consuming tasks.\n\n```bash\ntop -n 1\n```",
@@ -3423,10 +3423,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Terminating Processes with kill (SIGTERM vs SIGKILL) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Terminating Processes with kill (SIGTERM vs SIGKILL) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Terminating Processes with kill (SIGTERM vs SIGKILL)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Asking someone politely to step outside the room (SIGTERM 15) vs having security physically drag them out (SIGKILL 9).",
     "explanationMarkdown": "### Terminating Processes with kill (SIGTERM vs SIGKILL)\n\n`kill -15` (SIGTERM) allows graceful shutdown; `kill -9` (SIGKILL) forces the kernel to instantly terminate the process.\n\n```bash\nkill -15 1234\n```",
@@ -3465,10 +3465,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Terminating Processes by Name (killall & pkill) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Terminating Processes by Name (killall & pkill) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Terminating Processes by Name (killall & pkill)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An airport loudspeaker announcing: 'All flight attendants on Flight 402 please report to Gate 5'.",
     "explanationMarkdown": "### Terminating Processes by Name (killall & pkill)\n\n`pkill <name>` and `killall <name>` search for and signal processes matching the specified process name.\n\n```bash\npkill node\n```",
@@ -3507,10 +3507,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Understanding Common Unix Signals (SIGHUP, SIGINT) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Understanding Common Unix Signals (SIGHUP, SIGINT) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Understanding Common Unix Signals (SIGHUP, SIGINT)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Flashing a stop sign in front of a runner to pause them gracefully.",
     "explanationMarkdown": "### Understanding Common Unix Signals (SIGHUP, SIGINT)\n\nSignals communicate events: SIGINT (2: Ctrl+C), SIGTERM (15: Stop), SIGHUP (1: Reload config), SIGKILL (9: Die).\n\n```bash\nkill -2 1234\n```",
@@ -3549,10 +3549,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Running Background Jobs with Ampersand (&) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Running Background Jobs with Ampersand (&) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Running Background Jobs with Ampersand (&)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Sending an automated robot out to sweep the warehouse while you continue reading blueprints at your desk.",
     "explanationMarkdown": "### Running Background Jobs with Ampersand (&)\n\nAppending `&` to a command runs it as an asynchronous background job, returning the prompt immediately.\n\n```bash\n./worker.sh &\n```",
@@ -3591,10 +3591,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Job Control: jobs, fg, and bg in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Job Control: jobs, fg, and bg in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Job Control",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A juggler keeping three balls spinning in the air while holding one ball in their active hand.",
     "explanationMarkdown": "### Job Control: jobs, fg, and bg\n\n`jobs` lists active background tasks; `fg %1` brings Job #1 to the foreground; `bg %1` resumes in background.\n\n```bash\njobs\n```",
@@ -3633,10 +3633,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Pausing Processes with Ctrl+Z in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Pausing Processes with Ctrl+Z in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Pausing Processes with Ctrl+Z",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Freezing a video game by pressing the 'Pause' button so you can go get a glass of water.",
     "explanationMarkdown": "### Pausing Processes with Ctrl+Z\n\n`Ctrl+Z` sends SIGTSTP pausing the active process; typing `bg` allows the paused process to resume in background.\n\n```bash\nbg\n```",
@@ -3675,10 +3675,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Immunity to Terminal Hangup with nohup in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Immunity to Terminal Hangup with nohup in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Immunity to Terminal Hangup with nohup",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A self-driving car continuing its cross-country journey even after you hang up the telephone.",
     "explanationMarkdown": "### Immunity to Terminal Hangup with nohup\n\n`nohup` (No Hang Up) intercepts SIGHUP signals so commands continue running even if your SSH session drops!\n\n```bash\nnohup ./long_task.sh > output.log 2>&1 &\n```",
@@ -3717,10 +3717,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Process Priority and Niceness: nice and renice in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Process Priority and Niceness: nice and renice in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Process Priority and Niceness",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A polite gentleman standing aside and letting everyone else in line board the bus first (high niceness).",
     "explanationMarkdown": "### Process Priority and Niceness: nice and renice\n\nNiceness ranges from -20 (highest priority) to +19 (lowest priority, very nice to other processes).\n\n```bash\nnice -n 19 ./heavy_computation.sh\n```",
@@ -3759,10 +3759,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master System Load Averages Explained (1, 5, 15 Minutes) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master System Load Averages Explained (1, 5, 15 Minutes) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "System Load Averages Explained (1, 5, 15 Minutes)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Traffic congestion on a bridge: 1.0 means the single-lane bridge is exactly 100% full; 2.0 means cars are waiting in line.",
     "explanationMarkdown": "### System Load Averages Explained (1, 5, 15 Minutes)\n\nLoad averages reflect the average number of processes in runnable or uninterruptible sleep states.\n\n```bash\nuptime\n```",
@@ -3801,10 +3801,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Finding Open Files and Ports with lsof in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Finding Open Files and Ports with lsof in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Finding Open Files and Ports with lsof",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A security guard checking which office employee is currently holding the key to Conference Room 3000.",
     "explanationMarkdown": "### Finding Open Files and Ports with lsof\n\n`lsof` (List Open Files) reveals which processes are holding specific files, network sockets, or ports open.\n\n```bash\nlsof -i :3000\n```",
@@ -3843,10 +3843,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Finding Processes Holding Resources with fuser in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Finding Processes Holding Resources with fuser in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Finding Processes Holding Resources with fuser",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Evicting an unauthorized car parked in your assigned parking space so you can park.",
     "explanationMarkdown": "### Finding Processes Holding Resources with fuser\n\n`fuser -k <port>/tcp` identifies and terminates any rogue process locking a specific network port.\n\n```bash\nfuser -k 8080/tcp\n```",
@@ -3885,10 +3885,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 6 Review: Process Orchestration Capstone in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Module 6 Review: Process Orchestration Capstone in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Module 6 Review",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An air traffic controller safely coordinating dozens of takeoffs, landings, and holding patterns.",
     "explanationMarkdown": "### Module 6 Review: Process Orchestration Capstone\n\nMastery over process trees, signal handling, background job control, nohup persistence, and port auditing.\n\n```bash\nuptime\n```",
@@ -3927,10 +3927,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The Shebang Line: #!/usr/bin/env bash in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The Shebang Line: #!/usr/bin/env bash in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The Shebang Line",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "The header label on a music tape telling the stereo player which decoder chip to use.",
     "explanationMarkdown": "### The Shebang Line: #!/usr/bin/env bash\n\nThe shebang (`#!`) on line 1 instructs the kernel which interpreter binary to use to execute the script.\n\n```bash\n#!/usr/bin/env bash\necho \"Script initialized\"\n```",
@@ -3969,10 +3969,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Variables Declaration: No Spaces Around Equals! in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Variables Declaration: No Spaces Around Equals! in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Variables Declaration",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Sticking an adhesive name tag onto a desk: no gap allowed between the tape and the wood.",
     "explanationMarkdown": "### Variables Declaration: No Spaces Around Equals!\n\nIn Bash, assignment syntax must NOT have spaces: `VAR=\"value\"` (writing `VAR = \"value\"` throws command not found!).\n\n```bash\nAPP_NAME=\"DevForge\"\necho \"Running $APP_NAME\"\n```",
@@ -4011,10 +4011,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Variable Expansion: $var vs ${var} in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Variable Expansion: $var vs ${var} in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Variable Expansion",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Putting braces around a word root so suffixes like '_production' don't get swallowed into the variable name.",
     "explanationMarkdown": "### Variable Expansion: $var vs ${var}\n\nUse `${VAR}` syntax to disambiguate variable names from adjacent characters and for parameter expansion.\n\n```bash\nPREFIX=\"dev\"\necho \"Environment: ${PREFIX}_production\"\n```",
@@ -4053,10 +4053,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Command Substitution: $(command) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Command Substitution: $(command) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Command Substitution",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Sending a courier to check the wall clock and writing their spoken answer onto your clipboard.",
     "explanationMarkdown": "### Command Substitution: $(command)\n\n`$(cmd)` executes a command in a subshell and substitutes its standard output into the variable.\n\n```bash\nCURRENT_DATE=$(date +%Y-%m-%d)\necho \"Backup date: $CURRENT_DATE\"\n```",
@@ -4095,10 +4095,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Positional Parameters ($1, $2, ... $9) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Positional Parameters ($1, $2, ... $9) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Positional Parameters ($1, $2, ... $9)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Numbered mailboxes on an apartment lobby wall: Box 1 holds Argument 1, Box 2 holds Argument 2.",
     "explanationMarkdown": "### Positional Parameters ($1, $2, ... $9)\n\nArguments passed to scripts are mapped to `$1`, `$2`, `$3`... Access arguments beyond 9 with `${10}`.\n\n```bash\n#!/usr/bin/env bash\necho \"First arg: $1, Second arg: $2\"\n```",
@@ -4137,10 +4137,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Special Parameter Variables: $0, $#, $@, $* in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Special Parameter Variables: $0, $#, $@, $* in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Special Parameter Variables",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A flight manifest: the aircraft name ($0), passenger head count ($#), and full passenger names list ($@).",
     "explanationMarkdown": "### Special Parameter Variables: $0, $#, $@, $*\n\n`$0` is script name; `$#` is argument count; `$@` expands to individual quoted arguments (`\"$1\" \"$2\"`).\n\n```bash\n#!/usr/bin/env bash\necho \"Script: $0, Total args: $#, All: $@\"\n```",
@@ -4179,10 +4179,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The Exit Status Variable: $? in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The Exit Status Variable: $? in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The Exit Status Variable",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A traffic light flashing green (0: Success) or red (1: Error) immediately after a car crosses the intersection.",
     "explanationMarkdown": "### The Exit Status Variable: $?\n\n`$?` stores the numeric return status of the most recently executed foreground pipeline (0 = success).\n\n```bash\nls /tmp\necho \"Exit code was: $?\"\n```",
@@ -4221,10 +4221,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Prompting User Input with read in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Prompting User Input with read in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Prompting User Input with read",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A bank teller asking: 'Please state your full name for the record'.",
     "explanationMarkdown": "### Prompting User Input with read\n\n`read -p \"Prompt: \" VAR` captures user keyboard input into a shell variable.\n\n```bash\nread -p \"Enter your name: \" USERNAME\necho \"Hello, $USERNAME\"\n```",
@@ -4263,10 +4263,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Silent Password Input with read -s in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Silent Password Input with read -s in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Silent Password Input with read -s",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Typing your PIN code at an ATM where no letters or numbers appear on the screen.",
     "explanationMarkdown": "### Silent Password Input with read -s\n\n`-s` (silent mode) hides typed characters from appearing on the screen, essential for passwords.\n\n```bash\nread -s -p \"Enter password: \" PASS\necho \"\"\n```",
@@ -4305,10 +4305,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Arithmetic Operations with $((expression)) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Arithmetic Operations with $((expression)) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Arithmetic Operations with $((expression))",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A pocket arithmetic calculator built directly into the keyboard.",
     "explanationMarkdown": "### Arithmetic Operations with $((expression))\n\n`$((A + B))` performs integer arithmetic (addition, subtraction, multiplication, division, modulo).\n\n```bash\nA=15\nB=25\nTOTAL=$((A + B))\necho \"Sum: $TOTAL\"\n```",
@@ -4347,10 +4347,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master String Length and Substring Slicing in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master String Length and Substring Slicing in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "String Length and Substring Slicing",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Using a ruler to measure a ribbon length and using scissors to snip off the first 8 centimeters.",
     "explanationMarkdown": "### String Length and Substring Slicing\n\n`${#VAR}` gives string length; `${VAR:offset:length}` extracts substrings without invoking external binaries.\n\n```bash\nSTR=\"DevForgeStudio\"\necho \"Length: ${#STR}, Substring: ${STR:0:8}\"\n```",
@@ -4389,10 +4389,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Default Variable Values (${VAR:-default}) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Default Variable Values (${VAR:-default}) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Default Variable Values (${VAR",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Setting the thermostat to 72\u00b0F if no guest has entered a custom room temperature.",
     "explanationMarkdown": "### Default Variable Values (${VAR:-default})\n\n`${VAR:-fallback}` evaluates to fallback if VAR is unset or empty, ensuring rock-solid defaults.\n\n```bash\nPORT=${PORT:-8080}\necho \"Listening on port $PORT\"\n```",
@@ -4431,10 +4431,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Environment Variables vs Shell Variables (export) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Environment Variables vs Shell Variables (export) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Environment Variables vs Shell Variables (export)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Handing a visitor a company lanyard that allows them to access all department meeting rooms.",
     "explanationMarkdown": "### Environment Variables vs Shell Variables (export)\n\nVariables are private to the current shell unless `export` is called, copying them to child processes.\n\n```bash\nexport API_KEY=\"secret-token-xyz\"\n```",
@@ -4473,10 +4473,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Sourcing Scripts with . or source in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Sourcing Scripts with . or source in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Sourcing Scripts with . or source",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Inviting a visiting professor into your classroom to share their lecture notes on your blackboard.",
     "explanationMarkdown": "### Sourcing Scripts with . or source\n\n`source <file>` (or `. <file>`) executes commands in the CURRENT shell session rather than a subshell.\n\n```bash\nsource ./utils.sh\n```",
@@ -4515,10 +4515,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Defensive Bash Boilerplate: set -euo pipefail in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Defensive Bash Boilerplate: set -euo pipefail in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Defensive Bash Boilerplate",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A circuit breaker tripping instantly if a fuse blows, a wire unplugs, or any pipe leaks.",
     "explanationMarkdown": "### Defensive Bash Boilerplate: set -euo pipefail\n\n`-e` exits on error; `-u` treats unset variables as errors; `-o pipefail` catches failures inside pipelines!\n\n```bash\nset -euo pipefail\necho \"Strict mode enabled\"\n```",
@@ -4557,10 +4557,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The Test Command: [ ] vs [[ ]] in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The Test Command: [ ] vs [[ ]] in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The Test Command",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Upgrading from a rusty mechanical balance scale to a modern digital electronic weight sensor.",
     "explanationMarkdown": "### The Test Command: [ ] vs [[ ]]\n\n`[[ ... ]]` is Bash's enhanced test construct supporting regex, globbing, and logical operators without escaping bugs.\n\n```bash\nif [[ 10 -gt 5 ]]; then echo \"Greater\"; fi\n```",
@@ -4599,10 +4599,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Integer Comparisons (-eq, -ne, -lt, -gt) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Integer Comparisons (-eq, -ne, -lt, -gt) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Integer Comparisons (-eq, -ne, -lt, -gt)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Checking if a child is tall enough to ride the roller coaster.",
     "explanationMarkdown": "### Integer Comparisons (-eq, -ne, -lt, -gt)\n\nUse `-eq` (equal), `-ne` (not equal), `-lt` (less than), `-le` (less/equal), `-gt` (greater than), `-ge` (greater/equal).\n\n```bash\nSCORE=85\nif [[ $SCORE -ge 80 ]]; then echo \"Passed\"; fi\n```",
@@ -4641,10 +4641,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master String Comparisons (==, !=, -z, -n) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master String Comparisons (==, !=, -z, -n) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "String Comparisons (==, !=, -z, -n)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Checking if an envelope is completely empty (`-z`) or has a letter inside (`-n`).",
     "explanationMarkdown": "### String Comparisons (==, !=, -z, -n)\n\n`-z` checks if string length is zero; `-n` checks if non-empty; `==` and `!=` test string equality.\n\n```bash\nNAME=\"Sarah\"\nif [[ -n \"$NAME\" && \"$NAME\" == \"Sarah\" ]]; then echo \"Welcome Sarah\"; fi\n```",
@@ -4683,10 +4683,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master File Attribute Checks (-f, -d, -e) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master File Attribute Checks (-f, -d, -e) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "File Attribute Checks (-f, -d, -e)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A property inspector verifying that a building exists (`-e`), is a house (`-f`), or a warehouse yard (`-d`).",
     "explanationMarkdown": "### File Attribute Checks (-f, -d, -e)\n\n`-f` checks if regular file exists; `-d` checks if directory; `-e` checks general existence; `-s` checks if non-empty.\n\n```bash\nif [[ -f \"config.json\" && -d \"src/\" ]]; then echo \"Project valid\"; fi\n```",
@@ -4725,10 +4725,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master File Permission Checks (-r, -w, -x) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master File Permission Checks (-r, -w, -x) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "File Permission Checks (-r, -w, -x)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A driver checking if the car ignition key turns before attempting to start the engine.",
     "explanationMarkdown": "### File Permission Checks (-r, -w, -x)\n\n`-r` checks readable; `-w` checks writable; `-x` checks executable permissions.\n\n```bash\nif [[ -x \"deploy.sh\" ]]; then ./deploy.sh; fi\n```",
@@ -4767,10 +4767,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master If-Else Conditional Branches (if, elif, else, fi) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master If-Else Conditional Branches (if, elif, else, fi) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "If-Else Conditional Branches (if, elif, else, fi)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A fork in a hiking trail leading to the High Summit, Mid Meadow, or Low Valley camp.",
     "explanationMarkdown": "### If-Else Conditional Branches (if, elif, else, fi)\n\nMulti-branch decision logic: `if ...; then ...; elif ...; then ...; else ...; fi`.\n\n```bash\nVAL=10\nif [[ $VAL -gt 15 ]]; then\n  echo \"High\"\nelif [[ $VAL -gt 5 ]]; then\n  echo \"Medium\"\nelse\n  echo \"Low\"\nfi\n```",
@@ -4809,10 +4809,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Short-Circuit Boolean Operators (&& and ||) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Short-Circuit Boolean Operators (&& and ||) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Short-Circuit Boolean Operators (&& and ||)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "If the key fits, open the door; otherwise ring the doorbell.",
     "explanationMarkdown": "### Short-Circuit Boolean Operators (&& and ||)\n\n`cmd1 && cmd2` runs cmd2 only if cmd1 succeeds; `cmd1 || cmd2` runs cmd2 only if cmd1 fails.\n\n```bash\nmkdir -p logs && touch logs/app.log || echo \"Failed\"\n```",
@@ -4851,10 +4851,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Case Statements for Pattern Matching in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Case Statements for Pattern Matching in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Case Statements for Pattern Matching",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A sorting hat directing incoming students into Gryffindor, Ravenclaw, or Hufflepuff.",
     "explanationMarkdown": "### Case Statements for Pattern Matching\n\n`case ... in pattern) ... ;; esac` provides clean multi-option matching, avoiding messy nested if statements.\n\n```bash\nACTION=\"start\"\ncase \"$ACTION\" in\n  start) echo \"Starting server\" ;;\n  stop)  echo \"Stopping server\" ;;\n  *)     echo \"Unknown option\" ;;\nesac\n```",
@@ -4893,10 +4893,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master For Loops Over Items (for item in list) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master For Loops Over Items (for item in list) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "For Loops Over Items (for item in list)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A delivery driver driving to House A, then House B, then House C to drop off packages.",
     "explanationMarkdown": "### For Loops Over Items (for item in list)\n\nLoops through a whitespace-separated list of items, executing the body for each item.\n\n```bash\nfor SVR in web1 web2 db1; do\n  echo \"Checking $SVR\"\ndone\n```",
@@ -4935,10 +4935,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master C-Style For Loops in Bash in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master C-Style For Loops in Bash in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "C-Style For Loops in Bash",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Counting 5 pushups at the gym: Start at 1, increment by 1, stop when you hit 5.",
     "explanationMarkdown": "### C-Style For Loops in Bash\n\n`for ((i=0; i<N; i++))` provides traditional C-style index iteration directly in Bash.\n\n```bash\nfor ((i = 1; i <= 5; i++)); do\n  echo \"Count: $i\"\ndone\n```",
@@ -4977,10 +4977,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Integer Range Sequences ({1..10}) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Integer Range Sequences ({1..10}) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Integer Range Sequences ({1..10})",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Reading pages 1 through 10 of a textbook chapter.",
     "explanationMarkdown": "### Integer Range Sequences ({1..10})\n\n`{start..end..step}` brace expansion generates integer sequences without spawning external subshells.\n\n```bash\nfor NUM in {1..5}; do\n  echo \"Step $NUM\"\ndone\n```",
@@ -5019,10 +5019,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master While Loops Reading Files Line-by-Line in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master While Loops Reading Files Line-by-Line in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "While Loops Reading Files Line-by-Line",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Reading through a stack of index cards one card at a time from top to bottom.",
     "explanationMarkdown": "### While Loops Reading Files Line-by-Line\n\n`while IFS= read -r line; do ... done < file` is the gold standard for reading files without trimming spaces.\n\n```bash\nwhile IFS= read -r LINE; do\n  echo \"Line: $LINE\"\ndone < /dev/null\n```",
@@ -5061,10 +5061,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Until Loops in Bash in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Until Loops in Bash in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Until Loops in Bash",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Boiling water on a stove: keep waiting until the water temperature reaches 100\u00b0C.",
     "explanationMarkdown": "### Until Loops in Bash\n\n`until` executes its loop body as long as the test condition evaluates to false (opposite of while).\n\n```bash\nCOUNT=3\nuntil [[ $COUNT -le 0 ]]; do\n  echo \"Countdown: $COUNT\"\n  COUNT=$((COUNT - 1))\ndone\n```",
@@ -5103,10 +5103,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Loop Control: break and continue in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Loop Control: break and continue in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Loop Control",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Skipping over a pothole in the road (continue) vs pulling over and ending the road trip (break).",
     "explanationMarkdown": "### Loop Control: break and continue\n\n`continue` skips immediately to the next loop iteration; `break` terminates the loop entirely.\n\n```bash\nfor i in {1..10}; do\n  if [[ $((i % 2)) -eq 0 ]]; then continue; fi\n  if [[ $i -gt 7 ]]; then break; fi\n  echo \"Odd: $i\"\ndone\n```",
@@ -5145,10 +5145,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Defining and Calling Shell Functions in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Defining and Calling Shell Functions in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Defining and Calling Shell Functions",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A pre-recorded telephone hotline greeting that can be replayed anytime a caller dials in.",
     "explanationMarkdown": "### Defining and Calling Shell Functions\n\nFunctions encapsulate reusable logic; use `local` variables to prevent variable contamination in the global shell scope.\n\n```bash\nlog_message() {\n  local MSG=\"$1\"\n  echo \"[$(date +%T)] $MSG\"\n  return 0\n}\nlog_message \"System ready\"\n```",
@@ -5187,10 +5187,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The Cron Daemon and Crontab Syntax (m h dom mon dow) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The Cron Daemon and Crontab Syntax (m h dom mon dow) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The Cron Daemon and Crontab Syntax (m h dom mon dow)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A grandfather clock programmed to ring every morning at 7:00 AM and every Sunday at midnight.",
     "explanationMarkdown": "### The Cron Daemon and Crontab Syntax (m h dom mon dow)\n\nCron executes scheduled jobs automatically: `* * * * *` (minute, hour, day of month, month, day of week).\n\n```bash\ncrontab -l\n```",
@@ -5229,10 +5229,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Scheduling Daily Automated Backups with Cron in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Scheduling Daily Automated Backups with Cron in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Scheduling Daily Automated Backups with Cron",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A night janitor scheduled to mop the office floors at 2:30 AM every night after staff go home.",
     "explanationMarkdown": "### Scheduling Daily Automated Backups with Cron\n\n`30 2 * * * /path/to/script.sh` runs reliably every night at 2:30 AM.\n\n```bash\necho \"30 2 * * * /usr/local/bin/backup.sh\" >> mycron\n```",
@@ -5271,10 +5271,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Modern Systemd Timers as Cron Alternatives in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Modern Systemd Timers as Cron Alternatives in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Modern Systemd Timers as Cron Alternatives",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An atomic digital clock synchronized with national time servers managing schedules with sub-second accuracy.",
     "explanationMarkdown": "### Modern Systemd Timers as Cron Alternatives\n\nSystemd timers offer nanosecond precision, monotonic event triggers (e.g. 15m after boot), and built-in journal logging.\n\n```bash\nsystemctl list-timers\n```",
@@ -5313,10 +5313,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master One-Time Delayed Execution with the at Command in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master One-Time Delayed Execution with the at Command in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "One-Time Delayed Execution with the at Command",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Setting an alarm to remind you to pick up dry cleaning once at 5:00 PM today.",
     "explanationMarkdown": "### One-Time Delayed Execution with the at Command\n\nThe `at` utility schedules a one-time command execution at a specified future time.\n\n```bash\necho \"./cleanup.sh\" | at 5:00 PM\n```",
@@ -5355,10 +5355,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Testing HTTP Endpoints with curl in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Testing HTTP Endpoints with curl in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Testing HTTP Endpoints with curl",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Sending a telegram to a foreign outpost and checking the confirmation stamp on the return wire.",
     "explanationMarkdown": "### Testing HTTP Endpoints with curl\n\n`curl` transfers data across HTTP/HTTPS/FTP, supports custom headers, JSON POST payloads, and status assertions.\n\n```bash\ncurl -s -o /dev/null -w \"HTTP Code: %{http_code}\\n\" https://devforge.io\n```",
@@ -5397,10 +5397,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Automated File Downloading with wget in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Automated File Downloading with wget in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Automated File Downloading with wget",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A courier picking up a large package and automatically resuming the journey if traffic pauses.",
     "explanationMarkdown": "### Automated File Downloading with wget\n\n`wget` downloads files recursively (`-r`), resumes broken downloads (`-c`), and operates unattended.\n\n```bash\nwget -q -c https://example.com/data.tar.gz\n```",
@@ -5439,10 +5439,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Network Connectivity Testing with ping in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Network Connectivity Testing with ping in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Network Connectivity Testing with ping",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A submarine sonar operator sending a 'ping' pulse through the water and measuring how many seconds until the echo bounces back.",
     "explanationMarkdown": "### Network Connectivity Testing with ping\n\n`ping` sends ICMP ECHO_REQUEST packets to measure round-trip latency and network packet loss.\n\n```bash\nping -c 3 8.8.8.8\n```",
@@ -5481,10 +5481,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Tracing Route Hops with traceroute & mtr in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Tracing Route Hops with traceroute & mtr in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Tracing Route Hops with traceroute & mtr",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A road map tracing every single toll booth and highway junction your car drives through on a cross-country trip.",
     "explanationMarkdown": "### Tracing Route Hops with traceroute & mtr\n\nTraces each router hop along the IP packet route, pinpointing where network congestion or routing black holes occur.\n\n```bash\ntraceroute -m 5 8.8.8.8\n```",
@@ -5523,10 +5523,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Socket Statistics with ss and netstat in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Socket Statistics with ss and netstat in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Socket Statistics with ss and netstat",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An office directory showing which telephone extensions have receptionist desks actively answering calls.",
     "explanationMarkdown": "### Socket Statistics with ss and netstat\n\n`ss -tulpn` lists all listening TCP and UDP sockets along with their process names and port bindings.\n\n```bash\nss -tulpn\n```",
@@ -5565,10 +5565,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Inspecting IP Interfaces with ip addr in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Inspecting IP Interfaces with ip addr in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Inspecting IP Interfaces with ip addr",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Inspecting the vehicle registration plates on all delivery trucks in the company parking lot.",
     "explanationMarkdown": "### Inspecting IP Interfaces with ip addr\n\n`ip addr show` (modern replacement for `ifconfig`) shows network interface states, MAC addresses, and assigned IP addresses.\n\n```bash\nip addr show\n```",
@@ -5607,10 +5607,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master DNS Name Lookups with dig and nslookup in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master DNS Name Lookups with dig and nslookup in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "DNS Name Lookups with dig and nslookup",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Looking up a company's physical street address in the city yellow pages telephone directory.",
     "explanationMarkdown": "### DNS Name Lookups with dig and nslookup\n\n`dig` queries Domain Name System servers for A, AAAA, MX, CNAME, and TXT DNS records.\n\n```bash\ndig +short devforge.io\n```",
@@ -5649,10 +5649,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Secure Remote Shell with ssh in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Secure Remote Shell with ssh in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Secure Remote Shell with ssh",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An encrypted, quantum-locked teleportation door connecting directly to an office across the globe.",
     "explanationMarkdown": "### Secure Remote Shell with ssh\n\n`ssh` creates an encrypted shell connection to remote servers over port 22.\n\n```bash\nssh -p 22 deploy@server.devforge.io\n```",
@@ -5691,10 +5691,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Generating SSH Keys (ssh-keygen & ssh-copy-id) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Generating SSH Keys (ssh-keygen & ssh-copy-id) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Generating SSH Keys (ssh-keygen & ssh-copy-id)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Minting a cryptographic physical gold key and padlock: give the padlock to the server, keep the gold key in your pocket.",
     "explanationMarkdown": "### Generating SSH Keys (ssh-keygen & ssh-copy-id)\n\n`ssh-keygen -t ed25519` generates high-security keypairs; `ssh-copy-id` installs public keys on remote servers.\n\n```bash\nssh-keygen -t ed25519 -C \"admin@devforge.io\" -f ~/.ssh/id_ed25519 -N \"\"\n```",
@@ -5733,10 +5733,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Incremental File Synchronization with rsync (-avz) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Incremental File Synchronization with rsync (-avz) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Incremental File Synchronization with rsync (-avz)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Comparing two identical file cabinets and photocopying only the single page that changed since yesterday.",
     "explanationMarkdown": "### Incremental File Synchronization with rsync (-avz)\n\n`rsync -avz` synchronizes files across networks, transferring only modified byte chunks with compression and permission retention.\n\n```bash\nrsync -avz --delete src/ backup/\n```",
@@ -5775,10 +5775,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Module 9 Review: Automated Infrastructure Maintenance in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Module 9 Review: Automated Infrastructure Maintenance in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Module 9 Review",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A fully automated self-driving maintenance fleet keeping highway bridges, lights, and pavement in peak repair.",
     "explanationMarkdown": "### Module 9 Review: Automated Infrastructure Maintenance\n\nMastery over cron scheduling, systemd timers, curl health checks, SSH key authentication, and rsync synchronization.\n\n```bash\ncrontab -l\n```",
@@ -5817,10 +5817,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Structured Logging with logger & syslog in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Structured Logging with logger & syslog in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Structured Logging with logger & syslog",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Filing an official incident report into the central municipal police department archive.",
     "explanationMarkdown": "### Structured Logging with logger & syslog\n\n`logger` sends messages to the system logging daemon (syslog/journald), viewable via `journalctl`.\n\n```bash\nlogger -t DEPLOY \"Deployment v2.0 completed successfully\"\n```",
@@ -5859,10 +5859,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Creating Safe Temporary Files with mktemp in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Creating Safe Temporary Files with mktemp in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Creating Safe Temporary Files with mktemp",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Renting an anonymous hotel safe with a randomized electronic combination that resets upon checkout.",
     "explanationMarkdown": "### Creating Safe Temporary Files with mktemp\n\n`mktemp` creates unique, unguessable temporary files with restrictive `0600` permissions, stopping symlink attacks.\n\n```bash\nTMP_FILE=$(mktemp /tmp/backup.XXXXXX)\necho \"Temporary file: $TMP_FILE\"\n```",
@@ -5901,10 +5901,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The trap Command for Guaranteed Resource Cleanup in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master The trap Command for Guaranteed Resource Cleanup in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "The trap Command for Guaranteed Resource Cleanup",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An automatic sprinkler system that turns off the water and locks the front door whenever you leave the house.",
     "explanationMarkdown": "### The trap Command for Guaranteed Resource Cleanup\n\n`trap 'commands' EXIT` guarantees that temporary files and locks are cleaned up even if the script crashes or is canceled!\n\n```bash\ntrap 'rm -f \"$TMP_FILE\"; echo \"Cleaned up\"' EXIT INT TERM\n```",
@@ -5943,10 +5943,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Parsing CLI Options with getopts in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Parsing CLI Options with getopts in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Parsing CLI Options with getopts",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "An automobile dashboard with standardized knobs for temperature (-t) and volume (-v).",
     "explanationMarkdown": "### Parsing CLI Options with getopts\n\n`getopts` parses single-letter command-line flags and arguments cleanly in POSIX-compliant scripts.\n\n```bash\nwhile getopts \"p:h:\" opt; do\n  case $opt in\n    p) PORT=\"$OPTARG\" ;;\n    h) HOST=\"$OPTARG\" ;;\n  esac\ndone\n```",
@@ -5985,10 +5985,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Preventing Concurrent Execution with File Locks (flock) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Preventing Concurrent Execution with File Locks (flock) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Preventing Concurrent Execution with File Locks (flock)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A single physical restroom key hanging on the wall: only one person can use the restroom at a time.",
     "explanationMarkdown": "### Preventing Concurrent Execution with File Locks (flock)\n\n`flock` manages advisory file locks, ensuring cron jobs or backup scripts never run concurrently and corrupt data.\n\n```bash\nexec 200>/var/lock/backup.lock\nflock -n 200 || { echo \"Already running\"; exit 1; }\n```",
@@ -6027,10 +6027,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Creating a Production Systemd Service Unit in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Creating a Production Systemd Service Unit in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Creating a Production Systemd Service Unit",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Drafting the legal charter that turns an ordinary employee into an official municipal civil servant.",
     "explanationMarkdown": "### Creating a Production Systemd Service Unit\n\nSystemd service unit files define how background services boot, restart on crashes, and manage dependencies.\n\n```bash\ncat <<EOF > /etc/systemd/system/myapp.service\n[Unit]\nDescription=DevForge Application\n[Service]\nExecStart=/usr/bin/node /app/index.js\nRestart=always\n[Install]\nWantedBy=multi-user.target\nEOF\n```",
@@ -6069,10 +6069,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Managing Systemd Services (systemctl) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Managing Systemd Services (systemctl) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Managing Systemd Services (systemctl)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Flipping the master circuit breaker switch on the municipal power plant control board.",
     "explanationMarkdown": "### Managing Systemd Services (systemctl)\n\n`systemctl` starts, stops, reloads, and enables services to boot automatically on operating system startup.\n\n```bash\nsystemctl start myapp\nsystemctl enable myapp\nsystemctl status myapp\n```",
@@ -6111,10 +6111,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Inspecting System Logs with journalctl in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Inspecting System Logs with journalctl in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Inspecting System Logs with journalctl",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Reviewing the official chronological black box flight recorder logs for a specific engine turbine.",
     "explanationMarkdown": "### Inspecting System Logs with journalctl\n\n`journalctl -u <service> -f` streams unified structured systemd logs with timestamps and severity filtering.\n\n```bash\njournalctl -u myapp -f -n 50\n```",
@@ -6153,10 +6153,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master User & Group Administration (useradd, usermod) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master User & Group Administration (useradd, usermod) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "User & Group Administration (useradd, usermod)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Issuing a security service badge to an automated vacuum robot with zero access to executive elevators.",
     "explanationMarkdown": "### User & Group Administration (useradd, usermod)\n\nCreates locked system accounts (`-r -s /usr/sbin/nologin`) to run background services with minimal privilege.\n\n```bash\nuseradd -r -s /usr/sbin/nologin -d /var/empty myapp\n```",
@@ -6195,10 +6195,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Package Management across Distributions (apt vs dnf) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Package Management across Distributions (apt vs dnf) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Package Management across Distributions (apt vs dnf)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Ordering standardized replacement parts from the state hardware supply depot catalog.",
     "explanationMarkdown": "### Package Management across Distributions (apt vs dnf)\n\n`apt` manages packages on Debian/Ubuntu systems; `dnf`/`yum` manages packages on Fedora/RHEL/CentOS.\n\n```bash\nsudo apt-get update && sudo apt-get install -y curl\n```",
@@ -6237,10 +6237,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Firewall Configuration with UFW (Uncomplicated Firewall) in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Firewall Configuration with UFW (Uncomplicated Firewall) in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Firewall Configuration with UFW (Uncomplicated Firewall)",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A fortress moat with drawbridges: opening only Bridge 22 for messengers and Bridge 80 for public merchants.",
     "explanationMarkdown": "### Firewall Configuration with UFW (Uncomplicated Firewall)\n\nUFW simplifies iptables firewall management, allowing or denying ports, protocols, and IP subnets.\n\n```bash\nsudo ufw allow 22/tcp\nsudo ufw allow 80/tcp\nsudo ufw enable\n```",
@@ -6279,10 +6279,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Automated Database Backup Rotation Script in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Automated Database Backup Rotation Script in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Automated Database Backup Rotation Script",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A storage vault keeping 7 daily ledger copies and shredding older copies automatically.",
     "explanationMarkdown": "### Automated Database Backup Rotation Script\n\nAutomates database dumps, gzip compression, timestamping, and 7-day retention purging.\n\n```bash\nfind /backups -name \"*.sql.gz\" -mtime +7 -delete\n```",
@@ -6321,10 +6321,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master System Health Monitoring & Alert Script in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master System Health Monitoring & Alert Script in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "System Health Monitoring & Alert Script",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "A pressure valve whistle blowing an alarm whenever steam pressure inside a boiler exceeds safety limits.",
     "explanationMarkdown": "### System Health Monitoring & Alert Script\n\nA robust shell script polling disk, RAM, and CPU thresholds and dispatching webhook alerts on anomalies.\n\n```bash\nUSAGE=$(df / | awk 'NR==2 {print $5}' | tr -d '%')\nif [[ $USAGE -gt 90 ]]; then echo \"Alert: Disk full ($USAGE%)\"; fi\n```",
@@ -6363,10 +6363,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Kernel Performance Tuning with sysctl in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Kernel Performance Tuning with sysctl in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Kernel Performance Tuning with sysctl",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "Adjusting the fuel injector timing on a high-performance race engine for maximum acceleration.",
     "explanationMarkdown": "### Kernel Performance Tuning with sysctl\n\n`sysctl` inspects and configures runtime Linux kernel parameters (networking buffers, file limits, swappiness).\n\n```bash\nsysctl fs.file-max\n```",
@@ -6405,10 +6405,10 @@ export const BASH_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Linux & Bash Masterclass Capstone: Enterprise Server Hardening in Linux Terminal & Shell Scripting (150 Topics).",
+    "description": "Master Linux & Bash Masterclass Capstone: Enterprise Server Hardening in Linux Terminal & Shell Scripting (153 Topics).",
     "concepts": [
       "Linux & Bash Masterclass Capstone",
-      "Linux Terminal & Shell Scripting (150 Topics)"
+      "Linux Terminal & Shell Scripting (153 Topics)"
     ],
     "analogy": "The triumphant commissioning of a secure, automated, 24/7 enterprise Linux cloud server.",
     "explanationMarkdown": "### Linux & Bash Masterclass Capstone: Enterprise Server Hardening\n\nA complete mastery of the Linux terminal: navigation, permissions, text stream pipelines, automation, systemd, and security.\n\n```bash\nuname -a && uptime\n```",

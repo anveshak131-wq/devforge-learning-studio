@@ -12,6 +12,7 @@ import {
   Share2
 } from 'lucide-react';
 import { CandidateTranscript } from '../../types/quiz';
+import { getDisplayHost } from '../../config/site';
 
 interface CandidateTranscriptModalProps {
   isOpen: boolean;
@@ -240,7 +241,7 @@ export const CandidateTranscriptModal: React.FC<CandidateTranscriptModalProps> =
                 rel="noopener noreferrer"
                 className="font-mono text-xs text-indigo-400 hover:text-indigo-300 flex items-center space-x-1 justify-center sm:justify-end print:text-indigo-800"
               >
-                <span>devforge-65f.pages.dev/verify</span>
+                <span>{getDisplayHost()}/verify</span>
                 <ExternalLink className="w-3 h-3 print:hidden" />
               </a>
             </div>

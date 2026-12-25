@@ -7,31 +7,64 @@ import { AuthService } from './services/authService';
 import { PaymentService } from './services/paymentService';
 import { Navbar } from './components/layout/Navbar';
 import { DashboardView } from './components/views/DashboardView';
-import { TracksCatalogView } from './components/views/TracksCatalogView';
-import { CourseDetailView } from './components/views/CourseDetailView';
-import { ProjectsCatalogView } from './components/views/ProjectsCatalogView';
-import { LessonWorkspace } from './components/learning/LessonWorkspace';
-import { ProjectWorkspace } from './components/learning/ProjectWorkspace';
-import { PlaygroundWorkspace } from './components/playground/PlaygroundWorkspace';
+import { NotFoundView } from './components/views/NotFoundView';
 import { QuickCheatSheetModal } from './components/views/QuickCheatSheetModal';
 import { PlacementQuizModal } from './components/views/PlacementQuizModal';
 import { FlashcardsModal } from './components/views/FlashcardsModal';
-import { RoadmapSkillTreeView } from './components/views/RoadmapSkillTreeView';
-import { CertificatesVaultView } from './components/views/CertificatesVaultView';
-import { BugHunterView } from './components/views/BugHunterView';
-import { DailySprintView } from './components/views/DailySprintView';
-import { SystemDesignSimulatorView } from './components/views/SystemDesignSimulatorView';
-import { StudyCenterView } from './components/views/StudyCenterView';
 import { AuthModal } from './components/auth/AuthModal';
 import { CertificateModal } from './components/certificate/CertificateModal';
-import { CertificateVerifyView } from './components/certificate/CertificateVerifyView';
 import { PaymentReceiptModal } from './components/modals/PaymentReceiptModal';
 import { DecoyNotFoundView } from './components/views/DecoyNotFoundView';
-import { LegalView, LegalTab } from './components/legal/LegalView';
-import { LeaderboardView } from './components/leaderboard/LeaderboardView';
+import type { LegalTab } from './components/legal/LegalView';
 import { PaymentReceipt } from './types/auth';
+import { applySeoForRoute, buildRouteSeo, initAnalyticsAndVerification } from './config/site';
 
-// Dynamic code-splitting: Admin chunks are NEVER downloaded by public students
+// Route-level code splitting: heavy views and Monaco editor are loaded on demand
+const TracksCatalogView = React.lazy(() =>
+  import('./components/views/TracksCatalogView').then(m => ({ default: m.TracksCatalogView }))
+);
+const CourseDetailView = React.lazy(() =>
+  import('./components/views/CourseDetailView').then(m => ({ default: m.CourseDetailView }))
+);
+const ProjectsCatalogView = React.lazy(() =>
+  import('./components/views/ProjectsCatalogView').then(m => ({ default: m.ProjectsCatalogView }))
+);
+const LessonWorkspace = React.lazy(() =>
+  import('./components/learning/LessonWorkspace').then(m => ({ default: m.LessonWorkspace }))
+);
+const ProjectWorkspace = React.lazy(() =>
+  import('./components/learning/ProjectWorkspace').then(m => ({ default: m.ProjectWorkspace }))
+);
+const PlaygroundWorkspace = React.lazy(() =>
+  import('./components/playground/PlaygroundWorkspace').then(m => ({ default: m.PlaygroundWorkspace }))
+);
+const RoadmapSkillTreeView = React.lazy(() =>
+  import('./components/views/RoadmapSkillTreeView').then(m => ({ default: m.RoadmapSkillTreeView }))
+);
+const CertificatesVaultView = React.lazy(() =>
+  import('./components/views/CertificatesVaultView').then(m => ({ default: m.CertificatesVaultView }))
+);
+const BugHunterView = React.lazy(() =>
+  import('./components/views/BugHunterView').then(m => ({ default: m.BugHunterView }))
+);
+const DailySprintView = React.lazy(() =>
+  import('./components/views/DailySprintView').then(m => ({ default: m.DailySprintView }))
+);
+const SystemDesignSimulatorView = React.lazy(() =>
+  import('./components/views/SystemDesignSimulatorView').then(m => ({ default: m.SystemDesignSimulatorView }))
+);
+const StudyCenterView = React.lazy(() =>
+  import('./components/views/StudyCenterView').then(m => ({ default: m.StudyCenterView }))
+);
+const CertificateVerifyView = React.lazy(() =>
+  import('./components/certificate/CertificateVerifyView').then(m => ({ default: m.CertificateVerifyView }))
+);
+const LegalView = React.lazy(() =>
+  import('./components/legal/LegalView').then(m => ({ default: m.LegalView }))
+);
+const LeaderboardView = React.lazy(() =>
+  import('./components/leaderboard/LeaderboardView').then(m => ({ default: m.LeaderboardView }))
+);
 const AdminPortalView = React.lazy(() =>
   import('./components/admin/AdminPortalView').then(m => ({ default: m.AdminPortalView }))
 );
@@ -41,7 +74,7 @@ import { ALL_PROJECTS, getProjectBySlug } from './data/projects';
 
 function parseRouteFromLocation(): { view: string; payload?: any } {
   let path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-  if (!path && window.location.hash) {
+  if (!path && window.location.hash && !window.location.hash.startsWith('#lang=')) {
     path = window.location.hash.replace(/^#\/?/, '').replace(/^\/+|\/+$/g, '');
   }
   const segments = path.split('/').filter(Boolean);
@@ -94,12 +127,13 @@ function parseRouteFromLocation(): { view: string; payload?: any } {
     const receiptId = segments[1] || new URLSearchParams(window.location.search).get('id') || new URLSearchParams(window.location.search).get('number') || '';
     return { view: 'receipt', payload: { receiptId } };
   }
+  if (['about', 'about-us'].includes(segments[0])) return { view: 'about' };
   if (['terms', 'terms-and-conditions'].includes(segments[0])) return { view: 'terms' };
   if (['privacy', 'privacy-policy'].includes(segments[0])) return { view: 'privacy' };
   if (['refund', 'refund-policy', 'cancellation'].includes(segments[0])) return { view: 'refund' };
   if (['contact', 'contact-us'].includes(segments[0])) return { view: 'contact' };
 
-  return { view: 'dashboard' };
+  return { view: 'not_found' };
 }
 
 export function App() {
@@ -241,8 +275,8 @@ export function App() {
     }
 
     let nextPath = '/';
-    if (view === 'dashboard') nextPath = '/dashboard';
-    else if (view === 'tracks') nextPath = '/tracks';
+    if (view === 'dashboard') nextPath = '/';
+    else if (view === 'tracks') nextPath = '/courses';
     else if (view === 'course-detail' && payload?.trackSlug) nextPath = `/courses/${payload.trackSlug}`;
     else if (view === 'lesson') {
       if (payload?.trackSlug && payload?.lessonId) {
@@ -264,6 +298,8 @@ export function App() {
     else if (view === 'bughunter') nextPath = '/bughunter';
     else if (view === 'system-design') nextPath = '/system-design';
     else if (view === 'study') nextPath = '/study';
+    else if (view === 'leaderboard') nextPath = '/leaderboard';
+    else if (view === 'about') nextPath = '/about';
     else if (view === 'terms') nextPath = '/terms';
     else if (view === 'privacy') nextPath = '/privacy';
     else if (view === 'refund') nextPath = '/refund';
@@ -272,15 +308,15 @@ export function App() {
     else if (view === 'verify') nextPath = '/verify';
     else if (view === 'admin') nextPath = window.location.pathname;
 
-    if (pushHistory && view !== 'admin' && view !== 'decoy_404') {
+    if (pushHistory && view !== 'admin' && view !== 'decoy_404' && view !== 'not_found') {
       try {
         if (window.location.pathname !== nextPath) {
-          window.history.pushState(null, '', nextPath);
+          window.history.pushState(null, '', nextPath + (view === 'playground' && window.location.hash ? window.location.hash : ''));
         }
       } catch {}
     }
 
-    if (window.location.hash) {
+    if (window.location.hash && view !== 'playground') {
       try {
         window.history.replaceState(null, '', nextPath);
       } catch {}
@@ -366,11 +402,14 @@ export function App() {
   const handleLogout = () => {
     AuthService.logout();
     setCurrentUser(null);
+    const cleanStats = ProgressStorage.resetProgress();
+    setUserStats(cleanStats);
   };
 
   // Determine active lesson / track
   let activeTrack = allTracks[0];
   let activeLesson = allTracks[0]?.lessons[0];
+  let missingRouteEntity = false;
 
   if ((currentView === 'lesson' || currentView === 'course-detail') && viewPayload) {
     if (viewPayload.trackSlug) {
@@ -378,6 +417,8 @@ export function App() {
       if (track) {
         activeTrack = track;
         activeLesson = track.lessons[0];
+      } else {
+        missingRouteEntity = true;
       }
     }
 
@@ -386,13 +427,15 @@ export function App() {
       if (match) {
         activeTrack = match.track;
         activeLesson = match.lesson;
-      } else if (activeTrack) {
+        missingRouteEntity = false;
+      } else if (activeTrack && !missingRouteEntity) {
         const num = parseInt(viewPayload.lessonId, 10);
         if (!isNaN(num) && num >= 1 && num <= activeTrack.lessons.length) {
           activeLesson = activeTrack.lessons[num - 1];
         } else {
           const found = activeTrack.lessons.find(l => l.slug === viewPayload.lessonId || l.id.endsWith(viewPayload.lessonId));
           if (found) activeLesson = found;
+          else missingRouteEntity = true;
         }
       }
     }
@@ -404,8 +447,30 @@ export function App() {
     const proj = getProjectBySlug(viewPayload.projectId);
     if (proj) {
       activeProject = proj;
+    } else {
+      missingRouteEntity = true;
     }
   }
+
+  const effectiveView = missingRouteEntity ? 'not_found' : currentView;
+  const totalLessonCount = allTracks.reduce((sum, t) => sum + t.lessons.length, 0);
+
+  useEffect(() => {
+    initAnalyticsAndVerification();
+  }, []);
+
+  useEffect(() => {
+    const seo = buildRouteSeo({
+      view: effectiveView,
+      track: effectiveView === 'course-detail' || effectiveView === 'lesson' ? activeTrack : null,
+      project: effectiveView === 'project-milestone' ? activeProject : null,
+      lessonTitle: effectiveView === 'lesson' ? activeLesson?.title : undefined,
+      trackCount: allTracks.length,
+      totalLessonCount,
+      projectCount: ALL_PROJECTS.length,
+    });
+    applySeoForRoute(seo);
+  }, [effectiveView, activeTrack?.id, activeLesson?.id, activeProject?.id, allTracks.length, totalLessonCount]);
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
@@ -425,17 +490,26 @@ export function App() {
       />
 
       {/* Main View Router */}
-      <main className="flex-1 overflow-hidden">
-        {currentView === 'dashboard' && (
+      <main className="flex-1 min-w-0">
+        {effectiveView === 'dashboard' && (
           <DashboardView
             userStats={userStats}
+            currentUser={currentUser}
             onNavigate={handleNavigate}
             onOpenPlacementQuiz={() => setIsPlacementQuizOpen(true)}
             onOpenFlashcards={() => setIsFlashcardsOpen(true)}
           />
         )}
 
-        {currentView === 'roadmap' && (
+        <React.Suspense
+          fallback={
+            <div className="min-h-[calc(100vh-3.5rem)] flex flex-col items-center justify-center bg-slate-950 p-6 space-y-3">
+              <div className="w-8 h-8 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin" />
+              <p className="text-xs font-mono text-slate-400">Loading DevForge workspace...</p>
+            </div>
+          }
+        >
+        {effectiveView === 'roadmap' && (
           <RoadmapSkillTreeView
             userStats={userStats}
             onSelectLesson={(trackSlug, lessonId) => {
@@ -445,7 +519,7 @@ export function App() {
           />
         )}
 
-        {currentView === 'tracks' && (
+        {effectiveView === 'tracks' && (
           <TracksCatalogView
             userStats={userStats}
             onSelectLesson={(trackSlug, lessonId) => {
@@ -458,7 +532,7 @@ export function App() {
           />
         )}
 
-        {currentView === 'course-detail' && (
+        {effectiveView === 'course-detail' && (
           <CourseDetailView
             track={activeTrack}
             userStats={userStats}
@@ -485,7 +559,7 @@ export function App() {
           />
         )}
 
-        {currentView === 'lesson' && (
+        {effectiveView === 'lesson' && (
           <LessonWorkspace
             track={activeTrack}
             lesson={activeLesson}
@@ -507,7 +581,7 @@ export function App() {
           />
         )}
 
-        {currentView === 'projects' && (
+        {effectiveView === 'projects' && (
           <ProjectsCatalogView
             userStats={userStats}
             currentUser={currentUser}
@@ -521,7 +595,7 @@ export function App() {
           />
         )}
 
-        {currentView === 'project-milestone' && (
+        {effectiveView === 'project-milestone' && (
           <ProjectWorkspace
             project={activeProject}
             currentUser={currentUser}
@@ -535,7 +609,7 @@ export function App() {
           />
         )}
 
-        {currentView === 'vault' && (
+        {effectiveView === 'vault' && (
           <CertificatesVaultView
             currentUser={currentUser}
             userStats={userStats}
@@ -560,7 +634,7 @@ export function App() {
         )}
 
         {/* Public Certificate Verification Page */}
-        {currentView === 'verify' && (
+        {effectiveView === 'verify' && (
           <CertificateVerifyView
             credentialId={viewPayload?.credentialId || ''}
             onBackHome={() => handleNavigate('dashboard')}
@@ -569,12 +643,12 @@ export function App() {
           />
         )}
 
-        {currentView === 'playground' && (
+        {effectiveView === 'playground' && (
           <PlaygroundWorkspace />
         )}
 
         {/* Bug Hunter & Real-World PR Debugging Arena */}
-        {currentView === 'bughunter' && (
+        {effectiveView === 'bughunter' && (
           <BugHunterView
             userStats={userStats}
             onStatsUpdate={handleStatsUpdate}
@@ -583,7 +657,7 @@ export function App() {
         )}
 
         {/* Daily Code Sprint & Habit Streaks */}
-        {currentView === 'daily' && (
+        {effectiveView === 'daily' && (
           <DailySprintView
             userStats={userStats}
             onStatsUpdate={handleStatsUpdate}
@@ -592,7 +666,7 @@ export function App() {
         )}
 
         {/* Interactive Distributed System Design & Architecture Simulator */}
-        {currentView === 'system-design' && (
+        {effectiveView === 'system-design' && (
           <SystemDesignSimulatorView
             userStats={userStats}
             onStatsUpdate={handleStatsUpdate}
@@ -601,7 +675,7 @@ export function App() {
         )}
 
         {/* Developer Study Center (Interactive Cheat Sheets & Spaced Repetition) */}
-        {currentView === 'study' && (
+        {effectiveView === 'study' && (
           <StudyCenterView
             userStats={userStats}
             onStatsUpdate={handleStatsUpdate}
@@ -617,55 +691,56 @@ export function App() {
         )}
 
         {/* Global Developer Rankings & XP Leaderboard */}
-        {currentView === 'leaderboard' && (
-          <LeaderboardView onNavigate={handleNavigate} />
+        {effectiveView === 'leaderboard' && (
+          <LeaderboardView userStats={userStats} onNavigate={handleNavigate} />
         )}
 
-        {/* Compliance Legal & Policy Pages (Terms, Privacy, Refund, Contact) */}
-        {['terms', 'privacy', 'refund', 'contact'].includes(currentView) && (
+        {/* Compliance Legal & Policy Pages (About, Terms, Privacy, Refund, Contact) */}
+        {['about', 'terms', 'privacy', 'refund', 'contact'].includes(effectiveView) && (
           <LegalView
-            initialTab={currentView as LegalTab}
+            initialTab={effectiveView as LegalTab}
             onBack={() => handleNavigate('dashboard')}
             onNavigateTab={(tab) => handleNavigate(tab)}
           />
         )}
 
+        {/* Friendly 404 Page */}
+        {effectiveView === 'not_found' && (
+          <NotFoundView
+            onNavigateHome={() => handleNavigate('dashboard')}
+            onNavigateCourses={() => handleNavigate('tracks')}
+          />
+        )}
+
         {/* Decoy 404 Honeypot Trap for intruders trying #admin, /admin, etc. */}
-        {currentView === 'decoy_404' && (
+        {effectiveView === 'decoy_404' && (
           <DecoyNotFoundView onBackHome={() => handleNavigate('dashboard')} />
         )}
 
         {/* Protected Super Administrator Portal (Strict Google Whitelist Only) */}
-        {currentView === 'admin' && (
+        {effectiveView === 'admin' && (
           !currentUser || !AuthService.isAuthorizedAdmin(currentUser) ? (
             <DecoyNotFoundView onBackHome={() => handleNavigate('dashboard')} />
           ) : (
-            <React.Suspense
-              fallback={
-                <div className="min-h-[calc(100vh-3.5rem)] flex items-center justify-center bg-slate-950 text-slate-400 text-xs font-mono">
-                  Initializing Secure Admin Environment...
-                </div>
-              }
-            >
-              <AdminPortalView
-                onNavigateLesson={(trackSlug, lessonId) => {
-                  handleNavigate('lesson', { trackSlug, lessonId });
-                }}
-                onCloseAdmin={() => {
-                  AdminSecurityService.destroySession();
-                  handleNavigate('dashboard');
-                }}
-                targetLessonId={viewPayload?.lessonId}
-                targetTrackSlug={viewPayload?.trackSlug}
-              />
-            </React.Suspense>
+            <AdminPortalView
+              onNavigateLesson={(trackSlug, lessonId) => {
+                handleNavigate('lesson', { trackSlug, lessonId });
+              }}
+              onCloseAdmin={() => {
+                AdminSecurityService.destroySession();
+                handleNavigate('dashboard');
+              }}
+              targetLessonId={viewPayload?.lessonId}
+              targetTrackSlug={viewPayload?.trackSlug}
+            />
           )
         )}
+        </React.Suspense>
       </main>
 
       {/* Platform Footer */}
-      {currentView !== 'admin' && currentView !== 'lesson' && currentView !== 'decoy_404' && (
-        <footer className="py-4 px-6 border-t border-slate-900 bg-slate-950 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-mono select-none print:hidden">
+      {effectiveView !== 'admin' && effectiveView !== 'lesson' && effectiveView !== 'decoy_404' && (
+        <footer className="py-4 px-4 sm:px-6 border-t border-slate-900 bg-slate-950 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-mono select-none print:hidden">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span>© 2026 DevForge Learning Studio. All rights reserved.</span>
             <span className="text-slate-700 hidden sm:inline">•</span>
@@ -673,30 +748,41 @@ export function App() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-sans">
-            <button
-              onClick={() => handleNavigate('terms')}
-              className="text-slate-400 hover:text-indigo-300 transition"
+            <a
+              href="/about"
+              onClick={(e) => { e.preventDefault(); handleNavigate('about'); }}
+              className="text-slate-400 hover:text-indigo-300 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            >
+              About
+            </a>
+            <a
+              href="/terms"
+              onClick={(e) => { e.preventDefault(); handleNavigate('terms'); }}
+              className="text-slate-400 hover:text-indigo-300 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
             >
               Terms
-            </button>
-            <button
-              onClick={() => handleNavigate('privacy')}
-              className="text-slate-400 hover:text-indigo-300 transition"
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => { e.preventDefault(); handleNavigate('privacy'); }}
+              className="text-slate-400 hover:text-indigo-300 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
             >
               Privacy Policy
-            </button>
-            <button
-              onClick={() => handleNavigate('refund')}
-              className="text-slate-400 hover:text-indigo-300 transition"
+            </a>
+            <a
+              href="/refund"
+              onClick={(e) => { e.preventDefault(); handleNavigate('refund'); }}
+              className="text-slate-400 hover:text-indigo-300 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
             >
               Refund Policy
-            </button>
-            <button
-              onClick={() => handleNavigate('contact')}
-              className="text-slate-400 hover:text-indigo-300 transition"
+            </a>
+            <a
+              href="/contact"
+              onClick={(e) => { e.preventDefault(); handleNavigate('contact'); }}
+              className="text-slate-400 hover:text-indigo-300 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
             >
               Contact Us
-            </button>
+            </a>
           </div>
         </footer>
       )}

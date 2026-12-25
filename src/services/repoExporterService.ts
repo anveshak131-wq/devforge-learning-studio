@@ -1,5 +1,6 @@
 import JSZip from 'jszip';
 import { GuidedProject } from '../types';
+import { getSiteUrl } from '../config/site';
 
 export class RepoExporterService {
   /**
@@ -130,12 +131,13 @@ ${allTests.map(t => `- [x] ${t.description}`).join('\n')}
   static generateReadmeMarkdown(project: GuidedProject): string {
     const langBadge = encodeURIComponent(project.language.toUpperCase());
     const totalMilestones = project.milestones.length;
+    const siteUrl = getSiteUrl();
 
     return `# ${project.title}
 
-[![Verified by DevForge](https://img.shields.io/badge/Verified%20By-DevForge%20Learning%20Studio-4f46e5?style=for-the-badge&logo=shield)](https://devforge-65f.pages.dev)
-[![Language](https://img.shields.io/badge/Language-${langBadge}-blue?style=for-the-badge)](https://devforge-65f.pages.dev/projects)
-[![Milestones](https://img.shields.io/badge/Milestones-${totalMilestones}%2F${totalMilestones}%20Complete-emerald?style=for-the-badge)](https://devforge-65f.pages.dev/projects)
+[![Verified by DevForge](https://img.shields.io/badge/Verified%20By-DevForge%20Learning%20Studio-4f46e5?style=for-the-badge&logo=shield)](${siteUrl})
+[![Language](https://img.shields.io/badge/Language-${langBadge}-blue?style=for-the-badge)](${siteUrl}/projects)
+[![Milestones](https://img.shields.io/badge/Milestones-${totalMilestones}%2F${totalMilestones}%20Complete-emerald?style=for-the-badge)](${siteUrl}/projects)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 > **${project.tagline}**
@@ -203,7 +205,7 @@ ${project.language === 'python' ? 'python3 -m unittest tests/test_main.py' : pro
 ## 📄 License
 This repository is open-sourced under the **MIT License**.
 
-Built and verified with 💙 on [DevForge Learning Studio](https://devforge-65f.pages.dev).
+Built and verified with 💙 on [DevForge Learning Studio](${siteUrl}).
 `;
   }
 

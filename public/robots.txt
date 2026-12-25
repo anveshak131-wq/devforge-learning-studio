@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /receipt
+Disallow: /verify
+
+Sitemap: https://devforge.academy/sitemap.xml

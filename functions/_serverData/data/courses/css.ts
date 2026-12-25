@@ -2,7 +2,7 @@ import { Track } from '../../types';
 
 export const CSS_TRACK: Track = {
   id: "css",
-  title: "CSS3: Modern Layouts, Flexbox & Grid (150 Topics)",
+  title: "CSS3: Modern Layouts, Flexbox & Grid (160 Topics)",
   slug: "css",
   language: "css",
   icon: "Palette",
@@ -21,7 +21,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master CSS Ruleset Anatomy: Selectors, Properties, Values in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master CSS Ruleset Anatomy: Selectors, Properties, Values in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "CSS Ruleset Anatomy",
       "CSS3"
@@ -63,7 +63,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Element / Type Selectors in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Element / Type Selectors in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Element / Type Selectors",
       "CSS3"
@@ -105,7 +105,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Class Selectors (.class-name) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Class Selectors (.class-name) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Class Selectors (.class-name)",
       "CSS3"
@@ -147,7 +147,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master ID Selectors (#unique-id) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master ID Selectors (#unique-id) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "ID Selectors (#unique-id)",
       "CSS3"
@@ -189,7 +189,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Grouping Selectors with Commas in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Grouping Selectors with Commas in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Grouping Selectors with Commas",
       "CSS3"
@@ -231,7 +231,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The Universal Selector (*) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The Universal Selector (*) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The Universal Selector (*)",
       "CSS3"
@@ -273,7 +273,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Descendant Combinator (space) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Descendant Combinator (space) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Descendant Combinator (space)",
       "CSS3"
@@ -315,7 +315,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Child Combinator (>) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Child Combinator (>) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Child Combinator (>)",
       "CSS3"
@@ -357,7 +357,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Adjacent Sibling Combinator (+) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Adjacent Sibling Combinator (+) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Adjacent Sibling Combinator (+)",
       "CSS3"
@@ -399,7 +399,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master General Sibling Combinator (~) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master General Sibling Combinator (~) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "General Sibling Combinator (~)",
       "CSS3"
@@ -441,7 +441,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Attribute Selectors: [attr] and [attr=val] in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Attribute Selectors: [attr] and [attr=val] in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Attribute Selectors",
       "CSS3"
@@ -483,7 +483,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Substring Attribute Matching: [attr^=] and [attr*=] in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Substring Attribute Matching: [attr^=] and [attr*=] in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Substring Attribute Matching",
       "CSS3"
@@ -525,7 +525,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Specificity Hierarchy: Inline > ID > Class > Tag in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Specificity Hierarchy: Inline > ID > Class > Tag in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Specificity Hierarchy",
       "CSS3"
@@ -567,7 +567,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The !important Escape Hatch (And Its Perils) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The !important Escape Hatch (And Its Perils) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The !important Escape Hatch (And Its Perils)",
       "CSS3"
@@ -609,7 +609,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Cascading Order and Source Order in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Cascading Order and Source Order in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Cascading Order and Source Order",
       "CSS3"
@@ -651,7 +651,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The CSS Box Model: Content, Padding, Border, Margin in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The CSS Box Model: Content, Padding, Border, Margin in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The CSS Box Model",
       "CSS3"
@@ -693,7 +693,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master box-sizing: border-box vs content-box in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master box-sizing: border-box vs content-box in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "box-sizing",
       "CSS3"
@@ -735,7 +735,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Width, Max-Width, and Min-Width in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Width, Max-Width, and Min-Width in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Width, Max-Width, and Min-Width",
       "CSS3"
@@ -777,7 +777,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Padding Shorthand Syntax (1, 2, 3, 4 values) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Padding Shorthand Syntax (1, 2, 3, 4 values) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Padding Shorthand Syntax (1, 2, 3, 4 values)",
       "CSS3"
@@ -819,7 +819,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Margin Shorthand & Margin Auto Centering in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Margin Shorthand & Margin Auto Centering in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Margin Shorthand & Margin Auto Centering",
       "CSS3"
@@ -861,7 +861,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Margin Collapsing Phenomenon in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Margin Collapsing Phenomenon in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Margin Collapsing Phenomenon",
       "CSS3"
@@ -903,7 +903,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Borders: Width, Style, and Color in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Borders: Width, Style, and Color in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Borders",
       "CSS3"
@@ -945,7 +945,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Border Radius and Rounded Avatars in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Border Radius and Rounded Avatars in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Border Radius and Rounded Avatars",
       "CSS3"
@@ -987,7 +987,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Box Shadows: X, Y, Blur, Spread, Color in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Box Shadows: X, Y, Blur, Spread, Color in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Box Shadows",
       "CSS3"
@@ -1029,7 +1029,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Aspect Ratio Property (aspect-ratio: 16 / 9) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Aspect Ratio Property (aspect-ratio: 16 / 9) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Aspect Ratio Property (aspect-ratio",
       "CSS3"
@@ -1071,7 +1071,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Overflow Control: visible, hidden, scroll, auto in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Overflow Control: visible, hidden, scroll, auto in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Overflow Control",
       "CSS3"
@@ -1113,7 +1113,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Outline vs Border and Focus Rings in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Outline vs Border and Focus Rings in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Outline vs Border and Focus Rings",
       "CSS3"
@@ -1155,7 +1155,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Height vs Min-Height Gotchas (vh units) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Height vs Min-Height Gotchas (vh units) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Height vs Min-Height Gotchas (vh units)",
       "CSS3"
@@ -1197,7 +1197,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Modern Viewport Units: svh, lvh, and dvh in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Modern Viewport Units: svh, lvh, and dvh in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Modern Viewport Units",
       "CSS3"
@@ -1239,7 +1239,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Content Clipping with clip-path in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Content Clipping with clip-path in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Content Clipping with clip-path",
       "CSS3"
@@ -1281,7 +1281,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Color Formats: HEX, RGB, RGBA in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Color Formats: HEX, RGB, RGBA in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Color Formats",
       "CSS3"
@@ -1323,7 +1323,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master HSL and HSLA Color Models in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master HSL and HSLA Color Models in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "HSL and HSLA Color Models",
       "CSS3"
@@ -1365,7 +1365,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Modern OKLCH Color Space in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Modern OKLCH Color Space in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Modern OKLCH Color Space",
       "CSS3"
@@ -1407,7 +1407,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Font Families and System Font Stacks in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Font Families and System Font Stacks in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Font Families and System Font Stacks",
       "CSS3"
@@ -1449,7 +1449,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master CSS Font Units: px vs em vs rem in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master CSS Font Units: px vs em vs rem in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "CSS Font Units",
       "CSS3"
@@ -1491,7 +1491,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Line Heights and Vertical Rhythm in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Line Heights and Vertical Rhythm in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Line Heights and Vertical Rhythm",
       "CSS3"
@@ -1533,7 +1533,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Letter Spacing (tracking) and Word Spacing in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Letter Spacing (tracking) and Word Spacing in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Letter Spacing (tracking) and Word Spacing",
       "CSS3"
@@ -1575,7 +1575,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Text Alignment and Justification in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Text Alignment and Justification in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Text Alignment and Justification",
       "CSS3"
@@ -1617,7 +1617,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Text Decoration and Custom Underlines in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Text Decoration and Custom Underlines in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Text Decoration and Custom Underlines",
       "CSS3"
@@ -1659,7 +1659,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Word Wrap and Truncation with Text-Overflow Ellipsis in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Word Wrap and Truncation with Text-Overflow Ellipsis in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Word Wrap and Truncation with Text-Overflow Ellipsis",
       "CSS3"
@@ -1701,7 +1701,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Web Fonts with @font-face in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Web Fonts with @font-face in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Web Fonts with @font-face",
       "CSS3"
@@ -1743,7 +1743,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Font Display Swap for Core Web Vitals in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Font Display Swap for Core Web Vitals in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Font Display Swap for Core Web Vitals",
       "CSS3"
@@ -1785,7 +1785,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Text Shadows: X, Y, Blur, Color in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Text Shadows: X, Y, Blur, Color in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Text Shadows",
       "CSS3"
@@ -1827,7 +1827,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master User Selection Prevention with user-select in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master User Selection Prevention with user-select in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "User Selection Prevention with user-select",
       "CSS3"
@@ -1869,7 +1869,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Form Accent Colors with accent-color in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Form Accent Colors with accent-color in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Form Accent Colors with accent-color",
       "CSS3"
@@ -1911,7 +1911,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Display Modes: block vs inline vs inline-block in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Display Modes: block vs inline vs inline-block in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Display Modes",
       "CSS3"
@@ -1953,7 +1953,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Hiding Elements: display: none vs visibility: hidden in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Hiding Elements: display: none vs visibility: hidden in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Hiding Elements",
       "CSS3"
@@ -1995,7 +1995,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Position Static: The Default Normal Document Flow in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Position Static: The Default Normal Document Flow in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Position Static",
       "CSS3"
@@ -2037,7 +2037,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Position Relative: Nudging Without Flow Disruption in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Position Relative: Nudging Without Flow Disruption in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Position Relative",
       "CSS3"
@@ -2079,7 +2079,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Position Absolute: Breaking Free from the Page Flow in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Position Absolute: Breaking Free from the Page Flow in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Position Absolute",
       "CSS3"
@@ -2121,7 +2121,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Position Fixed: Anchoring to the Viewport in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Position Fixed: Anchoring to the Viewport in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Position Fixed",
       "CSS3"
@@ -2163,7 +2163,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Position Sticky: The Scroll Hybrid in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Position Sticky: The Scroll Hybrid in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Position Sticky",
       "CSS3"
@@ -2205,7 +2205,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Z-Index and Stacking Contexts in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Z-Index and Stacking Contexts in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Z-Index and Stacking Contexts",
       "CSS3"
@@ -2247,7 +2247,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Centering with Absolute Positioning and Transforms in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Centering with Absolute Positioning and Transforms in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Centering with Absolute Positioning and Transforms",
       "CSS3"
@@ -2289,7 +2289,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Inset Shorthand (top, right, bottom, left) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The Inset Shorthand (top, right, bottom, left) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The Inset Shorthand (top, right, bottom, left)",
       "CSS3"
@@ -2331,7 +2331,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Float and Clearfix (Legacy Architecture) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Float and Clearfix (Legacy Architecture) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Float and Clearfix (Legacy Architecture)",
       "CSS3"
@@ -2373,7 +2373,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Vertical Alignment of Inline Elements in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Vertical Alignment of Inline Elements in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Vertical Alignment of Inline Elements",
       "CSS3"
@@ -2415,7 +2415,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Isolation and Stacking Context Reset (isolation: isolate) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Isolation and Stacking Context Reset (isolation: isolate) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Isolation and Stacking Context Reset (isolation",
       "CSS3"
@@ -2457,7 +2457,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Pointer Events Control (pointer-events: none) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Pointer Events Control (pointer-events: none) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Pointer Events Control (pointer-events",
       "CSS3"
@@ -2499,7 +2499,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Backdrop Filters and Frosted Glass (Glassmorphism) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Backdrop Filters and Frosted Glass (Glassmorphism) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Backdrop Filters and Frosted Glass (Glassmorphism)",
       "CSS3"
@@ -2541,7 +2541,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Flex Container: display: flex in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The Flex Container: display: flex in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The Flex Container",
       "CSS3"
@@ -2583,7 +2583,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Flex Direction: row vs column in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Flex Direction: row vs column in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Flex Direction",
       "CSS3"
@@ -2625,7 +2625,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Main Axis Alignment: justify-content in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Main Axis Alignment: justify-content in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Main Axis Alignment",
       "CSS3"
@@ -2667,7 +2667,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Cross Axis Alignment: align-items in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Cross Axis Alignment: align-items in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Cross Axis Alignment",
       "CSS3"
@@ -2709,7 +2709,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Flex Wrapping: flex-wrap: wrap in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Flex Wrapping: flex-wrap: wrap in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Flex Wrapping",
       "CSS3"
@@ -2751,7 +2751,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Spacing Items with the gap Property in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Spacing Items with the gap Property in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Spacing Items with the gap Property",
       "CSS3"
@@ -2793,7 +2793,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Row Gap and Column Gap in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Row Gap and Column Gap in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Row Gap and Column Gap",
       "CSS3"
@@ -2835,7 +2835,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Growing Flex Items: flex-grow in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Growing Flex Items: flex-grow in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Growing Flex Items",
       "CSS3"
@@ -2877,7 +2877,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Shrinking Flex Items: flex-shrink in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Shrinking Flex Items: flex-shrink in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Shrinking Flex Items",
       "CSS3"
@@ -2919,7 +2919,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Initial Flex Item Basis: flex-basis in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Initial Flex Item Basis: flex-basis in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Initial Flex Item Basis",
       "CSS3"
@@ -2961,7 +2961,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Flex Shorthand: flex: 1 1 auto in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The Flex Shorthand: flex: 1 1 auto in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The Flex Shorthand",
       "CSS3"
@@ -3003,7 +3003,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Individual Cross Axis Override: align-self in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Individual Cross Axis Override: align-self in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Individual Cross Axis Override",
       "CSS3"
@@ -3045,7 +3045,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Reordering Flex Items with order in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Reordering Flex Items with order in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Reordering Flex Items with order",
       "CSS3"
@@ -3087,7 +3087,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Auto Margins in Flexbox (The Secret Weapon) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Auto Margins in Flexbox (The Secret Weapon) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Auto Margins in Flexbox (The Secret Weapon)",
       "CSS3"
@@ -3129,7 +3129,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Multi-Line Alignment: align-content in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Multi-Line Alignment: align-content in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Multi-Line Alignment",
       "CSS3"
@@ -3171,7 +3171,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Perfect Dead-Center Layout in 3 Lines in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Perfect Dead-Center Layout in 3 Lines in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Perfect Dead-Center Layout in 3 Lines",
       "CSS3"
@@ -3213,7 +3213,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Sticky Footer Pattern with Flexbox in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Sticky Footer Pattern with Flexbox in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Sticky Footer Pattern with Flexbox",
       "CSS3"
@@ -3255,7 +3255,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Media Object Pattern in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The Media Object Pattern in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The Media Object Pattern",
       "CSS3"
@@ -3297,7 +3297,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Responsive Flex Navigation Bar in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Responsive Flex Navigation Bar in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Responsive Flex Navigation Bar",
       "CSS3"
@@ -3339,7 +3339,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Flexbox Capstone: Interactive Dashboard Cards in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Flexbox Capstone: Interactive Dashboard Cards in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Flexbox Capstone",
       "CSS3"
@@ -3381,7 +3381,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Grid Container: display: grid in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The Grid Container: display: grid in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The Grid Container",
       "CSS3"
@@ -3423,7 +3423,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Defining Columns: grid-template-columns in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Defining Columns: grid-template-columns in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Defining Columns",
       "CSS3"
@@ -3465,7 +3465,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Fractional Unit (fr) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The Fractional Unit (fr) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The Fractional Unit (fr)",
       "CSS3"
@@ -3507,7 +3507,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The repeat() Function in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The repeat() Function in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The repeat() Function",
       "CSS3"
@@ -3549,7 +3549,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Grid Gutters with gap in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Grid Gutters with gap in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Grid Gutters with gap",
       "CSS3"
@@ -3591,7 +3591,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Adaptive Columns with minmax() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Adaptive Columns with minmax() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Adaptive Columns with minmax()",
       "CSS3"
@@ -3633,7 +3633,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Auto-Fit vs Auto-Fill Responsive Grid in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Auto-Fit vs Auto-Fill Responsive Grid in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Auto-Fit vs Auto-Fill Responsive Grid",
       "CSS3"
@@ -3675,7 +3675,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Placing Items with grid-column and grid-row in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Placing Items with grid-column and grid-row in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Placing Items with grid-column and grid-row",
       "CSS3"
@@ -3717,7 +3717,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Spanning Shorthand (span keyword) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Spanning Shorthand (span keyword) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Spanning Shorthand (span keyword)",
       "CSS3"
@@ -3759,7 +3759,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Named Grid Areas: grid-template-areas in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Named Grid Areas: grid-template-areas in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Named Grid Areas",
       "CSS3"
@@ -3801,7 +3801,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Assigning Elements to Areas: grid-area in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Assigning Elements to Areas: grid-area in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Assigning Elements to Areas",
       "CSS3"
@@ -3843,7 +3843,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Implicit vs Explicit Grids in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Implicit vs Explicit Grids in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Implicit vs Explicit Grids",
       "CSS3"
@@ -3885,7 +3885,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Dense Auto-Placement with grid-auto-flow: dense in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Dense Auto-Placement with grid-auto-flow: dense in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Dense Auto-Placement with grid-auto-flow",
       "CSS3"
@@ -3927,7 +3927,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Alignment in Grid: justify-items and align-items in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Alignment in Grid: justify-items and align-items in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Alignment in Grid",
       "CSS3"
@@ -3969,7 +3969,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Single Item Alignment: justify-self and align-self in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Single Item Alignment: justify-self and align-self in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Single Item Alignment",
       "CSS3"
@@ -4011,7 +4011,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The place-items Shorthand in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The place-items Shorthand in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The place-items Shorthand",
       "CSS3"
@@ -4053,7 +4053,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Grid Subgrid: Inheriting Parent Tracks in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Grid Subgrid: Inheriting Parent Tracks in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Grid Subgrid",
       "CSS3"
@@ -4095,7 +4095,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Full Bleed Grid Layout Pattern in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Full Bleed Grid Layout Pattern in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Full Bleed Grid Layout Pattern",
       "CSS3"
@@ -4137,7 +4137,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master 12-Column Responsive Design System Grid in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master 12-Column Responsive Design System Grid in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "12-Column Responsive Design System Grid",
       "CSS3"
@@ -4179,7 +4179,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Holy Grail Layout with CSS Grid in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Holy Grail Layout with CSS Grid in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Holy Grail Layout with CSS Grid",
       "CSS3"
@@ -4221,7 +4221,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Mobile-First Media Queries with min-width in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Mobile-First Media Queries with min-width in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Mobile-First Media Queries with min-width",
       "CSS3"
@@ -4263,7 +4263,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Desktop-First Media Queries with max-width in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Desktop-First Media Queries with max-width in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Desktop-First Media Queries with max-width",
       "CSS3"
@@ -4305,7 +4305,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Modern Media Query Range Syntax (width >= 768px) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Modern Media Query Range Syntax (width >= 768px) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Modern Media Query Range Syntax (width >= 768px)",
       "CSS3"
@@ -4347,7 +4347,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Dark Mode Support with prefers-color-scheme in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Dark Mode Support with prefers-color-scheme in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Dark Mode Support with prefers-color-scheme",
       "CSS3"
@@ -4389,7 +4389,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Accessibility Support with prefers-reduced-motion in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Accessibility Support with prefers-reduced-motion in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Accessibility Support with prefers-reduced-motion",
       "CSS3"
@@ -4431,7 +4431,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Print Stylesheets with @media print in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Print Stylesheets with @media print in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Print Stylesheets with @media print",
       "CSS3"
@@ -4473,7 +4473,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Container Queries: @container Basics in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Container Queries: @container Basics in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Container Queries",
       "CSS3"
@@ -4515,7 +4515,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Declaring Container Context with container-type in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Declaring Container Context with container-type in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Declaring Container Context with container-type",
       "CSS3"
@@ -4557,7 +4557,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Container Query Units: cqw and cqh in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Container Query Units: cqw and cqh in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Container Query Units",
       "CSS3"
@@ -4599,7 +4599,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Fluid Typography with clamp() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Fluid Typography with clamp() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Fluid Typography with clamp()",
       "CSS3"
@@ -4641,7 +4641,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Dynamic Math Calculations with calc() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Dynamic Math Calculations with calc() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Dynamic Math Calculations with calc()",
       "CSS3"
@@ -4683,7 +4683,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Boundary Limiting with min() and max() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Boundary Limiting with min() and max() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Boundary Limiting with min() and max()",
       "CSS3"
@@ -4725,7 +4725,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Orientation Media Queries (portrait / landscape) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Orientation Media Queries (portrait / landscape) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Orientation Media Queries (portrait / landscape)",
       "CSS3"
@@ -4767,7 +4767,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Display Density Queries (Retina Screens) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Display Density Queries (Retina Screens) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Display Density Queries (Retina Screens)",
       "CSS3"
@@ -4809,7 +4809,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Responsive Images with object-fit: cover in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Responsive Images with object-fit: cover in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Responsive Images with object-fit",
       "CSS3"
@@ -4851,7 +4851,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master 2D Transforms: translate(), rotate(), scale() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master 2D Transforms: translate(), rotate(), scale() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "2D Transforms",
       "CSS3"
@@ -4893,7 +4893,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Transform Origin Customization in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Transform Origin Customization in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Transform Origin Customization",
       "CSS3"
@@ -4935,7 +4935,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Smooth CSS Transitions: transition-property & duration in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Smooth CSS Transitions: transition-property & duration in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Smooth CSS Transitions",
       "CSS3"
@@ -4977,7 +4977,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Timing Functions: ease, linear, cubic-bezier() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Timing Functions: ease, linear, cubic-bezier() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Timing Functions",
       "CSS3"
@@ -5019,7 +5019,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Transition Delays for Staggered Effects in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Transition Delays for Staggered Effects in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Transition Delays for Staggered Effects",
       "CSS3"
@@ -5061,7 +5061,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master CSS @keyframes Syntax in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master CSS @keyframes Syntax in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "CSS @keyframes Syntax",
       "CSS3"
@@ -5103,7 +5103,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Applying Animations: animation shorthand in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Applying Animations: animation shorthand in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Applying Animations",
       "CSS3"
@@ -5145,7 +5145,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Animation Iteration Count & Direction in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Animation Iteration Count & Direction in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Animation Iteration Count & Direction",
       "CSS3"
@@ -5187,7 +5187,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Animation Fill Modes: forwards vs backwards in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Animation Fill Modes: forwards vs backwards in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Animation Fill Modes",
       "CSS3"
@@ -5229,7 +5229,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Pausing Animations with animation-play-state in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Pausing Animations with animation-play-state in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Pausing Animations with animation-play-state",
       "CSS3"
@@ -5271,7 +5271,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master 3D Transforms: perspective & rotateY in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master 3D Transforms: perspective & rotateY in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "3D Transforms",
       "CSS3"
@@ -5313,7 +5313,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Backface Visibility in 3D Card Flips in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Backface Visibility in 3D Card Flips in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Backface Visibility in 3D Card Flips",
       "CSS3"
@@ -5355,7 +5355,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master GPU Hardware Acceleration with will-change in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master GPU Hardware Acceleration with will-change in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "GPU Hardware Acceleration with will-change",
       "CSS3"
@@ -5397,7 +5397,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Scroll-Driven Animations (@keyframes + animation-timeline) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Scroll-Driven Animations (@keyframes + animation-timeline) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Scroll-Driven Animations (@keyframes + animation-timeline)",
       "CSS3"
@@ -5439,7 +5439,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master View Transitions API CSS Hooks (::view-transition) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master View Transitions API CSS Hooks (::view-transition) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "View Transitions API CSS Hooks (",
       "CSS3"
@@ -5481,7 +5481,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master CSS Custom Properties (Variables): --var-name in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master CSS Custom Properties (Variables): --var-name in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "CSS Custom Properties (Variables)",
       "CSS3"
@@ -5523,7 +5523,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Variable Fallback Values in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Variable Fallback Values in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Variable Fallback Values",
       "CSS3"
@@ -5565,7 +5565,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Dynamic Theme Switching via CSS Variables in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Dynamic Theme Switching via CSS Variables in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Dynamic Theme Switching via CSS Variables",
       "CSS3"
@@ -5607,7 +5607,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Native CSS Nesting (& Syntax) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Native CSS Nesting (& Syntax) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Native CSS Nesting (& Syntax)",
       "CSS3"
@@ -5649,7 +5649,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The :is() Pseudo-Class Selector in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The :is() Pseudo-Class Selector in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The",
       "CSS3"
@@ -5691,7 +5691,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The :where() Zero-Specificity Selector in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The :where() Zero-Specificity Selector in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The",
       "CSS3"
@@ -5733,7 +5733,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The :has() Parent Selector (CSS Revolution!) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master The :has() Parent Selector (CSS Revolution!) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "The",
       "CSS3"
@@ -5775,7 +5775,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Cascade Layers with @layer in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Cascade Layers with @layer in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Cascade Layers with @layer",
       "CSS3"
@@ -5817,7 +5817,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master CSS color-mix() Function in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master CSS color-mix() Function in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "CSS color-mix() Function",
       "CSS3"
@@ -5859,7 +5859,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Scroll Snap: scroll-snap-type & align in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Scroll Snap: scroll-snap-type & align in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Scroll Snap",
       "CSS3"
@@ -5901,7 +5901,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Smooth Scrolling with scroll-behavior in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Smooth Scrolling with scroll-behavior in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Smooth Scrolling with scroll-behavior",
       "CSS3"
@@ -5943,7 +5943,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Masking with mask-image in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Masking with mask-image in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Masking with mask-image",
       "CSS3"
@@ -5985,7 +5985,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master CSS Feature Queries with @supports in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master CSS Feature Queries with @supports in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "CSS Feature Queries with @supports",
       "CSS3"
@@ -6027,7 +6027,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Light-Dark Color Switching with light-dark() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Light-Dark Color Switching with light-dark() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Light-Dark Color Switching with light-dark()",
       "CSS3"
@@ -6069,7 +6069,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Enterprise Architecture: BEM & Utility Hybrids in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Enterprise Architecture: BEM & Utility Hybrids in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Enterprise Architecture",
       "CSS3"
@@ -6111,7 +6111,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Interactive States: :hover, :active, :focus in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Interactive States: :hover, :active, :focus in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Interactive States",
       "CSS3"
@@ -6153,7 +6153,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Accessible Keyboard Focus: :focus-visible in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Accessible Keyboard Focus: :focus-visible in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Accessible Keyboard Focus",
       "CSS3"
@@ -6195,7 +6195,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Structural Selectors: :nth-child(even/odd/An+B) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Structural Selectors: :nth-child(even/odd/An+B) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Structural Selectors",
       "CSS3"
@@ -6237,7 +6237,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Type Matching with :nth-of-type in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Type Matching with :nth-of-type in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Type Matching with",
       "CSS3"
@@ -6279,7 +6279,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Negation with :not() in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Negation with :not() in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Negation with",
       "CSS3"
@@ -6321,7 +6321,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master First and Last Items: :first-child & :last-child in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master First and Last Items: :first-child & :last-child in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "First and Last Items",
       "CSS3"
@@ -6363,7 +6363,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Empty Container Detection with :empty in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Empty Container Detection with :empty in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Empty Container Detection with",
       "CSS3"
@@ -6405,7 +6405,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Form Validation States: :valid, :invalid, :required in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Form Validation States: :valid, :invalid, :required in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Form Validation States",
       "CSS3"
@@ -6447,7 +6447,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Disabled and Checked States: :disabled & :checked in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Disabled and Checked States: :disabled & :checked in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Disabled and Checked States",
       "CSS3"
@@ -6489,7 +6489,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Placeholder Styling with ::placeholder in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Placeholder Styling with ::placeholder in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Placeholder Styling with",
       "CSS3"
@@ -6531,7 +6531,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Custom Text Highlight with ::selection in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Custom Text Highlight with ::selection in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Custom Text Highlight with",
       "CSS3"
@@ -6573,7 +6573,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Generated Content with ::before and ::after in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Generated Content with ::before and ::after in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Generated Content with",
       "CSS3"
@@ -6615,7 +6615,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Custom Scrollbar Styling (scrollbar-color) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Custom Scrollbar Styling (scrollbar-color) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Custom Scrollbar Styling (scrollbar-color)",
       "CSS3"
@@ -6657,7 +6657,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Content Visibility for Instant Performance (content-visibility: auto) in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master Content Visibility for Instant Performance (content-visibility: auto) in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "Content Visibility for Instant Performance (content-visibility",
       "CSS3"
@@ -6699,7 +6699,7 @@ export const CSS_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master CSS3 Masterclass Capstone: Enterprise Design System in CSS3: Modern Layouts, Flexbox & Grid (150 Topics).",
+    "description": "Master CSS3 Masterclass Capstone: Enterprise Design System in CSS3: Modern Layouts, Flexbox & Grid (160 Topics).",
     "concepts": [
       "CSS3 Masterclass Capstone",
       "CSS3"

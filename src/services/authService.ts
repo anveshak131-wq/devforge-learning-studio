@@ -1,6 +1,7 @@
 import { User, Certificate, UserRole, PromoGrant } from '../types/auth';
 import { Language } from '../types';
 import { AdminSecurityService } from './adminSecurityService';
+import { getSiteUrl } from '../config/site';
 
 const USERS_KEY = 'devforge_auth_users_v1';
 const SESSION_KEY = 'devforge_auth_session_v1';
@@ -466,6 +467,7 @@ export class AuthService {
    */
   static logout() {
     localStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(CERTIFICATES_KEY);
     AdminSecurityService.destroySession();
     try {
       fetch('/api/auth/logout', {
@@ -653,9 +655,7 @@ export class AuthService {
    * Get public verification URL for a given credential ID
    */
   static getPublicVerificationUrl(credentialId: string): string {
-    const origin = typeof window !== 'undefined' && window.location.origin
-      ? window.location.origin
-      : 'https://devforge-65f.pages.dev';
+    const origin = getSiteUrl();
     return `${origin}/verify/${encodeURIComponent(credentialId.trim().toUpperCase())}`;
   }
 

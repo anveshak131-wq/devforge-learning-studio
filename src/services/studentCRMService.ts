@@ -91,7 +91,7 @@ export class StudentCRMService {
             status: 'active',
           })),
           xp: realXp,
-          streakDays: stats.streakDays || 1,
+          streakDays: stats.streakDays || 0,
           tierName: realXp >= 2500 ? 'Master' : realXp >= 1500 ? 'Specialist' : realXp >= 500 ? 'Practitioner' : 'Foundations',
           completedLessonsCount: {
             python: pyDone,

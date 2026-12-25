@@ -17,7 +17,7 @@ import { sqlModule15Lessons } from './sql/module15_security_perf';
 
 export const SQL_TRACK: Track = {
   id: 'sql',
-  title: 'SQL: Beginner to Pro (150 Topics)',
+  title: 'SQL: Beginner to Pro (160 Topics)',
   slug: 'sql',
   language: 'sql',
   icon: 'Database',

@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { LearnerRecord } from '../../types/crm';
 import { StudentCRMService } from '../../services/studentCRMService';
+import { CourseStorageService } from '../../services/courseStorageService';
 
 interface AdminStudentCRMTabProps {
   onShowToast: (text: string, type?: 'success' | 'error' | 'info') => void;
@@ -368,8 +369,10 @@ export const AdminStudentCRMTab: React.FC<AdminStudentCRMTabProps> = ({ onShowTo
                     const isAtRisk = Date.now() - new Date(student.lastActiveAt).getTime() > 7 * 24 * 60 * 60 * 1000;
                     const pyLessons = student.completedLessonsCount?.python || 0;
                     const sqlLessons = student.completedLessonsCount?.sql || 0;
-                    const pyPercent = Math.min(100, Math.round((pyLessons / 150) * 100));
-                    const sqlPercent = Math.min(100, Math.round((sqlLessons / 160) * 100));
+                    const pyTotal = CourseStorageService.getTrackBySlug('python')?.lessons.length || 150;
+                    const sqlTotal = CourseStorageService.getTrackBySlug('sql')?.lessons.length || 160;
+                    const pyPercent = Math.min(100, Math.round((pyLessons / pyTotal) * 100));
+                    const sqlPercent = Math.min(100, Math.round((sqlLessons / sqlTotal) * 100));
 
                     // Best exam overall
                     const pyScore = student.examRecords?.python?.bestScore;
@@ -466,7 +469,7 @@ export const AdminStudentCRMTab: React.FC<AdminStudentCRMTabProps> = ({ onShowTo
                               <div>
                                 <div className="flex items-center justify-between text-[10px]">
                                   <span className="text-slate-400">🐍 Python</span>
-                                  <span className="font-mono text-emerald-400 font-semibold">{pyLessons}/150 ({pyPercent}%)</span>
+                                  <span className="font-mono text-emerald-400 font-semibold">{pyLessons}/{pyTotal} ({pyPercent}%)</span>
                                 </div>
                                 <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-0.5">
                                   <div
@@ -482,7 +485,7 @@ export const AdminStudentCRMTab: React.FC<AdminStudentCRMTabProps> = ({ onShowTo
                               <div>
                                 <div className="flex items-center justify-between text-[10px]">
                                   <span className="text-slate-400">🐬 SQL</span>
-                                  <span className="font-mono text-cyan-400 font-semibold">{sqlLessons}/160 ({sqlPercent}%)</span>
+                                  <span className="font-mono text-cyan-400 font-semibold">{sqlLessons}/{sqlTotal} ({sqlPercent}%)</span>
                                 </div>
                                 <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-0.5">
                                   <div
@@ -720,16 +723,16 @@ export const AdminStudentCRMTab: React.FC<AdminStudentCRMTabProps> = ({ onShowTo
                     {/* Python */}
                     <div>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-slate-300 font-semibold">🐍 Python: Beginner to Pro (150 Topics)</span>
+                        <span className="text-slate-300 font-semibold">🐍 {CourseStorageService.getTrackBySlug('python')?.title || 'Python: Beginner to Pro'}</span>
                         <span className="font-mono text-emerald-400 font-bold">
-                          {selectedStudent.completedLessonsCount?.python || 0} / 150 Completed
+                          {selectedStudent.completedLessonsCount?.python || 0} / {CourseStorageService.getTrackBySlug('python')?.lessons.length || 150} Completed
                         </span>
                       </div>
                       <div className="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
                         <div
                           className="h-full bg-emerald-500 rounded-full"
                           style={{
-                            width: `${Math.round(((selectedStudent.completedLessonsCount?.python || 0) / 150) * 100)}%`,
+                            width: `${Math.round(((selectedStudent.completedLessonsCount?.python || 0) / (CourseStorageService.getTrackBySlug('python')?.lessons.length || 150)) * 100)}%`,
                           }}
                         />
                       </div>
@@ -738,16 +741,16 @@ export const AdminStudentCRMTab: React.FC<AdminStudentCRMTabProps> = ({ onShowTo
                     {/* SQL */}
                     <div>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-slate-300 font-semibold">🐬 SQL: Beginner to Pro (160 Topics)</span>
+                        <span className="text-slate-300 font-semibold">🐬 {CourseStorageService.getTrackBySlug('sql')?.title || 'SQL: Beginner to Pro'}</span>
                         <span className="font-mono text-cyan-400 font-bold">
-                          {selectedStudent.completedLessonsCount?.sql || 0} / 160 Completed
+                          {selectedStudent.completedLessonsCount?.sql || 0} / {CourseStorageService.getTrackBySlug('sql')?.lessons.length || 160} Completed
                         </span>
                       </div>
                       <div className="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
                         <div
                           className="h-full bg-cyan-500 rounded-full"
                           style={{
-                            width: `${Math.round(((selectedStudent.completedLessonsCount?.sql || 0) / 160) * 100)}%`,
+                            width: `${Math.round(((selectedStudent.completedLessonsCount?.sql || 0) / (CourseStorageService.getTrackBySlug('sql')?.lessons.length || 160)) * 100)}%`,
                           }}
                         />
                       </div>

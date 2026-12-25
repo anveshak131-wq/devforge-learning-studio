@@ -2,7 +2,7 @@ import { Track } from '../../types';
 
 export const HTML_TRACK: Track = {
   id: "html",
-  title: "HTML5: Semantic Web Architecture (150 Topics)",
+  title: "HTML5: Semantic Web Architecture (155 Topics)",
   slug: "html",
   language: "html",
   icon: "Code2",
@@ -21,7 +21,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The <!DOCTYPE html> Declaration in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <!DOCTYPE html> Declaration in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <!DOCTYPE html> Declaration",
       "HTML5"
@@ -63,7 +63,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The Root <html> Element and lang Attribute in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The Root <html> Element and lang Attribute in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The Root <html> Element and lang Attribute",
       "HTML5"
@@ -105,7 +105,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The <head> Element for Metadata in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <head> Element for Metadata in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <head> Element for Metadata",
       "HTML5"
@@ -147,7 +147,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The <meta charset='UTF-8'> Encoding in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <meta charset='UTF-8'> Encoding in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <meta charset='UTF-8'> Encoding",
       "HTML5"
@@ -189,7 +189,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Viewport Meta Tag for Mobile Devices in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Viewport Meta Tag for Mobile Devices in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Viewport Meta Tag for Mobile Devices",
       "HTML5"
@@ -231,7 +231,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The <title> Tag for Browser Tabs in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <title> Tag for Browser Tabs in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <title> Tag for Browser Tabs",
       "HTML5"
@@ -273,7 +273,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The <body> Element for Rendered Content in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <body> Element for Rendered Content in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <body> Element for Rendered Content",
       "HTML5"
@@ -315,7 +315,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Headings: From <h1> to <h6> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Headings: From <h1> to <h6> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Headings",
       "HTML5"
@@ -357,7 +357,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Paragraphs with the <p> Tag in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Paragraphs with the <p> Tag in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Paragraphs with the <p> Tag",
       "HTML5"
@@ -399,7 +399,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Line Breaks with <br> (Self-Closing) in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Line Breaks with <br> (Self-Closing) in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Line Breaks with <br> (Self-Closing)",
       "HTML5"
@@ -441,7 +441,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Thematic Horizontal Rule <hr> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Thematic Horizontal Rule <hr> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Thematic Horizontal Rule <hr>",
       "HTML5"
@@ -483,7 +483,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master HTML Comments for Notes <!-- --> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master HTML Comments for Notes <!-- --> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "HTML Comments for Notes <!-- -->",
       "HTML5"
@@ -525,7 +525,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Strong Importance with <strong> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Strong Importance with <strong> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Strong Importance with <strong>",
       "HTML5"
@@ -567,7 +567,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Emphasis and Stress with <em> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Emphasis and Stress with <em> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Emphasis and Stress with <em>",
       "HTML5"
@@ -609,7 +609,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Generic Containers: <div> vs <span> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Generic Containers: <div> vs <span> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Generic Containers",
       "HTML5"
@@ -651,7 +651,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Highlighting with <mark> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Highlighting with <mark> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Highlighting with <mark>",
       "HTML5"
@@ -693,7 +693,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Strikethrough / Deleted Text with <del> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Strikethrough / Deleted Text with <del> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Strikethrough / Deleted Text with <del>",
       "HTML5"
@@ -735,7 +735,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Inserted / Updated Content with <ins> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Inserted / Updated Content with <ins> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Inserted / Updated Content with <ins>",
       "HTML5"
@@ -777,7 +777,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Subscript with <sub> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Subscript with <sub> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Subscript with <sub>",
       "HTML5"
@@ -819,7 +819,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Superscript with <sup> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Superscript with <sup> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Superscript with <sup>",
       "HTML5"
@@ -861,7 +861,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Small Print Disclaimers with <small> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Small Print Disclaimers with <small> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Small Print Disclaimers with <small>",
       "HTML5"
@@ -903,7 +903,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Blockquotes with <blockquote> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Blockquotes with <blockquote> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Blockquotes with <blockquote>",
       "HTML5"
@@ -945,7 +945,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Inline Quotations with <q> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Inline Quotations with <q> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Inline Quotations with <q>",
       "HTML5"
@@ -987,7 +987,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Citing Works with <cite> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Citing Works with <cite> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Citing Works with <cite>",
       "HTML5"
@@ -1029,7 +1029,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Abbreviations with <abbr> and title in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Abbreviations with <abbr> and title in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Abbreviations with <abbr> and title",
       "HTML5"
@@ -1071,7 +1071,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Inline Monospace Code with <code> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Inline Monospace Code with <code> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Inline Monospace Code with <code>",
       "HTML5"
@@ -1113,7 +1113,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Preformatted Text Blocks with <pre> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Preformatted Text Blocks with <pre> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Preformatted Text Blocks with <pre>",
       "HTML5"
@@ -1155,7 +1155,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Keyboard Input Visualization with <kbd> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Keyboard Input Visualization with <kbd> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Keyboard Input Visualization with <kbd>",
       "HTML5"
@@ -1197,7 +1197,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Sample Computer Output with <samp> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Sample Computer Output with <samp> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Sample Computer Output with <samp>",
       "HTML5"
@@ -1239,7 +1239,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Variables in Math & Code with <var> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Variables in Math & Code with <var> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Variables in Math & Code with <var>",
       "HTML5"
@@ -1281,7 +1281,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Hyperlinks with <a href='...'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Hyperlinks with <a href='...'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Hyperlinks with <a href='...'>",
       "HTML5"
@@ -1323,7 +1323,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Absolute vs Relative URLs in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Absolute vs Relative URLs in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Absolute vs Relative URLs",
       "HTML5"
@@ -1365,7 +1365,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Opening in New Tab with target='_blank' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Opening in New Tab with target='_blank' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Opening in New Tab with target='_blank'",
       "HTML5"
@@ -1407,7 +1407,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Security Hardening with rel='noopener noreferrer' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Security Hardening with rel='noopener noreferrer' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Security Hardening with rel='noopener noreferrer'",
       "HTML5"
@@ -1449,7 +1449,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Email Links with mailto: in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Email Links with mailto: in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Email Links with mailto",
       "HTML5"
@@ -1491,7 +1491,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Telephone Links with tel: in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Telephone Links with tel: in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Telephone Links with tel",
       "HTML5"
@@ -1533,7 +1533,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Fragment Anchor Navigation (#id) in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Fragment Anchor Navigation (#id) in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Fragment Anchor Navigation (#id)",
       "HTML5"
@@ -1575,7 +1575,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master File Download Trigger with download Attribute in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master File Download Trigger with download Attribute in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "File Download Trigger with download Attribute",
       "HTML5"
@@ -1617,7 +1617,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master External Stylesheet Linking with <link rel='stylesheet'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master External Stylesheet Linking with <link rel='stylesheet'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "External Stylesheet Linking with <link rel='stylesheet'>",
       "HTML5"
@@ -1659,7 +1659,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Adding a Site Favicon with <link rel='icon'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Adding a Site Favicon with <link rel='icon'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Adding a Site Favicon with <link rel='icon'>",
       "HTML5"
@@ -1701,7 +1701,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Semantic Navigation with <nav> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Semantic Navigation with <nav> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Semantic Navigation with <nav>",
       "HTML5"
@@ -1743,7 +1743,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Breadcrumb Navigation Pattern in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Breadcrumb Navigation Pattern in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Breadcrumb Navigation Pattern",
       "HTML5"
@@ -1785,7 +1785,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Base URL Setting with <base> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Base URL Setting with <base> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Base URL Setting with <base>",
       "HTML5"
@@ -1827,7 +1827,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Preconnecting & Prefetching with <link rel='preconnect'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Preconnecting & Prefetching with <link rel='preconnect'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Preconnecting & Prefetching with <link rel='preconnect'>",
       "HTML5"
@@ -1869,7 +1869,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Canonical URLs with <link rel='canonical'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Canonical URLs with <link rel='canonical'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Canonical URLs with <link rel='canonical'>",
       "HTML5"
@@ -1911,7 +1911,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Unordered Bullet Lists with <ul> and <li> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Unordered Bullet Lists with <ul> and <li> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Unordered Bullet Lists with <ul> and <li>",
       "HTML5"
@@ -1953,7 +1953,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Ordered Numbered Lists with <ol> and <li> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Ordered Numbered Lists with <ol> and <li> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Ordered Numbered Lists with <ol> and <li>",
       "HTML5"
@@ -1995,7 +1995,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Reversing and Offsetting Ordered Lists in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Reversing and Offsetting Ordered Lists in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Reversing and Offsetting Ordered Lists",
       "HTML5"
@@ -2037,7 +2037,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Nested Multi-Level Lists in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Nested Multi-Level Lists in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Nested Multi-Level Lists",
       "HTML5"
@@ -2079,7 +2079,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Description Lists with <dl>, <dt>, and <dd> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Description Lists with <dl>, <dt>, and <dd> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Description Lists with <dl>, <dt>, and <dd>",
       "HTML5"
@@ -2121,7 +2121,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Multiple Terms and Descriptions in <dl> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Multiple Terms and Descriptions in <dl> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Multiple Terms and Descriptions in <dl>",
       "HTML5"
@@ -2163,7 +2163,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Image Figures with <figure> and <figcaption> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Image Figures with <figure> and <figcaption> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Image Figures with <figure> and <figcaption>",
       "HTML5"
@@ -2205,7 +2205,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Contact Information with <address> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Contact Information with <address> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Contact Information with <address>",
       "HTML5"
@@ -2247,7 +2247,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master The <main> Landmark Element in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <main> Landmark Element in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <main> Landmark Element",
       "HTML5"
@@ -2289,7 +2289,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Thematic Grouping with <section> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Thematic Grouping with <section> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Thematic Grouping with <section>",
       "HTML5"
@@ -2331,7 +2331,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Independent Syndicated Content with <article> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Independent Syndicated Content with <article> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Independent Syndicated Content with <article>",
       "HTML5"
@@ -2373,7 +2373,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Sidebar Content with <aside> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Sidebar Content with <aside> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Sidebar Content with <aside>",
       "HTML5"
@@ -2415,7 +2415,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 20,
-    "description": "Master Site Footers with <footer> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Site Footers with <footer> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Site Footers with <footer>",
       "HTML5"
@@ -2457,7 +2457,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Images with <img> and Mandatory alt Attribute in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Images with <img> and Mandatory alt Attribute in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Images with <img> and Mandatory alt Attribute",
       "HTML5"
@@ -2499,7 +2499,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Responsive Images with srcset and sizes in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Responsive Images with srcset and sizes in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Responsive Images with srcset and sizes",
       "HTML5"
@@ -2541,7 +2541,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Art Direction with the <picture> Element in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Art Direction with the <picture> Element in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Art Direction with the <picture> Element",
       "HTML5"
@@ -2583,7 +2583,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Native Audio with <audio controls> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Native Audio with <audio controls> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Native Audio with <audio controls>",
       "HTML5"
@@ -2625,7 +2625,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Native Video with <video controls poster> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Native Video with <video controls poster> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Native Video with <video controls poster>",
       "HTML5"
@@ -2667,7 +2667,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Video Subtitles and Captions with <track> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Video Subtitles and Captions with <track> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Video Subtitles and Captions with <track>",
       "HTML5"
@@ -2709,7 +2709,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Embedded Iframes with <iframe> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Embedded Iframes with <iframe> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Embedded Iframes with <iframe>",
       "HTML5"
@@ -2751,7 +2751,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Iframe Security Sandboxing with sandbox Attribute in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Iframe Security Sandboxing with sandbox Attribute in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Iframe Security Sandboxing with sandbox Attribute",
       "HTML5"
@@ -2793,7 +2793,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Inlining Vector Graphics with <svg> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Inlining Vector Graphics with <svg> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Inlining Vector Graphics with <svg>",
       "HTML5"
@@ -2835,7 +2835,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master SVG Paths and Geometry with <path> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master SVG Paths and Geometry with <path> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "SVG Paths and Geometry with <path>",
       "HTML5"
@@ -2877,7 +2877,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Dynamic Pixel Graphics with <canvas> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Dynamic Pixel Graphics with <canvas> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Dynamic Pixel Graphics with <canvas>",
       "HTML5"
@@ -2919,7 +2919,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Lazy Loading Images with loading='lazy' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Lazy Loading Images with loading='lazy' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Lazy Loading Images with loading='lazy'",
       "HTML5"
@@ -2961,7 +2961,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Asynchronous Decoding with decoding='async' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Asynchronous Decoding with decoding='async' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Asynchronous Decoding with decoding='async'",
       "HTML5"
@@ -3003,7 +3003,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Next-Gen Formats: WebP & AVIF with <picture> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Next-Gen Formats: WebP & AVIF with <picture> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Next-Gen Formats",
       "HTML5"
@@ -3045,7 +3045,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Object-Fit and Aspect Ratio Styling in HTML in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Object-Fit and Aspect Ratio Styling in HTML in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Object-Fit and Aspect Ratio Styling in HTML",
       "HTML5"
@@ -3087,7 +3087,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Embedding External Audio/Video with <embed> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Embedding External Audio/Video with <embed> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Embedding External Audio/Video with <embed>",
       "HTML5"
@@ -3129,7 +3129,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 25,
-    "description": "Master Self-Closing <source> Element Capabilities in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Self-Closing <source> Element Capabilities in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Self-Closing <source> Element Capabilities",
       "HTML5"
@@ -3171,7 +3171,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Basic <table>, <tr>, and <td> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The Basic <table>, <tr>, and <td> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The Basic <table>, <tr>, and <td>",
       "HTML5"
@@ -3213,7 +3213,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Header Cells with <th> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Header Cells with <th> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Header Cells with <th>",
       "HTML5"
@@ -3255,7 +3255,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Table Head, Body & Foot: <thead>, <tbody>, <tfoot> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Table Head, Body & Foot: <thead>, <tbody>, <tfoot> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Table Head, Body & Foot",
       "HTML5"
@@ -3297,7 +3297,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Table Title Captions with <caption> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Table Title Captions with <caption> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Table Title Captions with <caption>",
       "HTML5"
@@ -3339,7 +3339,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Spanning Columns with colspan in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Spanning Columns with colspan in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Spanning Columns with colspan",
       "HTML5"
@@ -3381,7 +3381,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Spanning Rows with rowspan in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Spanning Rows with rowspan in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Spanning Rows with rowspan",
       "HTML5"
@@ -3423,7 +3423,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Accessible Header Scopes: scope='col' and scope='row' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Accessible Header Scopes: scope='col' and scope='row' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Accessible Header Scopes",
       "HTML5"
@@ -3465,7 +3465,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Styling Column Groups with <colgroup> and <col> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Styling Column Groups with <colgroup> and <col> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Styling Column Groups with <colgroup> and <col>",
       "HTML5"
@@ -3507,7 +3507,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Table Borders and Spacing Attributes in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Table Borders and Spacing Attributes in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Table Borders and Spacing Attributes",
       "HTML5"
@@ -3549,7 +3549,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Responsive Tables with Wrapper <div> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Responsive Tables with Wrapper <div> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Responsive Tables with Wrapper <div>",
       "HTML5"
@@ -3591,7 +3591,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Empty Cells Representation in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Empty Cells Representation in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Empty Cells Representation",
       "HTML5"
@@ -3633,7 +3633,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Nested Data Tables in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Nested Data Tables in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Nested Data Tables",
       "HTML5"
@@ -3675,7 +3675,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Accessible Sorting Headers in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Accessible Sorting Headers in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Accessible Sorting Headers",
       "HTML5"
@@ -3717,7 +3717,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Dense Numeric Alignment with CSS Classes in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Dense Numeric Alignment with CSS Classes in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Dense Numeric Alignment with CSS Classes",
       "HTML5"
@@ -3759,7 +3759,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Table Summaries and aria-describedby in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Table Summaries and aria-describedby in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Table Summaries and aria-describedby",
       "HTML5"
@@ -3801,7 +3801,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The <form> Container with action and method in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <form> Container with action and method in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <form> Container with action and method",
       "HTML5"
@@ -3843,7 +3843,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The <label> Tag and for Attribute in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <label> Tag and for Attribute in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <label> Tag and for Attribute",
       "HTML5"
@@ -3885,7 +3885,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Text Inputs: <input type='text'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Text Inputs: <input type='text'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Text Inputs",
       "HTML5"
@@ -3927,7 +3927,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Password Inputs: <input type='password'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Password Inputs: <input type='password'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Password Inputs",
       "HTML5"
@@ -3969,7 +3969,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Email Inputs: <input type='email'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Email Inputs: <input type='email'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Email Inputs",
       "HTML5"
@@ -4011,7 +4011,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Number Inputs with min, max, and step in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Number Inputs with min, max, and step in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Number Inputs with min, max, and step",
       "HTML5"
@@ -4053,7 +4053,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Checkboxes: <input type='checkbox'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Checkboxes: <input type='checkbox'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Checkboxes",
       "HTML5"
@@ -4095,7 +4095,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Radio Buttons with Name Grouping in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Radio Buttons with Name Grouping in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Radio Buttons with Name Grouping",
       "HTML5"
@@ -4137,7 +4137,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Dropdown Menus with <select> and <option> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Dropdown Menus with <select> and <option> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Dropdown Menus with <select> and <option>",
       "HTML5"
@@ -4179,7 +4179,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Grouping Options with <optgroup> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Grouping Options with <optgroup> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Grouping Options with <optgroup>",
       "HTML5"
@@ -4221,7 +4221,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Multi-line Text with <textarea> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Multi-line Text with <textarea> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Multi-line Text with <textarea>",
       "HTML5"
@@ -4263,7 +4263,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Submit, Reset, and Button Types in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Submit, Reset, and Button Types in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Submit, Reset, and Button Types",
       "HTML5"
@@ -4305,7 +4305,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master File Uploads with <input type='file'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master File Uploads with <input type='file'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "File Uploads with <input type='file'>",
       "HTML5"
@@ -4347,7 +4347,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Hidden Inputs with <input type='hidden'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Hidden Inputs with <input type='hidden'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Hidden Inputs with <input type='hidden'>",
       "HTML5"
@@ -4389,7 +4389,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Date and Time Inputs in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Date and Time Inputs in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Date and Time Inputs",
       "HTML5"
@@ -4431,7 +4431,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Range Sliders with <input type='range'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Range Sliders with <input type='range'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Range Sliders with <input type='range'>",
       "HTML5"
@@ -4473,7 +4473,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Color Pickers with <input type='color'> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Color Pickers with <input type='color'> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Color Pickers with <input type='color'>",
       "HTML5"
@@ -4515,7 +4515,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Autocomplete Suggestions with <datalist> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Autocomplete Suggestions with <datalist> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Autocomplete Suggestions with <datalist>",
       "HTML5"
@@ -4557,7 +4557,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Native Form Validation: required and pattern in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Native Form Validation: required and pattern in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Native Form Validation",
       "HTML5"
@@ -4599,7 +4599,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Form Fieldsets & Legends in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Form Fieldsets & Legends in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Form Fieldsets & Legends",
       "HTML5"
@@ -4641,7 +4641,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The <header> Element for Page and Articles in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <header> Element for Page and Articles in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <header> Element for Page and Articles",
       "HTML5"
@@ -4683,7 +4683,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The <time> Tag with datetime Attribute in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <time> Tag with datetime Attribute in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <time> Tag with datetime Attribute",
       "HTML5"
@@ -4725,7 +4725,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Expandable Accordions with <details> and <summary> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Expandable Accordions with <details> and <summary> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Expandable Accordions with <details> and <summary>",
       "HTML5"
@@ -4767,7 +4767,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Native Modal Dialogs with <dialog> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Native Modal Dialogs with <dialog> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Native Modal Dialogs with <dialog>",
       "HTML5"
@@ -4809,7 +4809,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Client-Side Templates with <template> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Client-Side Templates with <template> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Client-Side Templates with <template>",
       "HTML5"
@@ -4851,7 +4851,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Web Component <slot> Element in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Web Component <slot> Element in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Web Component <slot> Element",
       "HTML5"
@@ -4893,7 +4893,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Microdata and Schema.org Annotations in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Microdata and Schema.org Annotations in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Microdata and Schema.org Annotations",
       "HTML5"
@@ -4935,7 +4935,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Open Graph Meta Tags for Social Sharing in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Open Graph Meta Tags for Social Sharing in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Open Graph Meta Tags for Social Sharing",
       "HTML5"
@@ -4977,7 +4977,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Twitter Card Meta Tags in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Twitter Card Meta Tags in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Twitter Card Meta Tags",
       "HTML5"
@@ -5019,7 +5019,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Progress Indicators with <progress> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Progress Indicators with <progress> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Progress Indicators with <progress>",
       "HTML5"
@@ -5061,7 +5061,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Gauge Meter with <meter> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Gauge Meter with <meter> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Gauge Meter with <meter>",
       "HTML5"
@@ -5103,7 +5103,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Bidirectional Text Isolation with <bdi> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Bidirectional Text Isolation with <bdi> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Bidirectional Text Isolation with <bdi>",
       "HTML5"
@@ -5145,7 +5145,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Word Break Opportunities with <wbr> in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Word Break Opportunities with <wbr> in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Word Break Opportunities with <wbr>",
       "HTML5"
@@ -5187,7 +5187,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Search Landmarks with role='search' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Search Landmarks with role='search' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Search Landmarks with role='search'",
       "HTML5"
@@ -5229,7 +5229,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The <search> Element in Modern HTML in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master The <search> Element in Modern HTML in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "The <search> Element in Modern HTML",
       "HTML5"
@@ -5271,7 +5271,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master ARIA Roles: role='button' and role='banner' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master ARIA Roles: role='button' and role='banner' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "ARIA Roles",
       "HTML5"
@@ -5313,7 +5313,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Accessible Names with aria-label in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Accessible Names with aria-label in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Accessible Names with aria-label",
       "HTML5"
@@ -5355,7 +5355,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Referencing Labels with aria-labelledby in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Referencing Labels with aria-labelledby in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Referencing Labels with aria-labelledby",
       "HTML5"
@@ -5397,7 +5397,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Descriptive Help Text with aria-describedby in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Descriptive Help Text with aria-describedby in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Descriptive Help Text with aria-describedby",
       "HTML5"
@@ -5439,7 +5439,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Hiding Decorative Assets with aria-hidden='true' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Hiding Decorative Assets with aria-hidden='true' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Hiding Decorative Assets with aria-hidden='true'",
       "HTML5"
@@ -5481,7 +5481,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Live Announcements with aria-live='polite' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Live Announcements with aria-live='polite' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Live Announcements with aria-live='polite'",
       "HTML5"
@@ -5523,7 +5523,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Keyboard Navigation with tabindex in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Keyboard Navigation with tabindex in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Keyboard Navigation with tabindex",
       "HTML5"
@@ -5565,7 +5565,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Skip-to-Content Accessibility Links in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Skip-to-Content Accessibility Links in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Skip-to-Content Accessibility Links",
       "HTML5"
@@ -5607,7 +5607,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Accessible Toggle States with aria-expanded in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Accessible Toggle States with aria-expanded in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Accessible Toggle States with aria-expanded",
       "HTML5"
@@ -5649,7 +5649,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Accessible Selection States with aria-selected in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Accessible Selection States with aria-selected in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Accessible Selection States with aria-selected",
       "HTML5"
@@ -5691,7 +5691,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Screen Reader Only Utility (.sr-only) in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Screen Reader Only Utility (.sr-only) in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Screen Reader Only Utility (.sr-only)",
       "HTML5"
@@ -5733,7 +5733,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Alert Dialogs with role='alert' in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Alert Dialogs with role='alert' in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Alert Dialogs with role='alert'",
       "HTML5"
@@ -5775,7 +5775,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Form Validation Errors with aria-invalid in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Form Validation Errors with aria-invalid in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Form Validation Errors with aria-invalid",
       "HTML5"
@@ -5817,7 +5817,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Focus Trap Management for Modals in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Focus Trap Management for Modals in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Focus Trap Management for Modals",
       "HTML5"
@@ -5859,7 +5859,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Color Contrast and Accessible Touch Targets in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Color Contrast and Accessible Touch Targets in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Color Contrast and Accessible Touch Targets",
       "HTML5"
@@ -5901,7 +5901,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Web Components Custom Elements in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Web Components Custom Elements in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Web Components Custom Elements",
       "HTML5"
@@ -5943,7 +5943,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Shadow DOM Template Encapsulation in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Shadow DOM Template Encapsulation in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Shadow DOM Template Encapsulation",
       "HTML5"
@@ -5985,7 +5985,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Progressive Web App Web Manifest Link in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Progressive Web App Web Manifest Link in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Progressive Web App Web Manifest Link",
       "HTML5"
@@ -6027,7 +6027,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Theme Color Meta Tag for Mobile Chrome & Safari in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Theme Color Meta Tag for Mobile Chrome & Safari in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Theme Color Meta Tag for Mobile Chrome & Safari",
       "HTML5"
@@ -6069,7 +6069,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Content Security Policy (CSP) Meta Tag in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Content Security Policy (CSP) Meta Tag in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Content Security Policy (CSP) Meta Tag",
       "HTML5"
@@ -6111,7 +6111,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Apple Touch Icons for iOS Home Screen in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Apple Touch Icons for iOS Home Screen in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Apple Touch Icons for iOS Home Screen",
       "HTML5"
@@ -6153,7 +6153,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Editable Web Pages with contenteditable in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Editable Web Pages with contenteditable in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Editable Web Pages with contenteditable",
       "HTML5"
@@ -6195,7 +6195,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Drag and Drop with draggable Attribute in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Drag and Drop with draggable Attribute in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Drag and Drop with draggable Attribute",
       "HTML5"
@@ -6237,7 +6237,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Custom Data Attributes with data-* in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Custom Data Attributes with data-* in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Custom Data Attributes with data-*",
       "HTML5"
@@ -6279,7 +6279,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Mobile Keyboard Tuning with inputmode in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Mobile Keyboard Tuning with inputmode in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Mobile Keyboard Tuning with inputmode",
       "HTML5"
@@ -6321,7 +6321,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Browser Autocomplete Optimization in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Browser Autocomplete Optimization in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Browser Autocomplete Optimization",
       "HTML5"
@@ -6363,7 +6363,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Referrer-Policy Meta Tag in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Referrer-Policy Meta Tag in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Referrer-Policy Meta Tag",
       "HTML5"
@@ -6405,7 +6405,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master HTML Over The Wire (HTMX) Hypermedia Attributes in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master HTML Over The Wire (HTMX) Hypermedia Attributes in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "HTML Over The Wire (HTMX) Hypermedia Attributes",
       "HTML5"
@@ -6447,7 +6447,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Cross-Origin Resource Sharing (crossorigin) in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master Cross-Origin Resource Sharing (crossorigin) in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "Cross-Origin Resource Sharing (crossorigin)",
       "HTML5"
@@ -6489,7 +6489,7 @@ export const HTML_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master HTML5 Engineering Capstone in HTML5: Semantic Web Architecture (150 Topics).",
+    "description": "Master HTML5 Engineering Capstone in HTML5: Semantic Web Architecture (155 Topics).",
     "concepts": [
       "HTML5 Engineering Capstone",
       "HTML5"

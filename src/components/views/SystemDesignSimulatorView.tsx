@@ -84,7 +84,7 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
   // Architectural Component State
   const [hasCdn, setHasCdn] = useState(true);
   const [hasLoadBalancer, setHasLoadBalancer] = useState(true);
-  const [appInstances, setAppInstances] = useState(2); // 1 to 8
+  const [appInstances, setAppInstances] = useState(1); // 1 to 8
   const [hasRedisCache, setHasRedisCache] = useState(true);
   const [hasDbReadReplicas, setHasDbReadReplicas] = useState(0); // 0 to 4
   const [hasMessageQueue, setHasMessageQueue] = useState(false);
@@ -100,16 +100,24 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
 
   const effectiveTraffic = manualTrafficSlider !== null ? manualTrafficSlider : activeScenario.trafficReqPerSec;
 
-  // Compute live architecture metrics
-  // 1. Cost calculation ($/mo)
-  const cdnCost = hasCdn ? 30 : 0;
-  const lbCost = hasLoadBalancer ? 25 : 0;
-  const appCost = appInstances * 35;
-  const redisCost = hasRedisCache ? 45 : 0;
-  const dbPrimaryCost = 75;
+  // Compute rough simulation metrics so every itemized line sums cleanly to totalMonthlyCost
+  const cdnCost = hasCdn ? 25 : 0;
+  const lbCost = hasLoadBalancer ? 20 : 0;
+  const appCost = appInstances * 30;
+  const redisCost = hasRedisCache ? 40 : 0;
+  const dbPrimaryCost = 25;
   const dbReplicaCost = hasDbReadReplicas * 40;
   const queueCost = hasMessageQueue ? 50 : 0;
   const totalMonthlyCost = cdnCost + lbCost + appCost + redisCost + dbPrimaryCost + dbReplicaCost + queueCost;
+  const costBreakdown = [
+    { label: 'Primary Managed DB (Always On)', cost: dbPrimaryCost },
+    { label: `App Servers (${appInstances} × $30)`, cost: appCost },
+    ...(hasCdn ? [{ label: 'Edge CDN', cost: cdnCost }] : []),
+    ...(hasLoadBalancer ? [{ label: 'Nginx Load Balancer', cost: lbCost }] : []),
+    ...(hasRedisCache ? [{ label: 'Redis In-Memory Cache', cost: redisCost }] : []),
+    ...(hasDbReadReplicas > 0 ? [{ label: `DB Read Replicas (${hasDbReadReplicas} × $40)`, cost: dbReplicaCost }] : []),
+    ...(hasMessageQueue ? [{ label: 'Message Queue', cost: queueCost }] : []),
+  ];
 
   // 2. Capacity & Throughput analysis
   // CDN absorbs 60% of static traffic
@@ -171,11 +179,27 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
   calculatedLatency = Math.round(calculatedLatency);
   calculatedErrorRate = Math.min(100, Math.round(calculatedErrorRate * 10) / 10);
 
-  // Check SLA satisfaction
+  // Check SLA & budget satisfaction
   const budgetPass = totalMonthlyCost <= activeScenario.maxBudgetDollars;
   const latencyPass = calculatedLatency <= activeScenario.maxLatencyMs;
   const errorPass = calculatedErrorRate <= activeScenario.maxErrorPercent;
   const allCriteriaMet = budgetPass && latencyPass && errorPass;
+
+  if (!budgetPass) {
+    alerts.push(
+      `Over Budget: Rough estimated spend ($${totalMonthlyCost}/mo) exceeds the $${activeScenario.maxBudgetDollars}/mo target by $${totalMonthlyCost - activeScenario.maxBudgetDollars}/mo.`
+    );
+  }
+  if (!latencyPass) {
+    alerts.push(
+      `Latency Above Target: Estimated latency (${calculatedLatency}ms) exceeds the ${activeScenario.maxLatencyMs}ms SLA.`
+    );
+  }
+  if (!errorPass) {
+    alerts.push(
+      `Error Rate Above Target: Estimated HTTP 5xx rate (${calculatedErrorRate}%) exceeds the ${activeScenario.maxErrorPercent}% limit.`
+    );
+  }
 
   // Simulation timer hook
   useEffect(() => {
@@ -214,9 +238,9 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-950 font-sans">
+    <div className="flex flex-col min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] lg:overflow-hidden bg-slate-950 font-sans">
       {/* Top Header Bar */}
-      <div className="h-14 border-b border-slate-800 bg-slate-900/90 px-4 flex items-center justify-between select-none">
+      <div className="min-h-14 border-b border-slate-800 bg-slate-900/90 px-4 py-2 flex flex-wrap items-center justify-between gap-2 select-none">
         <div className="flex items-center space-x-3">
           <div className="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center">
             <Network className="w-4 h-4 text-indigo-400" />
@@ -408,12 +432,13 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white">Edge CDN (Cloudflare)</div>
-                  <div className="text-[11px] text-slate-400">Caches static assets ($30/mo)</div>
+                  <div className="text-[11px] text-slate-400">Caches static assets ($25/mo est.)</div>
                 </div>
                 <input
                   type="checkbox"
                   checked={hasCdn}
                   onChange={(e) => setHasCdn(e.target.checked)}
+                  aria-label="Enable Edge CDN"
                   className="w-4 h-4 accent-indigo-600 cursor-pointer"
                 />
               </div>
@@ -422,12 +447,13 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white">Nginx Load Balancer</div>
-                  <div className="text-[11px] text-slate-400">Even traffic routing ($25/mo)</div>
+                  <div className="text-[11px] text-slate-400">Even traffic routing ($20/mo est.)</div>
                 </div>
                 <input
                   type="checkbox"
                   checked={hasLoadBalancer}
                   onChange={(e) => setHasLoadBalancer(e.target.checked)}
+                  aria-label="Enable Nginx Load Balancer"
                   className="w-4 h-4 accent-indigo-600 cursor-pointer"
                 />
               </div>
@@ -436,7 +462,7 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
                 <div className="flex justify-between text-xs">
                   <span className="font-bold text-white">App Cluster Scale</span>
-                  <span className="font-mono text-indigo-400 font-bold">{appInstances} Replicas (${appInstances * 35}/mo)</span>
+                  <span className="font-mono text-indigo-400 font-bold">{appInstances} Replicas (${appCost}/mo est.)</span>
                 </div>
                 <input
                   type="range"
@@ -444,6 +470,7 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
                   max={8}
                   value={appInstances}
                   onChange={(e) => setAppInstances(Number(e.target.value))}
+                  aria-label="App server instances count"
                   className="w-full accent-indigo-500 cursor-pointer"
                 />
               </div>
@@ -452,21 +479,33 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
                 <div>
                   <div className="text-xs font-bold text-white">Redis In-Memory Cache</div>
-                  <div className="text-[11px] text-slate-400">Absorbs 85% DB queries ($45/mo)</div>
+                  <div className="text-[11px] text-slate-400">Absorbs 85% DB queries ($40/mo est.)</div>
                 </div>
                 <input
                   type="checkbox"
                   checked={hasRedisCache}
                   onChange={(e) => setHasRedisCache(e.target.checked)}
+                  aria-label="Enable Redis In-Memory Cache"
                   className="w-4 h-4 accent-indigo-600 cursor-pointer"
                 />
+              </div>
+
+              {/* Primary Managed Database (Always On Core) */}
+              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-white">Primary Managed DB</div>
+                  <div className="text-[11px] text-slate-400">Required stateful core (${dbPrimaryCost}/mo est.)</div>
+                </div>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">
+                  Required
+                </span>
               </div>
 
               {/* DB Read Replicas Slider */}
               <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
                 <div className="flex justify-between text-xs">
                   <span className="font-bold text-white">Database Read Replicas</span>
-                  <span className="font-mono text-emerald-400 font-bold">{hasDbReadReplicas} Replicas (${hasDbReadReplicas * 40}/mo)</span>
+                  <span className="font-mono text-emerald-400 font-bold">{hasDbReadReplicas} Replicas (${dbReplicaCost}/mo est.)</span>
                 </div>
                 <input
                   type="range"
@@ -474,20 +513,22 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
                   max={4}
                   value={hasDbReadReplicas}
                   onChange={(e) => setHasDbReadReplicas(Number(e.target.value))}
+                  aria-label="Database read replicas count"
                   className="w-full accent-emerald-500 cursor-pointer"
                 />
               </div>
 
               {/* Message Queue Toggle */}
-              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+              <div className="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between sm:col-span-2">
                 <div>
                   <div className="text-xs font-bold text-white">Kafka / RabbitMQ Queue</div>
-                  <div className="text-[11px] text-slate-400">Buffers write spikes ($50/mo)</div>
+                  <div className="text-[11px] text-slate-400">Buffers write spikes (${queueCost || 50}/mo est.)</div>
                 </div>
                 <input
                   type="checkbox"
                   checked={hasMessageQueue}
                   onChange={(e) => setHasMessageQueue(e.target.checked)}
+                  aria-label="Enable Message Queue"
                   className="w-4 h-4 accent-indigo-600 cursor-pointer"
                 />
               </div>
@@ -519,26 +560,29 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
 
           {/* Telemetry Dashboard */}
           <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
-              <Activity className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Real-Time Performance Telemetry</span>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+              <span className="flex items-center space-x-1.5">
+                <Activity className="w-3.5 h-3.5 text-cyan-400" />
+                <span>Simulated Performance Telemetry</span>
+              </span>
+              <span className="text-[10px] font-normal normal-case text-slate-500">Rough educational estimates</span>
             </h3>
 
             <div className="grid grid-cols-2 gap-3">
               {/* Latency Meter */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-[11px] text-slate-400">Response Latency</span>
+                <span className="text-[11px] text-slate-400">Est. Response Latency</span>
                 <div className={`text-xl font-bold font-mono ${
                   calculatedLatency <= activeScenario.maxLatencyMs ? 'text-emerald-400' : 'text-rose-400'
                 }`}>
-                  {calculatedLatency} ms
+                  ~{calculatedLatency} ms
                 </div>
                 <span className="text-[10px] text-slate-500">Max SLA: {activeScenario.maxLatencyMs}ms</span>
               </div>
 
               {/* Error Rate */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-[11px] text-slate-400">HTTP 5xx Error Rate</span>
+                <span className="text-[11px] text-slate-400">Est. HTTP 5xx Error Rate</span>
                 <div className={`text-xl font-bold font-mono ${
                   calculatedErrorRate <= activeScenario.maxErrorPercent ? 'text-emerald-400' : 'text-rose-400'
                 }`}>
@@ -549,7 +593,7 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
 
               {/* Monthly Cost */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-[11px] text-slate-400">Estimated Cloud Cost</span>
+                <span className="text-[11px] text-slate-400">Rough Cost Estimate</span>
                 <div className={`text-xl font-bold font-mono ${
                   totalMonthlyCost <= activeScenario.maxBudgetDollars ? 'text-emerald-400' : 'text-rose-400'
                 }`}>
@@ -560,13 +604,32 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
 
               {/* App Utilization */}
               <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-                <span className="text-[11px] text-slate-400">App Cluster CPU</span>
+                <span className="text-[11px] text-slate-400">App Cluster Load</span>
                 <div className={`text-xl font-bold font-mono ${
                   appLoadRatio <= 0.85 ? 'text-emerald-400' : appLoadRatio <= 1.0 ? 'text-amber-400' : 'text-rose-400'
                 }`}>
                   {Math.min(100, Math.round(appLoadRatio * 100))}%
                 </div>
                 <span className="text-[10px] text-slate-500">{appInstances} instances</span>
+              </div>
+            </div>
+
+            {/* Exact Itemized Monthly Cost Breakdown */}
+            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 space-y-1.5 text-[11px]">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
+                Itemized Rough Cost Breakdown
+              </div>
+              {costBreakdown.map((item) => (
+                <div key={item.label} className="flex items-center justify-between text-slate-300">
+                  <span>{item.label}</span>
+                  <span className="font-mono text-slate-200">${item.cost}/mo</span>
+                </div>
+              ))}
+              <div className="flex items-center justify-between pt-1.5 border-t border-slate-800 font-bold">
+                <span className="text-white">Total Monthly Estimate</span>
+                <span className={`font-mono ${budgetPass ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  ${totalMonthlyCost}/mo
+                </span>
               </div>
             </div>
           </div>
@@ -578,10 +641,12 @@ export const SystemDesignSimulatorView: React.FC<SystemDesignSimulatorViewProps>
               <span>Architectural Diagnostics & Bottlenecks</span>
             </h3>
 
-            {alerts.length === 0 ? (
+            {alerts.length === 0 && allCriteriaMet ? (
               <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-emerald-300 text-xs flex items-center space-x-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Optimal Architecture: Traffic flows smoothly through CDN, Load Balancer, and Redis Cache. Zero bottlenecks detected!</span>
+                <span>
+                  Meets All Scenario Targets: Latency (~{calculatedLatency}ms), error rate ({calculatedErrorRate}%), and rough monthly spend (${totalMonthlyCost}/mo) satisfy this level&rsquo;s SLA and budget.
+                </span>
               </div>
             ) : (
               <div className="space-y-2">

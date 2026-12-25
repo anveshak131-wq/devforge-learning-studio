@@ -326,7 +326,7 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
   // ================= PAYWALL BARRIER VIEW =================
   if (!isPurchased) {
     return (
-      <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 font-sans p-6 md:p-12 items-center justify-center">
+      <div className="flex flex-col min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] overflow-y-auto bg-slate-950 font-sans p-4 sm:p-6 md:p-12 items-center justify-center">
         {paymentError && (
           <div className="max-w-2xl w-full mb-6 p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs flex items-center justify-between shadow-lg">
             <div className="flex items-center space-x-2">
@@ -450,7 +450,7 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
   const isCurrentStepUnlocked = isMilestoneUnlocked(currentStepIndex);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-950 font-sans">
+    <div className="flex flex-col min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] lg:overflow-hidden bg-slate-950 font-sans">
       {/* Gating Toast Notice */}
       {gatingNotice && (
         <div className="px-4 py-2 bg-amber-950/80 border-b border-amber-500/30 text-amber-200 text-xs flex items-center justify-between animate-fadeIn">
@@ -562,9 +562,9 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
       </div>
 
       {/* Main Split Grid */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
         {/* Left Column: Milestone instructions (5 cols) */}
-        <div className="lg:col-span-5 h-full overflow-y-auto border-r border-slate-800 p-5 space-y-5 bg-slate-900/40">
+        <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto border-b lg:border-b-0 lg:border-r border-slate-800 p-4 sm:p-5 space-y-5 bg-slate-900/40">
           {!isCurrentStepUnlocked ? (
             <div className="p-6 rounded-2xl bg-slate-950/80 border border-amber-500/30 text-center space-y-4 my-8">
               <div className="w-12 h-12 rounded-full bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-400">

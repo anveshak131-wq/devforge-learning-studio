@@ -91,14 +91,14 @@ function mergeProgressRecords(existing: any, incoming: any) {
   const lastActiveDate =
     typeof i.lastActiveDate === 'string' && (!e.lastActiveDate || i.lastActiveDate >= e.lastActiveDate)
       ? i.lastActiveDate
-      : (e.lastActiveDate || new Date().toISOString().split('T')[0]);
+      : (e.lastActiveDate || '');
 
   return {
     xp: Math.min(500000, Math.max(0, Number(e.xp || 0), Number(i.xp || 0))),
     completedLessonIds: mergeUniqueStrings(e.completedLessonIds, i.completedLessonIds),
     completedMilestoneIds: mergeUniqueStrings(e.completedMilestoneIds, i.completedMilestoneIds),
     completedProjectIds: mergeUniqueStrings(e.completedProjectIds, i.completedProjectIds),
-    streakDays: Math.max(1, Number(e.streakDays || 1), Number(i.streakDays || 1)),
+    streakDays: Math.max(0, Number(e.streakDays || 0), Number(i.streakDays || 0)),
     lastActiveDate,
     savedCode,
     unlockedBadgeIds: mergeUniqueStrings(e.unlockedBadgeIds, i.unlockedBadgeIds),
@@ -106,6 +106,7 @@ function mergeProgressRecords(existing: any, incoming: any) {
     reviewedFlashcardIds: mergeUniqueStrings(e.reviewedFlashcardIds, i.reviewedFlashcardIds),
     completedBugIds: mergeUniqueStrings(e.completedBugIds, i.completedBugIds),
     completedDailySprintDates: mergeUniqueStrings(e.completedDailySprintDates, i.completedDailySprintDates),
+    completedDailySprintIds: mergeUniqueStrings(e.completedDailySprintIds, i.completedDailySprintIds),
     streakFreezeActive: Boolean(incomingIsNewer ? i.streakFreezeActive : e.streakFreezeActive),
     completedSystemDesignLevelIds: mergeUniqueStrings(e.completedSystemDesignLevelIds, i.completedSystemDesignLevelIds),
     completedLessonVersions: mergeVersionMaps(e.completedLessonVersions, i.completedLessonVersions),

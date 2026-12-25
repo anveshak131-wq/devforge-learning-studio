@@ -164,7 +164,7 @@ export const CertificateDiplomaCard: React.FC<CertificateDiplomaCardProps> = ({
           <div
             className={`font-serif italic text-sm sm:text-base ${theme.accentTextClass} print:text-black border-b border-slate-700 print:border-black pb-0.5 sm:pb-1`}
           >
-            DevForge Academic Council
+            DevForge Learning Studio
           </div>
           <span className="text-[9px] sm:text-[10px] text-slate-500 print:text-slate-600 uppercase tracking-wider block">
             {theme.boardSubtitle}

@@ -73,6 +73,8 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
 }) => {
   const [hydratedLesson, setHydratedLesson] = useState<Lesson | null>(null);
   const [loadingLessonContent, setLoadingLessonContent] = useState(false);
+  const [lessonLoadError, setLessonLoadError] = useState<string | null>(null);
+  const [lessonFetchNonce, setLessonFetchNonce] = useState(0);
   const [serverAccessDenied, setServerAccessDenied] = useState(false);
   const [coursePurchased, setCoursePurchased] = useState(() => PaymentService.isCoursePurchased(track.id, currentUser));
   const [pendingCheckpointQuiz, setPendingCheckpointQuiz] = useState<CourseQuiz | null>(null);
@@ -91,6 +93,7 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
   useEffect(() => {
     let active = true;
     setServerAccessDenied(false);
+    setLessonLoadError(null);
 
     if (!propLesson.requiresServerContent || (!isFreePreview && !coursePurchased)) {
       setHydratedLesson(null);
@@ -99,22 +102,32 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
     }
 
     setLoadingLessonContent(true);
-    CourseStorageService.fetchFullLesson(track.id, propLesson.id).then(res => {
-      if (!active) return;
-      setLoadingLessonContent(false);
-      if (res.success && res.lesson) {
-        setHydratedLesson(res.lesson);
-        setServerAccessDenied(false);
-      } else if (res.requiresAuth || res.requiresPurchase) {
-        setHydratedLesson(null);
-        setServerAccessDenied(true);
-      }
-    });
+    CourseStorageService.fetchFullLesson(track.id, propLesson.id)
+      .then(res => {
+        if (!active) return;
+        setLoadingLessonContent(false);
+        if (res.success && res.lesson) {
+          setHydratedLesson(res.lesson);
+          setServerAccessDenied(false);
+          setLessonLoadError(null);
+        } else if (res.requiresAuth || res.requiresPurchase) {
+          setHydratedLesson(null);
+          setServerAccessDenied(true);
+        } else {
+          setHydratedLesson(null);
+          setLessonLoadError(res.error || 'Could not load lesson materials. Please retry.');
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        setLoadingLessonContent(false);
+        setLessonLoadError('Network error while loading lesson content. Check your connection and retry.');
+      });
 
     return () => {
       active = false;
     };
-  }, [track.id, propLesson.id, propLesson.requiresServerContent, isFreePreview, coursePurchased]);
+  }, [track.id, propLesson.id, propLesson.requiresServerContent, isFreePreview, coursePurchased, lessonFetchNonce]);
 
   // Course Outline Sidebar Drawer state
   const [isOutlineOpen, setIsOutlineOpen] = useState(false);
@@ -414,9 +427,9 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
   }, [isReadyToSubmit, nextLesson, lesson.id, lesson.xp]);
 
   return (
-    <div className="flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden bg-slate-950 font-sans relative">
+    <div className="flex flex-col min-h-[calc(100vh-3.5rem)] lg:h-[calc(100vh-3.5rem)] lg:overflow-hidden bg-slate-950 font-sans relative">
       {/* Sub-header / Wayfinding bar */}
-      <div className="h-12 border-b border-slate-800 bg-slate-900/90 backdrop-blur px-4 flex items-center justify-between text-xs select-none z-20">
+      <div className="min-h-12 border-b border-slate-800 bg-slate-900/90 backdrop-blur px-3 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs select-none z-20">
         {/* Left: Outline Drawer Toggle + Breadcrumb */}
         <div className="flex items-center space-x-3">
           <button
@@ -723,15 +736,50 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
           }}
         />
       ) : loadingLessonContent && lesson.requiresServerContent ? (
-        <div className="flex-1 flex items-center justify-center bg-slate-950 text-slate-400 text-xs font-mono">
-          Verifying enrollment & loading lesson workspace...
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 p-4 gap-4 bg-slate-950 animate-pulse">
+          <div className="lg:col-span-5 space-y-4 p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <div className="h-5 w-1/3 rounded bg-slate-800" />
+            <div className="h-7 w-4/5 rounded bg-slate-800" />
+            <div className="aspect-video w-full rounded-xl bg-slate-800/80" />
+            <div className="h-24 w-full rounded-xl bg-slate-800/60" />
+          </div>
+          <div className="lg:col-span-7 flex flex-col gap-3">
+            <div className="flex-1 min-h-[300px] rounded-xl bg-slate-900/60 border border-slate-800" />
+            <div className="h-56 rounded-xl bg-slate-900/60 border border-slate-800" />
+          </div>
+        </div>
+      ) : lessonLoadError && lesson.requiresServerContent ? (
+        <div className="flex-1 flex items-center justify-center p-6 bg-slate-950">
+          <div className="max-w-md w-full rounded-2xl bg-slate-900 border border-rose-500/40 p-6 text-center space-y-4">
+            <AlertTriangle className="w-10 h-10 text-rose-400 mx-auto" />
+            <div className="space-y-1">
+              <h2 className="text-base font-bold text-white">Failed to Load Lesson</h2>
+              <p className="text-xs text-slate-400 leading-relaxed">{lessonLoadError}</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setLessonFetchNonce((n) => n + 1)}
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition"
+              >
+                Retry Loading Lesson
+              </button>
+              <button
+                type="button"
+                onClick={onBackToTracks}
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition"
+              >
+                Back to Courses
+              </button>
+            </div>
+          </div>
         </div>
       ) : (
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:overflow-hidden">
         {/* ========================================================= */}
         {/* LEFT COLUMN: THE GUIDE (Concept + Example + Task + Hints) */}
         {/* ========================================================= */}
-        <div className="lg:col-span-5 h-full overflow-y-auto border-r border-slate-800 p-5 space-y-6 bg-slate-900/40">
+        <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto border-b lg:border-b-0 lg:border-r border-slate-800 p-4 sm:p-5 space-y-6 bg-slate-900/40">
           {/* Header Title & Badges */}
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1245,9 +1293,9 @@ export const LessonWorkspace: React.FC<LessonWorkspaceProps> = ({
         {/* ========================================================= */}
         {/* RIGHT COLUMN: CODE EDITOR & OUTPUT CONSOLE                */}
         {/* ========================================================= */}
-        <div className="lg:col-span-7 h-full flex flex-col overflow-hidden p-3 gap-3 bg-slate-950">
+        <div className="lg:col-span-7 lg:h-full flex flex-col lg:overflow-hidden p-3 gap-3 bg-slate-950">
           {/* Top: Monaco Code Editor */}
-          <div className="flex-1 min-h-[300px]">
+          <div className="flex-1 min-h-[340px]">
             <CodeEditor
               code={code}
               onChange={handleCodeChange}

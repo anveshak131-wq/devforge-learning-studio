@@ -44,11 +44,23 @@ export const LectureMediaViewer: React.FC<LectureMediaViewerProps> = ({
   const [blobUrl, setBlobUrl] = useState<string | null>(null);
   const [loadingBlob, setLoadingBlob] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [frameLoaded, setFrameLoaded] = useState(false);
+  const [frameSlow, setFrameSlow] = useState(false);
+  const [frameRetryKey, setFrameRetryKey] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { type: configuredType, media: activeMedia } = resolveMediaSlot(media, legacyVideoUrl);
 
   const effectiveType = activeTab || (configuredType !== 'none' ? configuredType : 'slides');
+
+  useEffect(() => {
+    setFrameLoaded(false);
+    setFrameSlow(false);
+    const timer = setTimeout(() => {
+      setFrameSlow(true);
+    }, 7000);
+    return () => clearTimeout(timer);
+  }, [effectiveType, activeMedia.slidesUrl, activeMedia.slidesRawInput, blobUrl, frameRetryKey]);
 
   // Load local slide deck from IndexedDB if uploaded PDF
   useEffect(() => {
@@ -198,12 +210,44 @@ export const LectureMediaViewer: React.FC<LectureMediaViewerProps> = ({
           </div>
         </div>
 
-        <div className={`relative w-full bg-slate-950 ${isFullscreen ? 'flex-1' : 'aspect-video'}`}>
+        <div className={`relative w-full bg-slate-900 ${isFullscreen ? 'flex-1' : 'aspect-video'}`}>
+          {!frameLoaded && (
+            <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-4 bg-slate-900 space-y-3">
+              <div className="w-full max-w-sm space-y-2 animate-pulse">
+                <div className="h-3.5 w-1/2 mx-auto rounded bg-slate-800" />
+                <div className="h-24 w-full rounded-xl bg-slate-800/70" />
+              </div>
+              <p className="text-xs text-slate-400 font-mono">Loading PDF viewer...</p>
+              {frameSlow && (
+                <div className="flex items-center gap-2">
+                  <a
+                    href={directPdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold"
+                  >
+                    Open PDF Externally
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setFrameRetryKey((k) => k + 1)}
+                    className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold"
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
           <iframe
+            key={frameRetryKey}
             src={`${directPdfUrl}#toolbar=1&navpanes=0&scrollbar=1&view=FitH`}
             title={activeMedia.slidesTitle || lessonTitle}
-            className="absolute inset-0 w-full h-full border-0 bg-slate-900"
-            loading="lazy"
+            onLoad={() => {
+              setFrameLoaded(true);
+              setFrameSlow(false);
+            }}
+            className={`absolute inset-0 w-full h-full border-0 bg-slate-900 transition-opacity duration-300 ${frameLoaded ? 'opacity-100' : 'opacity-0'}`}
           />
         </div>
       </div>
@@ -288,13 +332,48 @@ export const LectureMediaViewer: React.FC<LectureMediaViewerProps> = ({
       </div>
 
       {/* Main Slide Deck Presentation Area */}
-      <div className={`relative w-full bg-slate-950 ${isFullscreen ? 'flex-1' : 'aspect-video'}`}>
+      <div className={`relative w-full bg-slate-900 ${isFullscreen ? 'flex-1' : 'aspect-video'}`}>
+        {!frameLoaded && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/30 space-y-3 text-center">
+            <div className="w-full max-w-sm space-y-2 animate-pulse">
+              <div className="h-3 w-1/3 mx-auto rounded bg-slate-800" />
+              <div className="h-24 w-full rounded-xl bg-slate-800/80 border border-slate-700/50" />
+            </div>
+            <p className="text-xs text-slate-300 font-mono">Loading slide deck...</p>
+            {frameSlow && (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {externalUrl && (
+                  <a
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold inline-flex items-center space-x-1"
+                  >
+                    <span>Open Slides in New Tab</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setFrameRetryKey((k) => k + 1)}
+                  className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold"
+                >
+                  Retry Embed
+                </button>
+              </div>
+            )}
+          </div>
+        )}
         <iframe
+          key={frameRetryKey}
           src={embedUrl}
           title={activeMedia.slidesTitle || lessonTitle}
-          className="absolute inset-0 w-full h-full border-0 bg-slate-950"
+          onLoad={() => {
+            setFrameLoaded(true);
+            setFrameSlow(false);
+          }}
+          className={`absolute inset-0 w-full h-full border-0 bg-slate-900 transition-opacity duration-300 ${frameLoaded ? 'opacity-100' : 'opacity-0'}`}
           allowFullScreen
-          loading="lazy"
         />
       </div>
 

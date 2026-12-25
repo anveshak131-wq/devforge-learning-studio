@@ -601,7 +601,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                    Proctored Accreditation
+                    Proctored Assessment
                   </span>
                   <span className="text-xs font-mono text-slate-500">
                     300-Question Stratified Pool
@@ -611,7 +611,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
                   {trackId.toUpperCase()} Final Certification Exam
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-400">
-                  Earn an accredited, recruiter-verified credential with Distinction and Honors badges.
+                  Earn a DevForge completion certificate stamped with Distinction or Honors based on your proctored score.
                 </p>
               </div>
 
@@ -1108,8 +1108,8 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
                 </h3>
                 <p className="text-xs text-slate-400 max-w-md mx-auto">
                   {attemptResult.passed
-                    ? 'Your official score has been stamped on your verifiable digital certificate.'
-                    : 'A minimum of 70% is required for accreditation. Review your weak areas below and retake.'}
+                    ? 'Your score has been stamped on your DevForge digital certificate.'
+                    : 'A minimum of 70% is required to pass the certification exam. Review your weak areas below and retake.'}
                 </p>
               </div>
 
@@ -1143,7 +1143,7 @@ export const ProctoredExamModal: React.FC<ProctoredExamModalProps> = ({
             <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex items-start space-x-3 text-xs text-slate-400">
               <Lock className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
               <div>
-                <strong className="text-slate-300">Secret Answer Policy:</strong> In accordance with industry accreditation standards, individual questions and answer keys are withheld to keep the 300-question pool leak-proof. Review your competency domain mastery below.
+                <strong className="text-slate-300">Assessment Integrity Policy:</strong> Individual questions and answer keys are withheld to keep the 300-question pool confidential. Review your competency domain mastery below.
               </div>
             </div>
 

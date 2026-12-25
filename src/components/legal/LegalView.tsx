@@ -13,7 +13,9 @@ import {
   Sparkles
 } from 'lucide-react';
 
-export type LegalTab = 'terms' | 'privacy' | 'refund' | 'contact';
+import { getSiteUrl, SITE_CONFIG } from '../../config/site';
+
+export type LegalTab = 'about' | 'terms' | 'privacy' | 'refund' | 'contact';
 
 interface LegalViewProps {
   initialTab?: LegalTab;
@@ -72,20 +74,32 @@ export const LegalView: React.FC<LegalViewProps> = ({
         {/* Tab Selector */}
         <div className="flex flex-wrap gap-2 p-1.5 rounded-xl bg-slate-900/90 border border-slate-800">
           <button
+            onClick={() => handleTabChange('about')}
+            className={`flex-1 min-w-[120px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
+              activeTab === 'about'
+                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+            }`}
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>About Us</span>
+          </button>
+
+          <button
             onClick={() => handleTabChange('terms')}
-            className={`flex-1 min-w-[140px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
+            className={`flex-1 min-w-[120px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
               activeTab === 'terms'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
             }`}
           >
             <FileText className="w-4 h-4" />
-            <span>Terms & Conditions</span>
+            <span>Terms &amp; Conditions</span>
           </button>
 
           <button
             onClick={() => handleTabChange('privacy')}
-            className={`flex-1 min-w-[140px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
+            className={`flex-1 min-w-[120px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
               activeTab === 'privacy'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -97,19 +111,19 @@ export const LegalView: React.FC<LegalViewProps> = ({
 
           <button
             onClick={() => handleTabChange('refund')}
-            className={`flex-1 min-w-[140px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
+            className={`flex-1 min-w-[120px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
               activeTab === 'refund'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
             }`}
           >
             <RotateCcw className="w-4 h-4" />
-            <span>Cancellation & Refund</span>
+            <span>Cancellation &amp; Refund</span>
           </button>
 
           <button
             onClick={() => handleTabChange('contact')}
-            className={`flex-1 min-w-[140px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
+            className={`flex-1 min-w-[120px] px-4 py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center space-x-2 ${
               activeTab === 'contact'
                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
@@ -119,6 +133,47 @@ export const LegalView: React.FC<LegalViewProps> = ({
             <span>Contact Us</span>
           </button>
         </div>
+
+        {/* Tab 0: About Us */}
+        {activeTab === 'about' && (
+          <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 text-xs sm:text-sm leading-relaxed">
+            <div className="border-b border-slate-800 pb-4">
+              <h2 className="text-xl font-bold text-white flex items-center space-x-2">
+                <Sparkles className="w-5 h-5 text-indigo-400" />
+                <span>About DevForge Learning Studio</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-1">
+                Independent interactive software engineering practice platform built and operated from India.
+              </p>
+            </div>
+
+            <section className="space-y-2">
+              <h3 className="font-bold text-white text-sm">Who Runs DevForge</h3>
+              <p className="text-slate-300">
+                DevForge Learning Studio is an independent coding education platform created and maintained by <strong>Anvesh Koganti</strong> (PrivateToolbox / DevForge Studio). Our goal is to make hands-on programming practice accessible directly in the browser without setup friction.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h3 className="font-bold text-white text-sm">How Our Platform Works</h3>
+              <ul className="list-disc pl-5 space-y-1.5 text-slate-300">
+                <li><strong>Learn by Running Code</strong>: Every lesson combines plain-language explanations, slides or worked examples, and an interactive in-browser code runner with instant test verification.</li>
+                <li><strong>Free Open Access Tools</strong>: Topics 1–3 of every track, our multi-language Code Playground, Daily Code Sprint, Bug Hunter PR Arena, Study Center, and Skill Tree Roadmap are free to try without signing up.</li>
+                <li><strong>Honest Progress &amp; Credentials</strong>: Progress, XP, and streaks reflect only verified actions completed on your device or signed-in account. Certificates document track completion on DevForge and are non-accredited credentials verifiable via their Credential ID lookup page.</li>
+              </ul>
+            </section>
+
+            <section className="space-y-2">
+              <h3 className="font-bold text-white text-sm">Reach Us Directly</h3>
+              <p className="text-slate-300">
+                Questions, bug reports, or billing support requests can be sent anytime to{' '}
+                <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-indigo-300 underline font-mono">
+                  {SITE_CONFIG.contactEmail}
+                </a>.
+              </p>
+            </section>
+          </div>
+        )}
 
         {/* Tab 1: Terms & Conditions */}
         {activeTab === 'terms' && (
@@ -136,7 +191,7 @@ export const LegalView: React.FC<LegalViewProps> = ({
             <section className="space-y-2">
               <h3 className="font-bold text-white text-sm">1. Acceptance of Agreement</h3>
               <p>
-                By accessing, browsing, or registering on <strong>DevForge Learning Studio</strong> (&ldquo;DevForge&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), located at <code>https://devforge-65f.pages.dev</code>, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions and our Privacy Policy.
+                By accessing, browsing, or registering on <strong>DevForge Learning Studio</strong> (&ldquo;DevForge&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), located at <code>{getSiteUrl()}</code>, you acknowledge that you have read, understood, and agree to be bound by these Terms and Conditions and our Privacy Policy.
               </p>
             </section>
 
@@ -151,7 +206,7 @@ export const LegalView: React.FC<LegalViewProps> = ({
               <h3 className="font-bold text-white text-sm">3. Course Access & Pricing Model</h3>
               <ul className="list-disc pl-5 space-y-1.5 text-slate-300">
                 <li><strong>Free Preview Topics</strong>: Topics 1, 2, and 3 of every curriculum track are provided free of charge for prospective learners to assess quality and compatibility.</li>
-                <li><strong>Full Course Pass</strong>: Topics 4 through 150, guided projects, and accredited completion certificates are accessible via a one-time payment of <strong>₹199 per course</strong>.</li>
+                <li><strong>Full Course Pass</strong>: Topics 4 through 150, guided projects, and DevForge completion certificates are accessible via a one-time payment of <strong>₹199 per course</strong>.</li>
                 <li><strong>Lifetime Ownership</strong>: Course purchases are strictly one-time payments granting permanent, non-expiring access. There are no recurring subscription charges or hidden renewal fees.</li>
               </ul>
             </section>
@@ -220,7 +275,7 @@ export const LegalView: React.FC<LegalViewProps> = ({
               </p>
               <ul className="list-disc pl-5 space-y-1 text-slate-300">
                 <li>Authenticate your identity and restore your coding progress across devices.</li>
-                <li>Stamp your legal name on accredited course certificates.</li>
+                <li>Stamp your chosen recipient name on DevForge completion certificates.</li>
                 <li>Deliver order confirmations and critical service updates.</li>
               </ul>
               <p className="text-slate-400 text-xs">
@@ -267,7 +322,7 @@ export const LegalView: React.FC<LegalViewProps> = ({
             <section className="space-y-2">
               <h3 className="font-bold text-white text-sm">2. Digital Goods Policy (All Sales Final)</h3>
               <p>
-                Because full course access (₹199 per course pass) delivers immediate, non-revocable digital access to interactive lessons, capstone projects, and accredited certificate generation, <strong>all course purchases are final and non-refundable</strong> once unlocked.
+                Because full course access (₹199 per course pass) delivers immediate, non-revocable digital access to interactive lessons, capstone projects, and DevForge certificate generation, <strong>all course purchases are final and non-refundable</strong> once unlocked.
               </p>
             </section>
 
@@ -340,9 +395,9 @@ export const LegalView: React.FC<LegalViewProps> = ({
                   <span className="text-slate-400">Trading / Platform Name:</span>
                   <span className="font-semibold text-white">DevForge Learning Studio</span>
                 </div>
-                <div className="flex justify-between border-b border-slate-800/80 pb-2">
+                <div className="flex justify-between border-b border-slate-800/80 pb-2 gap-2">
                   <span className="text-slate-400">Website Address:</span>
-                  <span className="font-semibold text-indigo-300 font-mono">https://devforge-65f.pages.dev</span>
+                  <span className="font-semibold text-indigo-300 font-mono truncate">{getSiteUrl()}</span>
                 </div>
                 <div className="flex justify-between border-b border-slate-800/80 pb-2">
                   <span className="text-slate-400">Primary Product:</span>

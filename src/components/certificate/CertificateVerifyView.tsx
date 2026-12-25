@@ -311,7 +311,7 @@ export const CertificateVerifyView: React.FC<CertificateVerifyViewProps> = ({
                   <h3 className="text-xs font-bold uppercase tracking-wider">Issuing Institution</h3>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  DevForge Academy of Software Engineering. Permanent public record accessible worldwide.
+                  DevForge Learning Studio (independent, non-accredited online coding platform). Confirms recorded completion for the credential ID above.
                 </p>
               </div>
             </div>

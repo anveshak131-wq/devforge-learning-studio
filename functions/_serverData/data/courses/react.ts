@@ -2,7 +2,7 @@ import { Track } from '../../types';
 
 export const REACT_TRACK: Track = {
   id: "react",
-  title: "React 19: Modern Frontend Architecture (150 Topics)",
+  title: "React 19: Modern Frontend Architecture (155 Topics)",
   slug: "react",
   language: "react",
   icon: "Layers",
@@ -21,7 +21,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The React Mental Model: UI as a Function of State in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The React Mental Model: UI as a Function of State in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The React Mental Model",
       "React 19"
@@ -63,7 +63,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master JSX Syntax: HTML Inside JavaScript in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master JSX Syntax: HTML Inside JavaScript in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "JSX Syntax",
       "React 19"
@@ -105,7 +105,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Embedding JavaScript Expressions in JSX with {} in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Embedding JavaScript Expressions in JSX with {} in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Embedding JavaScript Expressions in JSX with {}",
       "React 19"
@@ -147,7 +147,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master JSX Attribute Conventions: className & camelCase in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master JSX Attribute Conventions: className & camelCase in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "JSX Attribute Conventions",
       "React 19"
@@ -189,7 +189,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master React Fragments (<>...</>) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React Fragments (<>...</>) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React Fragments (<>...</>)",
       "React 19"
@@ -231,7 +231,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Function Components: The Modern Standard in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Function Components: The Modern Standard in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Function Components",
       "React 19"
@@ -273,7 +273,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Components as Pure Functions in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Components as Pure Functions in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Components as Pure Functions",
       "React 19"
@@ -315,7 +315,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Importing & Exporting Components in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Importing & Exporting Components in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Importing & Exporting Components",
       "React 19"
@@ -357,7 +357,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Conditional Rendering with Ternary (? :) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Conditional Rendering with Ternary (? :) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Conditional Rendering with Ternary (?",
       "React 19"
@@ -399,7 +399,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Conditional Rendering with Logical AND (&&) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Conditional Rendering with Logical AND (&&) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Conditional Rendering with Logical AND (&&)",
       "React 19"
@@ -441,7 +441,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Rendering Lists with Array.prototype.map() in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Rendering Lists with Array.prototype.map() in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Rendering Lists with Array.prototype.map()",
       "React 19"
@@ -483,7 +483,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master The Crucial Role of Keys in Lists in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Crucial Role of Keys in Lists in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Crucial Role of Keys in Lists",
       "React 19"
@@ -525,7 +525,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Why Array Index Keys Cause Subtle Bugs in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Why Array Index Keys Cause Subtle Bugs in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Why Array Index Keys Cause Subtle Bugs",
       "React 19"
@@ -567,7 +567,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master JSX Under the Hood: React.createElement in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master JSX Under the Hood: React.createElement in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "JSX Under the Hood",
       "React 19"
@@ -609,7 +609,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 3,
     "xp": 20,
-    "description": "Master Module 1 Review: Component Architecture in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Module 1 Review: Component Architecture in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Module 1 Review",
       "React 19"
@@ -651,7 +651,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Passing Props to Child Components in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Passing Props to Child Components in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Passing Props to Child Components",
       "React 19"
@@ -693,7 +693,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Destructuring Props in Function Signatures in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Destructuring Props in Function Signatures in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Destructuring Props in Function Signatures",
       "React 19"
@@ -735,7 +735,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Default Prop Values in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Default Prop Values in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Default Prop Values",
       "React 19"
@@ -777,7 +777,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Special children Prop in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Special children Prop in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Special children Prop",
       "React 19"
@@ -819,7 +819,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Passing Functions as Props (Callbacks) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Passing Functions as Props (Callbacks) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Passing Functions as Props (Callbacks)",
       "React 19"
@@ -861,7 +861,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Lifting Events from Child to Parent in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Lifting Events from Child to Parent in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Lifting Events from Child to Parent",
       "React 19"
@@ -903,7 +903,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Prop Spreading with {...props} in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Prop Spreading with {...props} in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Prop Spreading with {...props}",
       "React 19"
@@ -945,7 +945,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Prop Drilling Challenge in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Prop Drilling Challenge in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Prop Drilling Challenge",
       "React 19"
@@ -987,7 +987,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Container vs Presentational Components in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Container vs Presentational Components in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Container vs Presentational Components",
       "React 19"
@@ -1029,7 +1029,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Slot Pattern with Named JSX Props in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Slot Pattern with Named JSX Props in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Slot Pattern with Named JSX Props",
       "React 19"
@@ -1071,7 +1071,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Specialized Components Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Specialized Components Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Specialized Components Pattern",
       "React 19"
@@ -1113,7 +1113,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Render Props Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Render Props Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Render Props Pattern",
       "React 19"
@@ -1155,7 +1155,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Immutable Props Rule in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Immutable Props Rule in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Immutable Props Rule",
       "React 19"
@@ -1197,7 +1197,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Props Validation Concepts in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Props Validation Concepts in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Props Validation Concepts",
       "React 19"
@@ -1239,7 +1239,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Foundations",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Module 2 Review: Clean Composition in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Module 2 Review: Clean Composition in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Module 2 Review",
       "React 19"
@@ -1281,7 +1281,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The useState Hook: Component Memory in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useState Hook: Component Memory in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useState Hook",
       "React 19"
@@ -1323,7 +1323,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master State vs Normal Variables in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master State vs Normal Variables in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "State vs Normal Variables",
       "React 19"
@@ -1365,7 +1365,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Updating State Triggers Re-render in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Updating State Triggers Re-render in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Updating State Triggers Re-render",
       "React 19"
@@ -1407,7 +1407,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The Functional Updater: prev => prev + 1 in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Functional Updater: prev => prev + 1 in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Functional Updater",
       "React 19"
@@ -1449,7 +1449,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Multiple Independent State Variables in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Multiple Independent State Variables in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Multiple Independent State Variables",
       "React 19"
@@ -1491,7 +1491,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Managing Object State with Object Spread in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Managing Object State with Object Spread in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Managing Object State with Object Spread",
       "React 19"
@@ -1533,7 +1533,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Managing Array State Without Mutations in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Managing Array State Without Mutations in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Managing Array State Without Mutations",
       "React 19"
@@ -1575,7 +1575,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Removing Items with .filter() in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Removing Items with .filter() in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Removing Items with .filter()",
       "React 19"
@@ -1617,7 +1617,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Updating Array Items by ID with .map() in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Updating Array Items by ID with .map() in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Updating Array Items by ID with .map()",
       "React 19"
@@ -1659,7 +1659,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Lifting State Up to Common Parent in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Lifting State Up to Common Parent in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Lifting State Up to Common Parent",
       "React 19"
@@ -1701,7 +1701,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Derived State vs Redundant State in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Derived State vs Redundant State in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Derived State vs Redundant State",
       "React 19"
@@ -1743,7 +1743,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Controlled Inputs: Value + onChange in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Controlled Inputs: Value + onChange in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Controlled Inputs",
       "React 19"
@@ -1785,7 +1785,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Multi-Field Form Handling Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Multi-Field Form Handling Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Multi-Field Form Handling Pattern",
       "React 19"
@@ -1827,7 +1827,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Resetting State with Component Keys in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Resetting State with Component Keys in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Resetting State with Component Keys",
       "React 19"
@@ -1869,7 +1869,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master State Batching in React 18 & 19 in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master State Batching in React 18 & 19 in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "State Batching in React 18 & 19",
       "React 19"
@@ -1911,7 +1911,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Understanding Side Effects in React in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Understanding Side Effects in React in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Understanding Side Effects in React",
       "React 19"
@@ -1953,7 +1953,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The useEffect Hook Syntax in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useEffect Hook Syntax in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useEffect Hook Syntax",
       "React 19"
@@ -1995,7 +1995,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Running on Mount Only: Empty Dependencies [] in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Running on Mount Only: Empty Dependencies [] in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Running on Mount Only",
       "React 19"
@@ -2037,7 +2037,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Running on Dependency Change: [dep1, dep2] in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Running on Dependency Change: [dep1, dep2] in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Running on Dependency Change",
       "React 19"
@@ -2079,7 +2079,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Effect Cleanup Functions in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Effect Cleanup Functions in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Effect Cleanup Functions",
       "React 19"
@@ -2121,7 +2121,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Fetching Data with useEffect & Fetch API in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Fetching Data with useEffect & Fetch API in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Fetching Data with useEffect & Fetch API",
       "React 19"
@@ -2163,7 +2163,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Loading and Error States Handling in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Loading and Error States Handling in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Loading and Error States Handling",
       "React 19"
@@ -2205,7 +2205,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Preventing Race Conditions with AbortController in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Preventing Race Conditions with AbortController in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Preventing Race Conditions with AbortController",
       "React 19"
@@ -2247,7 +2247,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Infinite Effect Loop Pitfall in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Infinite Effect Loop Pitfall in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Infinite Effect Loop Pitfall",
       "React 19"
@@ -2289,7 +2289,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Synchronizing with Document Title in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Synchronizing with Document Title in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Synchronizing with Document Title",
       "React 19"
@@ -2331,7 +2331,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Synchronizing with localStorage in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Synchronizing with localStorage in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Synchronizing with localStorage",
       "React 19"
@@ -2373,7 +2373,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Listening to Global Window Events in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Listening to Global Window Events in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Listening to Global Window Events",
       "React 19"
@@ -2415,7 +2415,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master useLayoutEffect: Synchronous DOM Measurement in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master useLayoutEffect: Synchronous DOM Measurement in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "useLayoutEffect",
       "React 19"
@@ -2457,7 +2457,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The useEffectEvent Separation Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useEffectEvent Separation Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useEffectEvent Separation Pattern",
       "React 19"
@@ -2499,7 +2499,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Core",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master When NOT to Use useEffect (Anti-Patterns) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master When NOT to Use useEffect (Anti-Patterns) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "When NOT to Use useEffect (Anti-Patterns)",
       "React 19"
@@ -2541,7 +2541,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master The useRef Hook: Mutable Persistent Values in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useRef Hook: Mutable Persistent Values in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useRef Hook",
       "React 19"
@@ -2583,7 +2583,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Ref vs State: The Core Distinction in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Ref vs State: The Core Distinction in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Ref vs State",
       "React 19"
@@ -2625,7 +2625,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Accessing Real DOM Nodes with ref in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Accessing Real DOM Nodes with ref in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Accessing Real DOM Nodes with ref",
       "React 19"
@@ -2667,7 +2667,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Programmatic Input Focus on Mount in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Programmatic Input Focus on Mount in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Programmatic Input Focus on Mount",
       "React 19"
@@ -2709,7 +2709,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Scrolling Elements into View in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Scrolling Elements into View in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Scrolling Elements into View",
       "React 19"
@@ -2751,7 +2751,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Measuring DOM Elements with getBoundingClientRect in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Measuring DOM Elements with getBoundingClientRect in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Measuring DOM Elements with getBoundingClientRect",
       "React 19"
@@ -2793,7 +2793,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Storing Timer IDs in Refs in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Storing Timer IDs in Refs in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Storing Timer IDs in Refs",
       "React 19"
@@ -2835,7 +2835,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Tracking Previous State with useRef in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Tracking Previous State with useRef in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Tracking Previous State with useRef",
       "React 19"
@@ -2877,7 +2877,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Tracking Component Mount Status in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Tracking Component Mount Status in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Tracking Component Mount Status",
       "React 19"
@@ -2919,7 +2919,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Uncontrolled Inputs with useRef in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Uncontrolled Inputs with useRef in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Uncontrolled Inputs with useRef",
       "React 19"
@@ -2961,7 +2961,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Exposing Custom Handles with useImperativeHandle in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Exposing Custom Handles with useImperativeHandle in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Exposing Custom Handles with useImperativeHandle",
       "React 19"
@@ -3003,7 +3003,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Forwarding Refs with forwardRef (React 18 & 19) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Forwarding Refs with forwardRef (React 18 & 19) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Forwarding Refs with forwardRef (React 18 & 19)",
       "React 19"
@@ -3045,7 +3045,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Click Outside Detection with Refs in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Click Outside Detection with Refs in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Click Outside Detection with Refs",
       "React 19"
@@ -3087,7 +3087,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Ref Callbacks: Dynamic Ref Attachment in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Ref Callbacks: Dynamic Ref Attachment in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Ref Callbacks",
       "React 19"
@@ -3129,7 +3129,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 4,
     "xp": 25,
-    "description": "Master Ref Best Practices & Safety in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Ref Best Practices & Safety in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Ref Best Practices & Safety",
       "React 19"
@@ -3171,7 +3171,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The Context Mental Model: Teleporting Data in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Context Mental Model: Teleporting Data in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Context Mental Model",
       "React 19"
@@ -3213,7 +3213,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Creating Context with createContext in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Creating Context with createContext in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Creating Context with createContext",
       "React 19"
@@ -3255,7 +3255,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Providing Context with Context.Provider in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Providing Context with Context.Provider in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Providing Context with Context.Provider",
       "React 19"
@@ -3297,7 +3297,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Consuming Context with useContext Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Consuming Context with useContext Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Consuming Context with useContext Hook",
       "React 19"
@@ -3339,7 +3339,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Custom Context Provider Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Custom Context Provider Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Custom Context Provider Pattern",
       "React 19"
@@ -3381,7 +3381,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Custom Hook Pattern (useTheme / useAuth) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Custom Hook Pattern (useTheme / useAuth) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Custom Hook Pattern (useTheme / useAuth)",
       "React 19"
@@ -3423,7 +3423,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Combining Context with useState for Dynamic Updates in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Combining Context with useState for Dynamic Updates in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Combining Context with useState for Dynamic Updates",
       "React 19"
@@ -3465,7 +3465,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Theme Switcher Context Architecture in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Theme Switcher Context Architecture in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Theme Switcher Context Architecture",
       "React 19"
@@ -3507,7 +3507,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Authentication Context Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Authentication Context Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Authentication Context Pattern",
       "React 19"
@@ -3549,7 +3549,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Shopping Cart Context Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Shopping Cart Context Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Shopping Cart Context Pattern",
       "React 19"
@@ -3591,7 +3591,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Context Re-render Characteristics in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Context Re-render Characteristics in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Context Re-render Characteristics",
       "React 19"
@@ -3633,7 +3633,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Splitting Contexts: State vs Dispatch in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Splitting Contexts: State vs Dispatch in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Splitting Contexts",
       "React 19"
@@ -3675,7 +3675,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Memoizing Context Provider Values in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Memoizing Context Provider Values in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Memoizing Context Provider Values",
       "React 19"
@@ -3717,7 +3717,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Context vs External State Managers (Redux / Zustand) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Context vs External State Managers (Redux / Zustand) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Context vs External State Managers (Redux / Zustand)",
       "React 19"
@@ -3759,7 +3759,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Module 6 Review: Scalable Context System in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Module 6 Review: Scalable Context System in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Module 6 Review",
       "React 19"
@@ -3801,7 +3801,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master The useReducer Mental Model in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useReducer Mental Model in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useReducer Mental Model",
       "React 19"
@@ -3843,7 +3843,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Action Objects and Action Types in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Action Objects and Action Types in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Action Objects and Action Types",
       "React 19"
@@ -3885,7 +3885,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Pure Reducer Function Rules in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Pure Reducer Function Rules in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Pure Reducer Function Rules",
       "React 19"
@@ -3927,7 +3927,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Handling State Transitions with Switch Statements in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Handling State Transitions with Switch Statements in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Handling State Transitions with Switch Statements",
       "React 19"
@@ -3969,7 +3969,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Initializing useReducer State (init function) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Initializing useReducer State (init function) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Initializing useReducer State (init function)",
       "React 19"
@@ -4011,7 +4011,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Combining useReducer with useContext in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Combining useReducer with useContext in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Combining useReducer with useContext",
       "React 19"
@@ -4053,7 +4053,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Undo / Redo State Machine Architecture in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Undo / Redo State Machine Architecture in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Undo / Redo State Machine Architecture",
       "React 19"
@@ -4095,7 +4095,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Multi-Step Form Wizard State Machine in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Multi-Step Form Wizard State Machine in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Multi-Step Form Wizard State Machine",
       "React 19"
@@ -4137,7 +4137,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Async Actions with useReducer & useEffect in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Async Actions with useReducer & useEffect in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Async Actions with useReducer & useEffect",
       "React 19"
@@ -4179,7 +4179,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Debugging with Action Logging Middleware in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Debugging with Action Logging Middleware in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Debugging with Action Logging Middleware",
       "React 19"
@@ -4221,7 +4221,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Reducer Composition Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Reducer Composition Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Reducer Composition Pattern",
       "React 19"
@@ -4263,7 +4263,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Action Creator Helper Functions in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Action Creator Helper Functions in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Action Creator Helper Functions",
       "React 19"
@@ -4305,7 +4305,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Discriminated Union Types for Reducers (TypeScript) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Discriminated Union Types for Reducers (TypeScript) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Discriminated Union Types for Reducers (TypeScript)",
       "React 19"
@@ -4347,7 +4347,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master useState vs useReducer Decision Guide in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master useState vs useReducer Decision Guide in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "useState vs useReducer Decision Guide",
       "React 19"
@@ -4389,7 +4389,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Intermediate",
     "estimatedMinutes": 5,
     "xp": 30,
-    "description": "Master Module 7 Review: Production Reducer Capstone in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Module 7 Review: Production Reducer Capstone in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Module 7 Review",
       "React 19"
@@ -4431,7 +4431,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Why Do React Components Re-render? in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Why Do React Components Re-render? in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Why Do React Components Re-render?",
       "React 19"
@@ -4473,7 +4473,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master React.memo for Pure Components in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React.memo for Pure Components in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React.memo for Pure Components",
       "React 19"
@@ -4515,7 +4515,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Custom Comparison in React.memo (areEqual) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Custom Comparison in React.memo (areEqual) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Custom Comparison in React.memo (areEqual)",
       "React 19"
@@ -4557,7 +4557,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Expensive Calculations with useMemo in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Expensive Calculations with useMemo in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Expensive Calculations with useMemo",
       "React 19"
@@ -4599,7 +4599,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master When NOT to Use useMemo in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master When NOT to Use useMemo in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "When NOT to Use useMemo",
       "React 19"
@@ -4641,7 +4641,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Memoizing Functions with useCallback in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Memoizing Functions with useCallback in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Memoizing Functions with useCallback",
       "React 19"
@@ -4683,7 +4683,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The Dependency Array Rules of Memoization in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Dependency Array Rules of Memoization in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Dependency Array Rules of Memoization",
       "React 19"
@@ -4725,7 +4725,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master React DevTools Profiler Mastery in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React DevTools Profiler Mastery in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React DevTools Profiler Mastery",
       "React 19"
@@ -4767,7 +4767,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Code Splitting with React.lazy and Suspense in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Code Splitting with React.lazy and Suspense in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Code Splitting with React.lazy and Suspense",
       "React 19"
@@ -4809,7 +4809,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Fallback Skeletons in Suspense in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Fallback Skeletons in Suspense in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Fallback Skeletons in Suspense",
       "React 19"
@@ -4851,7 +4851,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Virtualization for Massive Lists (TanStack Virtual) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Virtualization for Massive Lists (TanStack Virtual) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Virtualization for Massive Lists (TanStack Virtual)",
       "React 19"
@@ -4893,7 +4893,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Non-Blocking UI with useTransition Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Non-Blocking UI with useTransition Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Non-Blocking UI with useTransition Hook",
       "React 19"
@@ -4935,7 +4935,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Deferred Values with useDeferredValue Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Deferred Values with useDeferredValue Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Deferred Values with useDeferredValue Hook",
       "React 19"
@@ -4977,7 +4977,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Avoiding Anonymous Inline Functions in JSX in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Avoiding Anonymous Inline Functions in JSX in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Avoiding Anonymous Inline Functions in JSX",
       "React 19"
@@ -5019,7 +5019,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Optimizing Context: Granular Providers in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Optimizing Context: Granular Providers in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Optimizing Context",
       "React 19"
@@ -5061,7 +5061,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Component Structure Optimization (Composition Over Memo) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Component Structure Optimization (Composition Over Memo) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Component Structure Optimization (Composition Over Memo)",
       "React 19"
@@ -5103,7 +5103,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master React 19 Forget Compiler Concepts in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React 19 Forget Compiler Concepts in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React 19 Forget Compiler Concepts",
       "React 19"
@@ -5145,7 +5145,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Performance Capstone: 60 FPS Real-time Dashboard in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Performance Capstone: 60 FPS Real-time Dashboard in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Performance Capstone",
       "React 19"
@@ -5187,7 +5187,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The Rules of Hooks in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The Rules of Hooks in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The Rules of Hooks",
       "React 19"
@@ -5229,7 +5229,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Building Your First Custom Hook (useToggle) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Building Your First Custom Hook (useToggle) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Building Your First Custom Hook (useToggle)",
       "React 19"
@@ -5271,7 +5271,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useLocalStorage Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useLocalStorage Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useLocalStorage Hook",
       "React 19"
@@ -5313,7 +5313,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useWindowSize Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useWindowSize Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useWindowSize Hook",
       "React 19"
@@ -5355,7 +5355,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useDebounce Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useDebounce Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useDebounce Hook",
       "React 19"
@@ -5397,7 +5397,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useFetch / useAsync Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useFetch / useAsync Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useFetch / useAsync Hook",
       "React 19"
@@ -5439,7 +5439,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useMediaQuery Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useMediaQuery Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useMediaQuery Hook",
       "React 19"
@@ -5481,7 +5481,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useOnClickOutside Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useOnClickOutside Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useOnClickOutside Hook",
       "React 19"
@@ -5523,7 +5523,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useInterval Hook (Declarative Timers) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useInterval Hook (Declarative Timers) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useInterval Hook (Declarative Timers)",
       "React 19"
@@ -5565,7 +5565,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The usePrevious Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The usePrevious Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The usePrevious Hook",
       "React 19"
@@ -5607,7 +5607,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master The useForm Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useForm Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useForm Hook",
       "React 19"
@@ -5649,7 +5649,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Composing Hooks Together in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Composing Hooks Together in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Composing Hooks Together",
       "React 19"
@@ -5691,7 +5691,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Testing Custom Hooks with renderHook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Testing Custom Hooks with renderHook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Testing Custom Hooks with renderHook",
       "React 19"
@@ -5733,7 +5733,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Publishing Hooks as Reusable Libraries in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Publishing Hooks as Reusable Libraries in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Publishing Hooks as Reusable Libraries",
       "React 19"
@@ -5775,7 +5775,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Hook Design Principles: Clean Return Interfaces in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Hook Design Principles: Clean Return Interfaces in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Hook Design Principles",
       "React 19"
@@ -5817,7 +5817,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Advanced",
     "estimatedMinutes": 5,
     "xp": 35,
-    "description": "Master Module 9 Review: Enterprise Hook Architecture in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Module 9 Review: Enterprise Hook Architecture in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Module 9 Review",
       "React 19"
@@ -5859,7 +5859,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master React 19 Mental Model: Zero-Overhead React in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React 19 Mental Model: Zero-Overhead React in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React 19 Mental Model",
       "React 19"
@@ -5901,7 +5901,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The use() Hook: Reading Promises in Render in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The use() Hook: Reading Promises in Render in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The use() Hook",
       "React 19"
@@ -5943,7 +5943,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Reading Context with the use() Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Reading Context with the use() Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Reading Context with the use() Hook",
       "React 19"
@@ -5985,7 +5985,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master React 19 Actions Concept in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React 19 Actions Concept in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React 19 Actions Concept",
       "React 19"
@@ -6027,7 +6027,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The useActionState Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useActionState Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useActionState Hook",
       "React 19"
@@ -6069,7 +6069,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The useFormStatus Hook in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useFormStatus Hook in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useFormStatus Hook",
       "React 19"
@@ -6111,7 +6111,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master The useOptimistic Hook for Instant UI in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master The useOptimistic Hook for Instant UI in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "The useOptimistic Hook for Instant UI",
       "React 19"
@@ -6153,7 +6153,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Ref as a Regular Prop in React 19 in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Ref as a Regular Prop in React 19 in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Ref as a Regular Prop in React 19",
       "React 19"
@@ -6195,7 +6195,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Error Boundaries with getDerivedStateFromError in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Error Boundaries with getDerivedStateFromError in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Error Boundaries with getDerivedStateFromError",
       "React 19"
@@ -6237,7 +6237,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Portal Rendering with createPortal in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Portal Rendering with createPortal in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Portal Rendering with createPortal",
       "React 19"
@@ -6279,7 +6279,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Headless Component Architecture in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Headless Component Architecture in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Headless Component Architecture",
       "React 19"
@@ -6321,7 +6321,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master Compound Components Pattern in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master Compound Components Pattern in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "Compound Components Pattern",
       "React 19"
@@ -6363,7 +6363,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master State Reducer Pattern (Inversion of Control) in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master State Reducer Pattern (Inversion of Control) in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "State Reducer Pattern (Inversion of Control)",
       "React 19"
@@ -6405,7 +6405,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master React Server Components (RSC) Mental Model in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React Server Components (RSC) Mental Model in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React Server Components (RSC) Mental Model",
       "React 19"
@@ -6447,7 +6447,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master TanStack Query Server State Integration in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master TanStack Query Server State Integration in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "TanStack Query Server State Integration",
       "React 19"
@@ -6489,7 +6489,7 @@ export const REACT_TRACK: Track = {
     "tierName": "Masterclass",
     "estimatedMinutes": 6,
     "xp": 40,
-    "description": "Master React Masterclass Capstone: Enterprise App Architecture in React 19: Modern Frontend Architecture (150 Topics).",
+    "description": "Master React Masterclass Capstone: Enterprise App Architecture in React 19: Modern Frontend Architecture (155 Topics).",
     "concepts": [
       "React Masterclass Capstone",
       "React 19"
