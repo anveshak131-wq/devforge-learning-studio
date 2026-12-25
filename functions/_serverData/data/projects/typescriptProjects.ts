@@ -130,7 +130,7 @@ export const TS_MINI_GIT_PROJECT: GuidedProject = {
   language: 'typescript',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Implement a Git version control system from scratch: SHA-1 hashing, blob objects, tree snapshots, and commit DAGs.',

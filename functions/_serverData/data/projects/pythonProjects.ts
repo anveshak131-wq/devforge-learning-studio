@@ -499,7 +499,7 @@ export const PYTHON_HTTP_SERVER_PROJECT: GuidedProject = {
   language: 'python',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Engineer a low-level HTTP/1.1 protocol parser and web server engine that decodes raw requests and dispatches responses.',

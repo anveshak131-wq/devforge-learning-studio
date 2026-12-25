@@ -5,6 +5,7 @@ import {
   resolveCanonicalUser,
   saveCanonicalUser,
 } from '../_auth';
+import { dbEnsureUser, getUserActiveEntitlements, syncUserEntitlementsToKv } from '../_commerce';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -61,26 +62,37 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
         const promoMatch = Array.isArray(promoList) && promoList.find((p: any) => p && String(p.email || p).toLowerCase().trim() === cleanEmail);
         const hasPromo = Boolean(promoMatch);
 
-        const currentCourses = Array.isArray(baseUser.purchasedCourses) ? baseUser.purchasedCourses : [];
-        const finalCourses = hasPromo
-          ? Array.from(new Set([...currentCourses, 'all']))
-          : currentCourses.filter((c: string) => c !== 'all' && c !== '*');
-
         const updatedRole = isWhitelisted ? 'admin' : (baseUser.role === 'admin' ? 'student' : (baseUser.role || 'student'));
-        const resolvedUser = {
+        const baseWithMeta = {
           ...baseUser,
           role: updatedRole,
           hasPromoAccess: hasPromo,
           promoNote: hasPromo ? (promoMatch?.note || baseUser.promoNote) : undefined,
+        };
+
+        const ents = await getUserActiveEntitlements(env, baseWithMeta);
+        const courseSet = new Set<string>(ents.ownedCourses);
+        if (ents.hasAllAccess) courseSet.add('all');
+        const projectSet = new Set<string>(ents.ownedProjects);
+        if (ents.hasAllProjects || ents.hasAllAccess) projectSet.add('all');
+        const finalCourses = Array.from(courseSet);
+        const finalProjects = Array.from(projectSet);
+
+        const resolvedUser = {
+          ...baseWithMeta,
           purchasedCourses: finalCourses,
+          purchasedProjects: finalProjects,
         };
 
         if (
           sessionUser.role !== updatedRole ||
           sessionUser.hasPromoAccess !== hasPromo ||
-          JSON.stringify(sessionUser.purchasedCourses || []) !== JSON.stringify(finalCourses)
+          JSON.stringify(sessionUser.purchasedCourses || []) !== JSON.stringify(finalCourses) ||
+          JSON.stringify(sessionUser.purchasedProjects || []) !== JSON.stringify(finalProjects)
         ) {
-          await saveCanonicalUser(env, resolvedUser, token).catch(() => {});
+          await dbEnsureUser(env, resolvedUser);
+          const synced = await syncUserEntitlementsToKv(env, resolvedUser, token).catch(() => resolvedUser);
+          return JSON_RESPONSE({ success: true, user: synced }, 200, request);
         }
 
         return JSON_RESPONSE({ success: true, user: resolvedUser }, 200, request);

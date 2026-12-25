@@ -189,7 +189,7 @@ export const R_TIMESERIES_FORECAST_PROJECT: GuidedProject = {
   language: 'r',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Decompose temporal signals into trend, seasonal, and random components with autoregressive forecasting.',

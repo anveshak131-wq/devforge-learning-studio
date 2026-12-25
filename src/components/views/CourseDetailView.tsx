@@ -225,7 +225,7 @@ export const CourseDetailView: React.FC<CourseDetailViewProps> = ({
                     {track.lessons.length} Interactive Topics
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                    {coursePurchased ? 'Full Course Unlocked' : '₹199 Lifetime Pass (Topics 1–3 Free)'}
+                    {coursePurchased ? 'Full Course Unlocked' : '₹199 Pass (Projects + 1 Exam incl.) • Topics 1–3 Free'}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                     +{track.lessons.length * 20} XP Total

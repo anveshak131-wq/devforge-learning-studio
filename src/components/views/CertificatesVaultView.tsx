@@ -18,7 +18,8 @@ import {
   Bug,
   Layers
 } from 'lucide-react';
-import { Certificate, User as UserType, PaymentReceipt } from '../../types/auth';
+import { Certificate, FounderStats, PaymentReceipt, PurchaseRecord, UpgradeEligibility, User as UserType } from '../../types/auth';
+import { PRICING_CATALOG } from '../../config/pricing';
 import { UserStats } from '../../types';
 import { CourseStorageService } from '../../services/courseStorageService';
 import { ALL_PROJECTS } from '../../data/projects';
@@ -39,7 +40,8 @@ const LinkedInIcon: React.FC<{ className?: string }> = ({ className = 'w-3.5 h-3
 interface CertificatesVaultViewProps {
   currentUser: UserType | null;
   userStats: UserStats;
-  onOpenAuth: () => void;
+  initialTab?: 'certificates' | 'receipts';
+  onOpenAuth: (cfg?: any) => void;
   onViewCertificate: (cert: Certificate) => void;
   onNavigateLesson: (trackSlug: string, lessonId: string) => void;
   onUserUpdated: (user: UserType) => void;
@@ -50,6 +52,7 @@ interface CertificatesVaultViewProps {
 export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
   currentUser,
   userStats,
+  initialTab = 'certificates',
   onOpenAuth,
   onViewCertificate,
   onNavigateLesson,
@@ -59,22 +62,96 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
 }) => {
   const [editingName, setEditingName] = useState(false);
   const [nameInput, setNameInput] = useState(currentUser?.fullName || '');
-  const [activeVaultTab, setActiveVaultTab] = useState<'certificates' | 'receipts'>('certificates');
+  const [activeVaultTab, setActiveVaultTab] = useState<'certificates' | 'receipts'>(initialTab);
   const [userCerts, setUserCerts] = useState<Certificate[]>(() => AuthService.getUserCertificates());
   const [claimingId, setClaimingId] = useState<string | null>(null);
   const [showSamplePreview, setShowSamplePreview] = useState<boolean>(false);
+  const [purchases, setPurchases] = useState<PurchaseRecord[]>([]);
+  const [purchasesLoading, setPurchasesLoading] = useState(false);
+  const [founder, setFounder] = useState<FounderStats | null>(null);
+  const [upgradeEligibility, setUpgradeEligibility] = useState<UpgradeEligibility | null>(null);
+  const [refundOrderId, setRefundOrderId] = useState<string | null>(null);
+  const [refundReason, setRefundReason] = useState('');
+  const [refundBusy, setRefundBusy] = useState(false);
+  const [refundMsg, setRefundMsg] = useState<{ text: string; type: 'ok' | 'err' } | null>(null);
+  const [upgradingBusy, setUpgradingBusy] = useState(false);
   const receipts = PaymentService.getLocalReceipts();
   const samplePreviewCert = buildSampleReferenceCertificate({
     certificateType: 'course',
     recipientName: currentUser?.fullName || 'Alex Rivera (Sample)',
   });
 
-  // Pull server-issued / recovered certificates from Cloudflare KV
+  useEffect(() => {
+    setActiveVaultTab(initialTab);
+  }, [initialTab]);
+
+  const loadPurchases = async () => {
+    if (!currentUser) {
+      setPurchases([]);
+      return;
+    }
+    setPurchasesLoading(true);
+    const res = await PaymentService.getPurchases();
+    setPurchasesLoading(false);
+    if (res.success) {
+      setPurchases(res.purchases);
+      if (res.founder) setFounder(res.founder);
+      if (res.upgradeEligibility) setUpgradeEligibility(res.upgradeEligibility);
+    }
+  };
+
+  // Pull server-issued certificates & D1 purchases
   useEffect(() => {
     AuthService.syncUserCertificatesFromServer().then(() => {
       setUserCerts(AuthService.getUserCertificates());
     });
+    loadPurchases();
   }, [currentUser?.id]);
+
+  const handleSubmitRefundRequest = async (orderId: string) => {
+    if (refundReason.trim().length < 5) {
+      setRefundMsg({ text: 'Please enter a brief refund reason (at least 5 characters).', type: 'err' });
+      return;
+    }
+    setRefundBusy(true);
+    setRefundMsg(null);
+    const res = await PaymentService.requestRefund(orderId, refundReason.trim());
+    setRefundBusy(false);
+    if (res.success) {
+      setRefundMsg({ text: res.message || 'Refund request submitted for review.', type: 'ok' });
+      setRefundOrderId(null);
+      setRefundReason('');
+      await loadPurchases();
+    } else {
+      setRefundMsg({ text: res.error || 'Could not submit refund request.', type: 'err' });
+    }
+  };
+
+  const handleUpgradeToAllAccess = (kind: 'upgrade_single_to_all' | 'upgrade_two_to_all') => {
+    if (!currentUser) {
+      onOpenAuth();
+      return;
+    }
+    setUpgradingBusy(true);
+    PaymentService.openProductCheckout({
+      productCode: kind,
+      itemId: 'all',
+      description:
+        kind === 'upgrade_single_to_all'
+          ? '30-Day Upgrade: Single Course → All-Access (+₹300)'
+          : '30-Day Upgrade: 2-Course Bundle → All-Access (+₹150)',
+      currentUser,
+      onSuccess: async (_pid, _rcp, updatedUser) => {
+        setUpgradingBusy(false);
+        if (updatedUser) onUserUpdated(updatedUser);
+        await loadPurchases();
+      },
+      onError: (err) => {
+        setUpgradingBusy(false);
+        setRefundMsg({ text: err, type: 'err' });
+      },
+    });
+  };
 
   const handleClaimSpecialCertificate = async (params: {
     certificateType: 'project' | 'bughunter';
@@ -218,29 +295,220 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
           }`}
         >
           <Receipt className="w-4 h-4 text-indigo-400" />
-          <span>Payment Receipts & Invoices ({receipts.length})</span>
+          <span>My Purchases &amp; Receipts ({Math.max(purchases.length, receipts.length)})</span>
         </button>
       </div>
 
       {activeVaultTab === 'receipts' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold text-white tracking-tight flex items-center space-x-2">
-              <Receipt className="w-5 h-5 text-indigo-400" />
-              <span>Official Payment Receipts & Invoices ({receipts.length})</span>
-            </h2>
-            <span className="text-xs text-slate-400 font-mono">
-              Live Gateway Verified
-            </span>
+        <div className="space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-lg font-bold text-white tracking-tight flex items-center space-x-2">
+                <Receipt className="w-5 h-5 text-indigo-400" />
+                <span>My Purchases, Receipts &amp; Refunds</span>
+              </h2>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Refunds can be requested within {PRICING_CATALOG.refundWindowDays} days if under {PRICING_CATALOG.refundMaxCompletionPercent}% of purchased content is completed.
+              </p>
+            </div>
+            {founder && (
+              <span className="text-xs font-mono px-3 py-1 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 self-start">
+                Founder Spots: {founder.founderSpotsLeft}/{founder.founderLimit} left (₹{founder.allAccessPriceInr})
+              </span>
+            )}
           </div>
 
-          {receipts.length === 0 ? (
+          {upgradeEligibility && (upgradeEligibility.canUpgradeFromSingle || upgradeEligibility.canUpgradeFromTwo) && (
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-amber-950/40 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs space-y-0.5">
+                <p className="font-bold text-white">30-Day Upgrade Available — Unlock All 20 Courses &amp; 39 Projects</p>
+                <p className="text-slate-300">
+                  {upgradeEligibility.canUpgradeFromTwo
+                    ? `Upgrade your 2-Course Bundle to All-Access for just ₹${PRICING_CATALOG.upgradeTwoToAllInr}.`
+                    : `Upgrade your Single Course pass to All-Access for just ₹${PRICING_CATALOG.upgradeSingleToAllInr}.`}
+                </p>
+              </div>
+              <button
+                onClick={() =>
+                  handleUpgradeToAllAccess(
+                    upgradeEligibility.canUpgradeFromTwo ? 'upgrade_two_to_all' : 'upgrade_single_to_all'
+                  )
+                }
+                disabled={upgradingBusy}
+                className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shrink-0 transition disabled:opacity-50"
+              >
+                {upgradingBusy
+                  ? 'Opening Checkout...'
+                  : upgradeEligibility.canUpgradeFromTwo
+                  ? `Upgrade to All-Access — ₹${PRICING_CATALOG.upgradeTwoToAllInr}`
+                  : `Upgrade to All-Access — ₹${PRICING_CATALOG.upgradeSingleToAllInr}`}
+              </button>
+            </div>
+          )}
+
+          {refundMsg && (
+            <div
+              className={`p-3 rounded-xl border text-xs ${
+                refundMsg.type === 'ok'
+                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                  : 'bg-rose-500/10 border-rose-500/30 text-rose-300'
+              }`}
+            >
+              {refundMsg.text}
+            </div>
+          )}
+
+          {purchasesLoading ? (
+            <div className="p-8 rounded-2xl bg-slate-900/40 border border-slate-800 text-center text-xs text-slate-400 font-mono">
+              Loading verified purchases from server...
+            </div>
+          ) : purchases.length === 0 && receipts.length === 0 ? (
             <div className="p-8 rounded-2xl bg-slate-900/40 border border-slate-800 text-center space-y-3">
               <Receipt className="w-12 h-12 mx-auto text-slate-600" />
-              <h3 className="text-base font-bold text-slate-300">No Payment Receipts Found Yet</h3>
+              <h3 className="text-base font-bold text-slate-300">No Purchases Found Yet</h3>
               <p className="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
-                When you enroll in a full course pass, guided project pass, or certification retake pass, your verified tax receipts and gateway transaction proofs will appear here.
+                When you unlock a course pass, bundle, guided project, or exam retake pass, your official payment receipts and 7-day refund options will appear here.
               </p>
+            </div>
+          ) : purchases.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {purchases.map((p) => {
+                const asReceipt: PaymentReceipt = {
+                  receiptNumber: p.receiptNumber || p.orderId,
+                  paymentId: p.paymentId || '',
+                  orderId: p.razorpayOrderId || p.orderId,
+                  internalOrderId: p.orderId,
+                  userId: currentUser?.id,
+                  userEmail: currentUser?.email || '',
+                  userName: currentUser?.fullName || 'Learner',
+                  productCode: p.productCode,
+                  itemType: p.itemType,
+                  itemId: p.itemId,
+                  selectedCourses: p.selectedCourses,
+                  itemTitle: p.itemTitle,
+                  amountInr: p.amountInr,
+                  currency: 'INR',
+                  paymentMethod: p.paymentMethod || 'ONLINE',
+                  timestamp: p.paidAt,
+                  issuedAtIst: p.issuedAtIst,
+                  status: p.status,
+                  verificationHash: p.verificationHash,
+                };
+                return (
+                  <div
+                    key={p.orderId}
+                    className="p-5 rounded-2xl bg-gradient-to-tr from-slate-900 via-slate-900/90 to-indigo-950/20 border border-indigo-500/30 space-y-3.5 shadow-xl flex flex-col justify-between"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${
+                            p.status === 'refunded'
+                              ? 'bg-rose-500/10 text-rose-300 border-rose-500/30'
+                              : p.status === 'refund_pending' || p.refundRequest?.status === 'pending' || p.refundRequest?.status === 'approved'
+                              ? 'bg-amber-500/10 text-amber-300 border-amber-500/30'
+                              : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30'
+                          }`}
+                        >
+                          {p.status === 'refunded'
+                            ? 'Refunded'
+                            : p.refundRequest?.status === 'pending'
+                            ? 'Refund Requested'
+                            : p.status === 'refund_pending' || p.refundRequest?.status === 'approved'
+                            ? 'Refund Processing'
+                            : 'Paid & Active'}
+                        </span>
+                        <span className="text-xs font-mono font-bold text-indigo-300">
+                          {p.receiptNumber || p.orderId}
+                        </span>
+                      </div>
+
+                      <h3 className="text-base font-bold text-white">{p.itemTitle}</h3>
+                      {p.selectedCourses?.length > 0 && (
+                        <p className="text-[11px] font-mono text-indigo-300">
+                          Courses: {p.selectedCourses.join(', ')}
+                        </p>
+                      )}
+                      <div className="flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
+                        <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                          {p.paymentId}
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">
+                          Completed: {p.completionPercent}%
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-400">{p.issuedAtIst}</p>
+                    </div>
+
+                    <div className="pt-3 border-t border-slate-800 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-lg font-extrabold text-emerald-400 font-mono">
+                          ₹{p.amountInr}.00
+                        </span>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            onClick={() => onViewReceipt && onViewReceipt(asReceipt)}
+                            className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-1.5 transition"
+                          >
+                            <Printer className="w-3.5 h-3.5" />
+                            <span>Receipt / PDF</span>
+                          </button>
+                          {p.canRequestRefund && (
+                            <button
+                              onClick={() => {
+                                setRefundOrderId(refundOrderId === p.orderId ? null : p.orderId);
+                                setRefundMsg(null);
+                              }}
+                              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-500/40 text-slate-200 text-xs font-semibold transition"
+                            >
+                              Request Refund
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      {!p.canRequestRefund && p.refundIneligibilityReason && (
+                        <p className="text-[11px] text-slate-500">
+                          {p.refundIneligibilityReason} Need help? Email support.privatetoolbox@gmail.com.
+                        </p>
+                      )}
+
+                      {refundOrderId === p.orderId && (
+                        <div className="p-3 rounded-xl bg-slate-950/90 border border-amber-500/30 space-y-2">
+                          <label className="block text-[11px] font-semibold text-amber-200">
+                            Reason for refund request (within 7 days &amp; {p.completionPercent}% &lt; 20%):
+                          </label>
+                          <textarea
+                            rows={2}
+                            value={refundReason}
+                            onChange={(e) => setRefundReason(e.target.value)}
+                            placeholder="Briefly tell us what didn't work for you..."
+                            className="w-full rounded-lg bg-slate-900 border border-slate-700 p-2 text-xs text-white focus:outline-none focus:border-amber-500"
+                          />
+                          <div className="flex items-center justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setRefundOrderId(null)}
+                              className="px-2.5 py-1 text-xs text-slate-400 hover:text-white"
+                            >
+                              Cancel
+                            </button>
+                            <button
+                              type="button"
+                              disabled={refundBusy}
+                              onClick={() => handleSubmitRefundRequest(p.orderId)}
+                              className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold disabled:opacity-50"
+                            >
+                              {refundBusy ? 'Submitting...' : 'Submit Refund Request'}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -253,7 +521,7 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 flex items-center space-x-1">
                         <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                        <span>Paid & Captured</span>
+                        <span>Paid &amp; Verified</span>
                       </span>
                       <span className="text-xs font-mono font-bold text-indigo-400">
                         {rcp.receiptNumber}
@@ -270,7 +538,7 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                         Ref: {rcp.paymentId}
                       </span>
                       <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                        {rcp.paymentMethod || 'UPI / ONLINE'}
+                        {rcp.paymentMethod || 'ONLINE'}
                       </span>
                     </div>
                   </div>
@@ -281,7 +549,7 @@ export const CertificatesVaultView: React.FC<CertificatesVaultViewProps> = ({
                         ₹{rcp.amountInr}.00
                       </span>
                       <span className="text-[11px] text-slate-500 block font-mono">
-                        {new Date(rcp.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                        {rcp.issuedAtIst || new Date(rcp.timestamp).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                       </span>
                     </div>
 

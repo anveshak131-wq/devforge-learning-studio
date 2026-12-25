@@ -63,6 +63,7 @@ import { SlideStorageService } from '../../services/slideStorageService';
 import { AdminExamStudioTab } from './AdminExamStudioTab';
 import { AdminStudentCRMTab } from './AdminStudentCRMTab';
 import { AdminCertificatesTab } from './AdminCertificatesTab';
+import { AdminCommerceTab } from './AdminCommerceTab';
 
 interface AdminPortalViewProps {
   onNavigateLesson: (trackSlug: string, lessonId: string) => void;
@@ -77,7 +78,7 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
   targetLessonId,
   targetTrackSlug
 }) => {
-  const [activeTab, setActiveTab] = useState<'editor' | 'video_studio' | 'exam_studio' | 'certificates' | 'students' | 'security' | 'promos' | 'backup'>('editor');
+  const [activeTab, setActiveTab] = useState<'editor' | 'commerce' | 'video_studio' | 'exam_studio' | 'certificates' | 'students' | 'security' | 'promos' | 'backup'>(targetLessonId ? 'editor' : 'commerce');
   const [tracks, setTracks] = useState<Track[]>(() => CourseStorageService.getTracks());
   const [selectedTrackId, setSelectedTrackId] = useState<string>(targetTrackSlug || tracks[0]?.id || 'javascript');
   const [selectedLessonId, setSelectedLessonId] = useState<string>(targetLessonId || tracks[0]?.lessons[0]?.id || '');
@@ -734,6 +735,18 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
         >
           <Presentation className="w-4 h-4 text-amber-400" />
           <span>Lecture Media Studio (Slides & Videos)</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('commerce')}
+          className={`px-4 py-2.5 text-xs font-bold flex items-center space-x-2 border-b-2 transition ${
+            activeTab === 'commerce'
+              ? 'border-emerald-500 text-white bg-slate-800/40'
+              : 'border-transparent text-slate-400 hover:text-white hover:bg-slate-800/20'
+          }`}
+        >
+          <Sparkles className="w-4 h-4 text-emerald-400" />
+          <span>Revenue, Orders &amp; Refunds</span>
         </button>
 
         <button
@@ -2187,6 +2200,10 @@ export const AdminPortalView: React.FC<AdminPortalViewProps> = ({
               </div>
             </div>
           </div>
+        )}
+
+        {activeTab === 'commerce' && (
+          <AdminCommerceTab onShowToast={showToast} />
         )}
 
         {/* ================================================================= */}

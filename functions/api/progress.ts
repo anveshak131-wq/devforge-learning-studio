@@ -1,4 +1,5 @@
 import { Env, getAuthenticatedSession } from './_auth';
+import { dbEnsureUser, syncProgressDeltaToD1 } from './_commerce';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from './_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -141,7 +142,24 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       return JSON_RESPONSE({ success: false, error: 'Authentication required.' }, 401, request);
     }
 
-    const progress = await env.DEVFORGE_KV.get(`progress:${session.user.id}`, { type: 'json' }).catch(() => null);
+    let progress: any = await env.DEVFORGE_KV.get(`progress:${session.user.id}`, { type: 'json' }).catch(() => null);
+    if (env.EXAM_DB) {
+      const [lpRows, ppRows, xpRow] = await Promise.all([
+        env.EXAM_DB.prepare(`SELECT lesson_id FROM lesson_progress WHERE user_id = ?`).bind(String(session.user.id)).all<{ lesson_id: string }>().catch(() => ({ results: [] })),
+        env.EXAM_DB.prepare(`SELECT milestone_id FROM project_progress WHERE user_id = ?`).bind(String(session.user.id)).all<{ milestone_id: string }>().catch(() => ({ results: [] })),
+        env.EXAM_DB.prepare(`SELECT COALESCE(SUM(xp_delta), 0) AS total_xp FROM xp_events WHERE user_id = ?`).bind(String(session.user.id)).first<{ total_xp: number }>().catch(() => null),
+      ]);
+      const d1Lessons = (lpRows.results || []).map((r) => r.lesson_id);
+      const d1Milestones = (ppRows.results || []).map((r) => r.milestone_id);
+      const d1Xp = Number(xpRow?.total_xp || 0);
+      if (d1Lessons.length > 0 || d1Milestones.length > 0 || d1Xp > 0) {
+        progress = mergeProgressRecords(progress || {}, {
+          xp: d1Xp,
+          completedLessonIds: d1Lessons,
+          completedMilestoneIds: d1Milestones,
+        });
+      }
+    }
     return JSON_RESPONSE({ success: true, progress: progress || null }, 200, request);
   } catch (err: any) {
     return JSON_RESPONSE(
@@ -188,7 +206,10 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const existing = await env.DEVFORGE_KV.get(key, { type: 'json' }).catch(() => null);
     const merged = mergeProgressRecords(existing, incoming);
 
-    await env.DEVFORGE_KV.put(key, JSON.stringify(merged));
+    await Promise.all([
+      env.DEVFORGE_KV.put(key, JSON.stringify(merged)),
+      dbEnsureUser(env, session.user).then(() => syncProgressDeltaToD1(env, session.user, existing, merged)),
+    ]);
     return JSON_RESPONSE({ success: true, progress: merged }, 200, request);
   } catch (err: any) {
     return JSON_RESPONSE(

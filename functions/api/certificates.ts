@@ -12,7 +12,10 @@ import {
   verifyCertificateSignature,
 } from './_certUtils';
 import { isValidExamTrack, loadServerExamStatus } from './_examBank';
+import { getUserActiveEntitlements } from './_commerce';
+import { doesTrackUnlockProject } from './_pricing';
 import { ALL_TRACKS } from '../_serverData/data/courses';
+import { ALL_PROJECTS } from '../_serverData/data/projects';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from './_rateLimiter';
 
 const TOTAL_BUG_CHALLENGES = 6;
@@ -86,7 +89,46 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
         githubId: session.user.githubId,
       });
       const targetUser = canonical || session.user;
-      const allCerts = await loadUserCertificatesFromKv(env, targetUser);
+      const kvCerts = await loadUserCertificatesFromKv(env, targetUser);
+      const certMap = new Map<string, any>();
+      for (const c of kvCerts) {
+        if (c?.credentialId) certMap.set(String(c.credentialId).toUpperCase(), c);
+      }
+
+      if (env.EXAM_DB) {
+        const d1Certs = await env.EXAM_DB.prepare(
+          `SELECT * FROM certificates WHERE user_id = ?`
+        )
+          .bind(String(targetUser.id))
+          .all<any>()
+          .catch(() => ({ results: [] }));
+        for (const r of d1Certs.results || []) {
+          const key = String(r.credential_id).toUpperCase();
+          const existing = certMap.get(key);
+          if (r.revoked === 1) {
+            if (existing) existing.revoked = true;
+          } else if (!existing) {
+            certMap.set(key, {
+              id: r.id,
+              credentialId: r.credential_id,
+              certificateType: normalizeCertificateType(r.certificate_type),
+              userId: r.user_id,
+              userName: r.user_name,
+              trackId: r.track_id,
+              trackTitle: r.track_title,
+              language: r.language,
+              skillsVerified: r.skills_json ? JSON.parse(r.skills_json) : [],
+              examScore: r.exam_score ?? undefined,
+              grade: r.grade,
+              issuedAt: r.issued_at,
+              verificationHash: r.verification_hash,
+              revoked: false,
+            });
+          }
+        }
+      }
+
+      const allCerts = Array.from(certMap.values());
       const activeCerts = allCerts.filter((c) => !c.revoked);
 
       return JSON_RESPONSE(
@@ -128,6 +170,37 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     let certificate = await env.DEVFORGE_KV.get(`certificate:${cleanId.toUpperCase()}`, { type: 'json' }).catch(() => null);
     if (!certificate) {
       certificate = await env.DEVFORGE_KV.get(`certificate:${cleanId}`, { type: 'json' }).catch(() => null);
+    }
+
+    if (env.EXAM_DB) {
+      const d1Row = await env.EXAM_DB.prepare(
+        `SELECT * FROM certificates WHERE UPPER(credential_id) = UPPER(?) OR id = ? LIMIT 1`
+      )
+        .bind(cleanId, cleanId)
+        .first<any>()
+        .catch(() => null);
+      if (!certificate && d1Row) {
+        certificate = {
+          id: d1Row.id,
+          credentialId: d1Row.credential_id,
+          certificateType: normalizeCertificateType(d1Row.certificate_type),
+          userId: d1Row.user_id,
+          userName: d1Row.user_name,
+          trackId: d1Row.track_id,
+          trackTitle: d1Row.track_title,
+          language: d1Row.language,
+          skillsVerified: d1Row.skills_json ? JSON.parse(d1Row.skills_json) : [],
+          examScore: d1Row.exam_score ?? undefined,
+          grade: d1Row.grade,
+          issuedAt: d1Row.issued_at,
+          verificationHash: d1Row.verification_hash,
+          revoked: d1Row.revoked === 1,
+          revokedReason: d1Row.revoked_reason || undefined,
+        };
+      } else if (certificate && d1Row && d1Row.revoked === 1) {
+        certificate.revoked = true;
+        certificate.revokedReason = d1Row.revoked_reason || certificate.revokedReason;
+      }
     }
 
     if (!certificate) {
@@ -243,18 +316,20 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       }
 
       const cleanTrackId = String(trackId).toLowerCase().trim();
+      const ents = await getUserActiveEntitlements(env, sessionUser);
       const purchasedCourses = Array.isArray(sessionUser.purchasedCourses) ? sessionUser.purchasedCourses : [];
       const purchasedProjects = Array.isArray(sessionUser.purchasedProjects) ? sessionUser.purchasedProjects : [];
       const hasAllBundle =
         isSuperAdmin ||
         sessionUser.hasPromoAccess === true ||
+        ents.hasAllAccess ||
         purchasedCourses.includes('all') ||
         purchasedCourses.includes('*');
 
       let scoreNum: number | undefined = undefined;
 
       if (certificateType === 'course') {
-        const hasAccess = hasAllBundle || purchasedCourses.includes(cleanTrackId);
+        const hasAccess = hasAllBundle || ents.ownedCourses.includes(cleanTrackId) || purchasedCourses.includes(cleanTrackId);
         if (!hasAccess) {
           return JSON_RESPONSE(
             {
@@ -268,7 +343,20 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
         if (isValidExamTrack(cleanTrackId)) {
           const examStatus = await loadServerExamStatus(env, sessionUser, cleanTrackId);
-          if (!isSuperAdmin && (examStatus.bestScore === null || examStatus.bestScore < 70)) {
+          let bestScore = examStatus.bestScore;
+          if ((bestScore === null || bestScore < 70) && env.EXAM_DB) {
+            const d1Best = await env.EXAM_DB.prepare(
+              `SELECT MAX(score_percent) AS best_score FROM exam_attempts
+               WHERE user_id = ? AND track_id = ? AND passed = 1 AND integrity_status = 'clean'`
+            )
+              .bind(String(sessionUser.id), cleanTrackId)
+              .first<{ best_score: number | null }>()
+              .catch(() => null);
+            if (typeof d1Best?.best_score === 'number') {
+              bestScore = Math.max(bestScore ?? 0, d1Best.best_score);
+            }
+          }
+          if (!isSuperAdmin && (bestScore === null || bestScore < 70)) {
             return JSON_RESPONSE(
               {
                 success: false,
@@ -278,8 +366,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
               request
             );
           }
-          if (examStatus.bestScore !== null) {
-            scoreNum = examStatus.bestScore;
+          if (bestScore !== null) {
+            scoreNum = bestScore;
           }
         } else if (!isSuperAdmin) {
           const matchedTrack = ALL_TRACKS.find(
@@ -311,11 +399,20 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           }
         }
       } else if (certificateType === 'project') {
+        const matchedProj = ALL_PROJECTS.find(
+          (p) => p.id.toLowerCase() === cleanTrackId || p.slug.toLowerCase() === cleanTrackId
+        );
+        const courseUnlocksProject = matchedProj
+          ? doesTrackUnlockProject([...ents.ownedCourses, ...purchasedCourses], matchedProj)
+          : false;
         const hasProjectAccess =
           hasAllBundle ||
+          ents.hasAllProjects ||
+          ents.ownedProjects.includes(cleanTrackId) ||
           purchasedProjects.includes(cleanTrackId) ||
           purchasedProjects.includes('all') ||
-          purchasedProjects.includes('*');
+          purchasedProjects.includes('*') ||
+          courseUnlocksProject;
 
         if (!hasProjectAccess) {
           return JSON_RESPONSE(

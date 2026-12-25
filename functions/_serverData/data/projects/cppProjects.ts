@@ -305,7 +305,7 @@ export const CPP_ARENA_ALLOCATOR_PROJECT: GuidedProject = {
   language: 'cpp',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Build a low-overhead contiguous arena allocator utilizing placement new and hardware byte alignment.',

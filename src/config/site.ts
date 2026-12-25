@@ -145,6 +145,13 @@ export function buildRouteSeo(params: {
         description: 'View earned DevForge course completion certificates, preview the certificate layout, and verify credential IDs.',
         canonicalPath: '/vault',
       };
+    case 'purchases':
+      return {
+        title: 'My Purchases, Receipts & Refunds | DevForge',
+        description: 'View your DevForge payment receipts, active entitlements, 30-day upgrade options, and 7-day refund requests.',
+        canonicalPath: '/purchases',
+        noIndex: true,
+      };
     case 'verify':
       return {
         title: 'Verify DevForge Certificate | DevForge',

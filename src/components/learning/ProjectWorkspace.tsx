@@ -54,7 +54,7 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
   const [serverAccessDenied, setServerAccessDenied] = useState(false);
 
   const isSuperAdmin = AuthService.isSuperAdmin(currentUser);
-  const localPurchased = isSuperAdmin || PaymentService.isProjectPurchased(propProject.id, currentUser);
+  const localPurchased = isSuperAdmin || PaymentService.isProjectPurchased(propProject, currentUser);
   const isPurchased = localPurchased && !serverAccessDenied;
   const project = hydratedProject && hydratedProject.id === propProject.id ? hydratedProject : propProject;
   const projectPrice = PaymentService.getProjectPrice(project);
@@ -418,18 +418,28 @@ export const ProjectWorkspace: React.FC<ProjectWorkspaceProps> = ({
                   <span className="text-xs text-slate-400">One-Time Fee • Lifetime Pass</span>
                 </div>
                 <p className="text-xs text-slate-300 mt-1">
-                  Unlocks {project.title} immediately. Milestone 1 will be ready to code with automated unit test grading.
+                  Unlocks {project.title} immediately (or get every project across all languages with the All-Projects Bundle for ₹249).
                 </p>
               </div>
 
-              <button
-                onClick={handleUnlockSingle}
-                disabled={purchasingType === 'project'}
-                className="w-full md:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center justify-center space-x-2 shadow-lg shadow-indigo-600/30 transition active:scale-95 disabled:opacity-50 shrink-0"
-              >
-                <Lock className="w-4 h-4 text-indigo-200" />
-                <span>{purchasingType === 'project' ? 'Opening Gateway...' : `Unlock Project — ₹${projectPrice}`}</span>
-              </button>
+              <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+                <button
+                  onClick={handleUnlockSingle}
+                  disabled={purchasingType !== null}
+                  className="w-full md:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm flex items-center justify-center space-x-2 shadow-lg shadow-indigo-600/30 transition active:scale-95 disabled:opacity-50 shrink-0"
+                >
+                  <Lock className="w-4 h-4 text-indigo-200" />
+                  <span>{purchasingType === 'project' ? 'Opening Gateway...' : `Unlock Project — ₹${projectPrice}`}</span>
+                </button>
+                <button
+                  onClick={handleUnlockBundle}
+                  disabled={purchasingType !== null}
+                  className="w-full md:w-auto px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-indigo-500/40 text-indigo-200 font-bold text-xs flex items-center justify-center space-x-1.5 transition disabled:opacity-50 shrink-0"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-400" />
+                  <span>{purchasingType === 'bundle' ? 'Opening...' : 'All 39 Projects — ₹249'}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

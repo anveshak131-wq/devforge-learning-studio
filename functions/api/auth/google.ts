@@ -5,6 +5,7 @@ import {
   resolveCanonicalUser,
   saveCanonicalUser,
 } from '../_auth';
+import { dbEnsureUser, syncUserEntitlementsToKv } from '../_commerce';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, extraHeaders: Record<string, string> = {}, request?: Request) =>
@@ -113,7 +114,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         const existingCourses = Array.isArray(existing?.purchasedCourses) ? existing.purchasedCourses : [];
         const finalCourses = hasPromo
           ? Array.from(new Set([...existingCourses, 'all']))
-          : existingCourses.filter((c: string) => c !== 'all' && c !== '*');
+          : existingCourses;
 
         if (existing) {
           user = {
@@ -150,7 +151,8 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           };
         }
 
-        await saveCanonicalUser(env, user, sessionToken);
+        await dbEnsureUser(env, user);
+        user = await syncUserEntitlementsToKv(env, user, sessionToken);
       } catch (kvErr) {
         console.error('KV error during Google auth:', kvErr);
       }

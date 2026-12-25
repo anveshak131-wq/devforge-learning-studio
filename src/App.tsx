@@ -110,6 +110,7 @@ function parseRouteFromLocation(): { view: string; payload?: any } {
   }
 
   if (segments[0] === 'vault') return { view: 'vault' };
+  if (segments[0] === 'purchases' || segments[0] === 'orders') return { view: 'purchases' };
   if (segments[0] === 'roadmap') return { view: 'roadmap' };
   if (segments[0] === 'playground') return { view: 'playground' };
   if (segments[0] === 'daily' || segments[0] === 'sprint') return { view: 'daily' };
@@ -154,8 +155,17 @@ export function App() {
         setIsReceiptModalOpen(true);
       }
     };
+    const handleAuthUpdated = (e: any) => {
+      if (e?.detail) {
+        setCurrentUser(e.detail);
+      }
+    };
     window.addEventListener('devforge:view_receipt', handleViewReceipt);
-    return () => window.removeEventListener('devforge:view_receipt', handleViewReceipt);
+    window.addEventListener('devforge:auth_updated', handleAuthUpdated);
+    return () => {
+      window.removeEventListener('devforge:view_receipt', handleViewReceipt);
+      window.removeEventListener('devforge:auth_updated', handleAuthUpdated);
+    };
   }, []);
 
   // Check if direct URL requested viewing a specific payment receipt
@@ -292,6 +302,7 @@ export function App() {
     } else if (view === 'projects') nextPath = '/projects';
     else if (view === 'project-milestone' && payload?.projectId) nextPath = `/projects/${payload.projectId}`;
     else if (view === 'vault') nextPath = '/vault';
+    else if (view === 'purchases') nextPath = '/purchases';
     else if (view === 'roadmap') nextPath = '/roadmap';
     else if (view === 'playground') nextPath = '/playground';
     else if (view === 'daily') nextPath = '/daily';
@@ -522,6 +533,7 @@ export function App() {
         {effectiveView === 'tracks' && (
           <TracksCatalogView
             userStats={userStats}
+            currentUser={currentUser}
             onSelectLesson={(trackSlug, lessonId) => {
               handleNavigate('lesson', { trackSlug, lessonId });
             }}
@@ -529,6 +541,11 @@ export function App() {
               handleNavigate('course-detail', { trackSlug });
             }}
             onOpenPlacementQuiz={() => setIsPlacementQuizOpen(true)}
+            onOpenAuth={(cfg?: any) => {
+              setAuthModalConfig(cfg || null);
+              setIsAuthModalOpen(true);
+            }}
+            onUserUpdated={(u) => setCurrentUser(u)}
           />
         )}
 
@@ -609,12 +626,13 @@ export function App() {
           />
         )}
 
-        {effectiveView === 'vault' && (
+        {(effectiveView === 'vault' || effectiveView === 'purchases') && (
           <CertificatesVaultView
             currentUser={currentUser}
             userStats={userStats}
-            onOpenAuth={() => {
-              setAuthModalConfig(null);
+            initialTab={effectiveView === 'purchases' ? 'receipts' : 'certificates'}
+            onOpenAuth={(cfg?: any) => {
+              setAuthModalConfig(cfg || null);
               setIsAuthModalOpen(true);
             }}
             onViewCertificate={(cert) => {
@@ -744,10 +762,17 @@ export function App() {
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <span>© 2026 DevForge Learning Studio. All rights reserved.</span>
             <span className="text-slate-700 hidden sm:inline">•</span>
-            <span className="text-slate-400 font-sans">₹199 Lifetime Access • Topics 1–3 Free Preview</span>
+            <span className="text-slate-400 font-sans">Topics 1–3 Free • Courses ₹199 • 2-Course ₹349 • All-Access ₹499 Founder</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-sans">
+            <a
+              href="/purchases"
+              onClick={(e) => { e.preventDefault(); handleNavigate('purchases'); }}
+              className="text-slate-400 hover:text-indigo-300 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+            >
+              My Purchases
+            </a>
             <a
               href="/about"
               onClick={(e) => { e.preventDefault(); handleNavigate('about'); }}

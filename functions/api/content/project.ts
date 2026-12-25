@@ -1,5 +1,6 @@
 import { Env, getAuthenticatedSession } from '../_auth';
 import { ALL_PROJECTS } from '../../_serverData/data/projects';
+import { doesTrackUnlockProject } from '../_pricing';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -58,6 +59,7 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
     }
 
     const user = session.user;
+    const purchasedCourses = Array.isArray(user.purchasedCourses) ? user.purchasedCourses : [];
     const purchasedProjects = Array.isArray(user.purchasedProjects) ? user.purchasedProjects : [];
     const hasAccess =
       Boolean(session.isSuperAdmin) ||
@@ -65,7 +67,10 @@ export const onRequestGet = async (context: { request: Request; env: Env }) => {
       purchasedProjects.includes(project.id) ||
       purchasedProjects.includes(project.slug) ||
       purchasedProjects.includes('all') ||
-      purchasedProjects.includes('*');
+      purchasedProjects.includes('*') ||
+      purchasedCourses.includes('all') ||
+      purchasedCourses.includes('*') ||
+      doesTrackUnlockProject(purchasedCourses, project);
 
     if (!hasAccess) {
       return JSON_RESPONSE(

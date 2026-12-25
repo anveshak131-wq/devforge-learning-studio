@@ -1,4 +1,5 @@
 import { Env, resolveCanonicalUser, verifyAdminSession } from '../_auth';
+import { appendAdminAuditLog } from '../_commerce';
 import {
   appendCertAuditLog,
   issueSignedCertificateToUser,
@@ -93,18 +94,39 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       if (cert.id) {
         writes.push(env.DEVFORGE_KV.put(`certificate:${cert.id}`, JSON.stringify(revokedCert)));
       }
+      if (env.EXAM_DB) {
+        writes.push(
+          env.EXAM_DB.prepare(
+            `UPDATE certificates SET revoked = 1, revoked_reason = ?, revoked_by = ?, revoked_at = ? WHERE credential_id = ?`
+          )
+            .bind(revokeReason, adminEmail, revokedCert.revokedAt, credentialId)
+            .run()
+            .then(() => undefined)
+            .catch(() => undefined)
+        );
+      }
       await Promise.all(writes);
 
-      await appendCertAuditLog(env, {
-        action: 'revoke',
-        adminEmail,
-        targetUserId: cert.userId,
-        targetEmail: body.targetEmail || undefined,
-        credentialId,
-        certificateType: normalizeCertificateType(cert.certificateType),
-        trackId: cert.trackId,
-        reason: revokeReason,
-      });
+      await Promise.all([
+        appendCertAuditLog(env, {
+          action: 'revoke',
+          adminEmail,
+          targetUserId: cert.userId,
+          targetEmail: body.targetEmail || undefined,
+          credentialId,
+          certificateType: normalizeCertificateType(cert.certificateType),
+          trackId: cert.trackId,
+          reason: revokeReason,
+        }),
+        appendAdminAuditLog(env, {
+          adminEmail,
+          action: 'certificate_revoked',
+          targetUserId: cert.userId,
+          targetEmail: body.targetEmail || undefined,
+          referenceId: credentialId,
+          details: `Revoked certificate ${credentialId}: ${revokeReason}`,
+        }),
+      ]);
 
       return JSON_RESPONSE(
         {

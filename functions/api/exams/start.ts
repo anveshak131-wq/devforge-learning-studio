@@ -1,4 +1,5 @@
 import { getAuthenticatedSession, Env } from '../_auth';
+import { getUserActiveEntitlements } from '../_commerce';
 import {
   buildDynamicExamFromD1,
   COOLDOWN_HOURS,
@@ -83,10 +84,13 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       const user = session.user;
       userId = String(user.id);
 
+      const ents = await getUserActiveEntitlements(env, user);
       const purchasedCourses = Array.isArray(user.purchasedCourses) ? user.purchasedCourses : [];
       const hasEnrollment =
         session.isSuperAdmin ||
         user.hasPromoAccess === true ||
+        ents.hasAllAccess ||
+        ents.ownedCourses.includes(trackId) ||
         purchasedCourses.includes(trackId) ||
         purchasedCourses.includes('all') ||
         purchasedCourses.includes('*');
@@ -105,6 +109,9 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
       const isAdmin = Boolean(session.isSuperAdmin);
       const status = await loadServerExamStatus(env, user, trackId);
+      if (ents.hasUnusedRetake && (!status.activeRetakePass || status.activeRetakePass.used)) {
+        status.activeRetakePass = { used: false, grantedFromD1: true };
+      }
       const eligibility = evaluateExamEligibility(status, isAdmin);
 
       if (!eligibility.canStart) {
@@ -143,7 +150,24 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
         env.DEVFORGE_KV.put(getExamStatusKvKey(user, trackId), JSON.stringify(status)),
       ];
 
-      // Mark activeRetakePass used on user/session records so /api/auth/me doesn't re-hydrate it
+      // Mark activeRetakePass used on user/session records and consume one retake entitlement in D1
+      if (!isAdmin && attemptNumber > 1 && env.EXAM_DB) {
+        pendingStatusWrites.push(
+          env.EXAM_DB.prepare(
+            `UPDATE entitlements
+             SET status = 'consumed', updated_at = datetime('now')
+             WHERE id = (
+               SELECT id FROM entitlements
+               WHERE user_id = ? AND scope_type = 'retake' AND status = 'active'
+               ORDER BY created_at ASC LIMIT 1
+             )`
+          )
+            .bind(userId)
+            .run()
+            .then(() => undefined)
+            .catch(() => undefined)
+        );
+      }
       if (!isAdmin && attemptNumber > 1 && user.activeRetakePass && !user.activeRetakePass.used) {
         user.activeRetakePass = { ...user.activeRetakePass, used: true };
         if (session.token) {

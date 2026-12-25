@@ -1,4 +1,5 @@
 import { Env, getAuthenticatedSession } from './_auth';
+import { dbEnsureUser } from './_commerce';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from './_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -17,18 +18,72 @@ export const onRequestOptions = async (context: { request: Request }) => {
   });
 };
 
+function computeTierName(xp: number): string {
+  if (xp >= 2500) return 'Master';
+  if (xp >= 1500) return 'Specialist';
+  if (xp >= 500) return 'Practitioner';
+  return 'Foundations';
+}
+
 /**
  * GET /api/leaderboard
- * Public read-only: returns top global learners from Edge KV
+ * Public read-only: merges real learner XP from Cloudflare D1 and Edge KV.
  */
 export const onRequestGet = async (context: { request: Request; env: Env }) => {
   try {
     const { request, env } = context;
-    let leaders: any[] = [];
+    const mergedMap = new Map<string, any>();
 
     if (env && env.DEVFORGE_KV) {
-      leaders = (await env.DEVFORGE_KV.get('devforge_global_leaderboard_v1', { type: 'json' }).catch(() => [])) || [];
+      const kvLeaders =
+        (await env.DEVFORGE_KV.get('devforge_global_leaderboard_v1', { type: 'json' }).catch(() => [])) || [];
+      if (Array.isArray(kvLeaders)) {
+        for (const row of kvLeaders) {
+          if (row && row.userId && Number(row.xp || 0) >= 0) {
+            mergedMap.set(String(row.userId), row);
+          }
+        }
+      }
     }
+
+    if (env && env.EXAM_DB) {
+      const d1Rows = await env.EXAM_DB.prepare(
+        `SELECT u.id AS user_id, u.full_name, u.avatar_url, u.last_login_at,
+                COALESCE(SUM(x.xp_delta), 0) AS total_xp,
+                (SELECT COUNT(*) FROM lesson_progress lp WHERE lp.user_id = u.id) AS lessons_done
+         FROM users u
+         LEFT JOIN xp_events x ON x.user_id = u.id
+         GROUP BY u.id
+         HAVING total_xp > 0 OR lessons_done > 0
+         ORDER BY total_xp DESC, lessons_done DESC
+         LIMIT 100`
+      )
+        .all<any>()
+        .catch(() => ({ results: [] }));
+
+      for (const r of d1Rows.results || []) {
+        const uid = String(r.user_id);
+        const existing = mergedMap.get(uid);
+        const xp = Math.max(Number(r.total_xp || 0), Number(existing?.xp || 0));
+        const lessonsDone = Math.max(Number(r.lessons_done || 0), Number(existing?.lessonsDone || 0));
+        const fullName = String(existing?.fullName || r.full_name || 'Learner').trim();
+        mergedMap.set(uid, {
+          userId: uid,
+          fullName,
+          avatarUrl: existing?.avatarUrl || r.avatar_url || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(fullName)}`,
+          xp,
+          lessonsDone,
+          streakDays: Number(existing?.streakDays || 0),
+          tierName: computeTierName(xp),
+          updatedAt: existing?.updatedAt || r.last_login_at || new Date().toISOString(),
+        });
+      }
+    }
+
+    const leaders = Array.from(mergedMap.values())
+      .filter((e) => Number(e.xp || 0) > 0 || Number(e.lessonsDone || 0) > 0)
+      .sort((a, b) => Number(b.xp || 0) - Number(a.xp || 0) || Number(b.lessonsDone || 0) - Number(a.lessonsDone || 0))
+      .slice(0, 100);
 
     return JSON_RESPONSE(
       {
@@ -105,9 +160,15 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
 
     const cleanXp = Math.max(Math.floor(rawXp), Number(sessionUser.serverExamXp || 0));
 
-    let cleanStreak = Number(body.streakDays || 1);
-    if (isNaN(cleanStreak) || cleanStreak < 1) cleanStreak = 1;
+    let cleanStreak = Number(body.streakDays ?? 0);
+    if (isNaN(cleanStreak) || cleanStreak < 0) cleanStreak = 0;
     if (cleanStreak > 365) cleanStreak = 365;
+
+    let cleanLessons = Number(body.lessonsDone ?? 0);
+    if (isNaN(cleanLessons) || cleanLessons < 0) cleanLessons = 0;
+    if (cleanLessons > 4000) cleanLessons = 4000;
+
+    await dbEnsureUser(env, sessionUser);
 
     const verifiedUserId = sessionUser.id;
     const verifiedName = String(sessionUser.fullName || sessionUser.email.split('@')[0])
@@ -118,18 +179,15 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
     const verifiedAvatar =
       sessionUser.avatarUrl || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(verifiedName)}`;
 
-    let tierName = 'Foundations';
-    if (cleanXp >= 2500) tierName = 'Master';
-    else if (cleanXp >= 1500) tierName = 'Specialist';
-    else if (cleanXp >= 500) tierName = 'Practitioner';
-
     const existingLeaders: any[] =
       (await env.DEVFORGE_KV.get('devforge_global_leaderboard_v1', { type: 'json' }).catch(() => [])) || [];
 
     const existingEntry = existingLeaders.find((e) => e.userId === verifiedUserId);
 
-    const finalXp = existingEntry ? Math.max(existingEntry.xp, cleanXp) : cleanXp;
-    const finalStreak = existingEntry ? Math.max(existingEntry.streakDays, cleanStreak) : cleanStreak;
+    const finalXp = existingEntry ? Math.max(existingEntry.xp || 0, cleanXp) : cleanXp;
+    const finalStreak = existingEntry ? Math.max(existingEntry.streakDays || 0, cleanStreak) : cleanStreak;
+    const finalLessons = existingEntry ? Math.max(existingEntry.lessonsDone || 0, cleanLessons) : cleanLessons;
+    const tierName = computeTierName(finalXp);
 
     const filtered = existingLeaders.filter((e) => e.userId !== verifiedUserId);
     filtered.push({
@@ -137,6 +195,7 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       fullName: verifiedName,
       avatarUrl: verifiedAvatar,
       xp: finalXp,
+      lessonsDone: finalLessons,
       streakDays: finalStreak,
       tierName,
       updatedAt: new Date().toISOString(),

@@ -9,6 +9,7 @@ import {
   GitFork,
   Brain,
   Award,
+  CreditCard,
   Trophy,
   ShieldCheck,
   User as UserIcon,
@@ -352,6 +353,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <Award className="w-4 h-4 text-amber-400" />
                   <span>My Certificates</span>
+                </button>
+                <button
+                  onClick={() => { setProfileDropdownOpen(false); onNavigate('purchases'); }}
+                  className="w-full px-3.5 py-2 text-left text-slate-300 hover:text-white hover:bg-slate-800 flex items-center space-x-2"
+                >
+                  <CreditCard className="w-4 h-4 text-indigo-400" />
+                  <span>My Purchases &amp; Receipts</span>
                 </button>
                 <button
                   onClick={() => { setProfileDropdownOpen(false); onNavigate('leaderboard'); }}

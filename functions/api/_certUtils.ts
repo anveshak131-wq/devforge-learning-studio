@@ -157,6 +157,22 @@ export async function issueSignedCertificateToUser(
     if (activeMatching.id) {
       writes.push(env.DEVFORGE_KV.put(`certificate:${activeMatching.id}`, JSON.stringify(revokedRecord)));
     }
+    if (env.EXAM_DB) {
+      writes.push(
+        env.EXAM_DB.prepare(
+          `UPDATE certificates SET revoked = 1, revoked_reason = ?, revoked_by = ?, revoked_at = ? WHERE credential_id = ?`
+        )
+          .bind(
+            revokedRecord.revokedReason,
+            params.issuedByAdmin || 'admin',
+            revokedRecord.revokedAt,
+            activeMatching.credentialId
+          )
+          .run()
+          .then(() => undefined)
+          .catch(() => undefined)
+      );
+    }
   }
 
   const scoreNum = typeof params.examScore === 'number' && !Number.isNaN(params.examScore)
@@ -210,6 +226,35 @@ export async function issueSignedCertificateToUser(
 
   writes.push(env.DEVFORGE_KV.put(`certificate:${credentialId}`, JSON.stringify(certificate)));
   writes.push(env.DEVFORGE_KV.put(`certificate:${certificate.id}`, JSON.stringify(certificate)));
+  if (env.EXAM_DB) {
+    writes.push(
+      env.EXAM_DB.prepare(
+        `INSERT OR REPLACE INTO certificates (
+           credential_id, id, certificate_type, user_id, user_name,
+           track_id, track_title, language, exam_score, grade,
+           skills_json, verification_hash, issued_at, revoked
+         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`
+      )
+        .bind(
+          credentialId,
+          certificate.id,
+          certType,
+          String(params.targetUser.id),
+          String(certificate.userName),
+          cleanTrackId,
+          String(params.trackTitle),
+          String(certificate.language),
+          scoreNum ?? null,
+          grade,
+          JSON.stringify(certificate.skillsVerified || []),
+          verificationHash,
+          issuedAt
+        )
+        .run()
+        .then(() => undefined)
+        .catch(() => undefined)
+    );
+  }
 
   params.targetUser.earnedCertificateIds = Array.isArray(params.targetUser.earnedCertificateIds)
     ? params.targetUser.earnedCertificateIds

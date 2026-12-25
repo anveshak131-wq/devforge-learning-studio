@@ -203,11 +203,15 @@ export const LegalView: React.FC<LegalViewProps> = ({
             </section>
 
             <section className="space-y-2">
-              <h3 className="font-bold text-white text-sm">3. Course Access & Pricing Model</h3>
+              <h3 className="font-bold text-white text-sm">3. Course Access &amp; Pricing Model</h3>
               <ul className="list-disc pl-5 space-y-1.5 text-slate-300">
-                <li><strong>Free Preview Topics</strong>: Topics 1, 2, and 3 of every curriculum track are provided free of charge for prospective learners to assess quality and compatibility.</li>
-                <li><strong>Full Course Pass</strong>: Topics 4 through 150, guided projects, and DevForge completion certificates are accessible via a one-time payment of <strong>₹199 per course</strong>.</li>
-                <li><strong>Lifetime Ownership</strong>: Course purchases are strictly one-time payments granting permanent, non-expiring access. There are no recurring subscription charges or hidden renewal fees.</li>
+                <li><strong>Free Preview Topics</strong>: Topics 1, 2, and 3 of every track are free with no payment required.</li>
+                <li><strong>Single Course Pass (₹199)</strong>: Lifetime access to all topics in one chosen track, that track&rsquo;s guided projects, 1 certification exam attempt, and a DevForge completion certificate upon passing. Add all 39 guided projects at checkout for <strong>+₹149</strong> (₹348 total).</li>
+                <li><strong>Any 2 Courses Bundle (₹349)</strong>: Lifetime access to any 2 chosen tracks, both tracks&rsquo; guided projects, and certification exam access.</li>
+                <li><strong>All-Access Founder / Regular Pass</strong>: All 20 courses and all 39 guided projects for <strong>₹499</strong> for the first 100 successful non-refunded Founder buyers, then <strong>₹999</strong>.</li>
+                <li><strong>Guided Projects &amp; Retakes</strong>: Individual guided projects are <strong>₹49 / ₹99 / ₹149</strong> by tier, the All 39 Projects Bundle is <strong>₹249</strong>, and certification exam retakes are <strong>₹49</strong>.</li>
+                <li><strong>30-Day Upgrades</strong>: Within 30 days of purchase, upgrade Single Course to All-Access for <strong>+₹300</strong> or Any 2 Courses to All-Access for <strong>+₹150</strong>.</li>
+                <li><strong>Lifetime One-Time Payment</strong>: There are no recurring subscriptions or automatic renewals.</li>
               </ul>
             </section>
 
@@ -320,22 +324,20 @@ export const LegalView: React.FC<LegalViewProps> = ({
             </section>
 
             <section className="space-y-2">
-              <h3 className="font-bold text-white text-sm">2. Digital Goods Policy (All Sales Final)</h3>
+              <h3 className="font-bold text-white text-sm">2. 7-Day Fair Refund Policy (&lt;20% Completion)</h3>
               <p>
-                Because full course access (₹199 per course pass) delivers immediate, non-revocable digital access to interactive lessons, capstone projects, and DevForge certificate generation, <strong>all course purchases are final and non-refundable</strong> once unlocked.
+                You may request a full refund within <strong>7 days of purchase</strong> if you have completed <strong>less than 20%</strong> of the purchased course(s) or guided project content. Eligible orders can be requested directly from <strong>My Purchases &amp; Receipts</strong> or by emailing <code>support.privatetoolbox@gmail.com</code> with your receipt number (e.g., <code>DF-2026-000001</code>) or Razorpay Payment ID.
+              </p>
+              <p className="text-slate-400">
+                Upon admin verification and processing, refunds are returned via Razorpay to your original payment method within <strong>5 to 7 business days</strong>. Access entitlements are removed once Razorpay marks the refund as processed.
               </p>
             </section>
 
             <section className="space-y-2">
-              <h3 className="font-bold text-white text-sm">3. Duplicate Transactions & Technical Billing Errors</h3>
+              <h3 className="font-bold text-white text-sm">3. Duplicate Transactions &amp; Technical Billing Errors</h3>
               <p>
-                In the rare event that a user is accidentally charged more than once for the same course track due to a network or payment gateway glitch:
+                In the event you are accidentally charged more than once for the same order or encounter a verified gateway error, we issue a <strong>100% refund for the duplicate transaction</strong> back to your original UPI, card, or bank account via Razorpay within 5 to 7 business days. Receipts issued by DevForge are payment receipts and are not GST tax invoices.
               </p>
-              <ul className="list-disc pl-5 space-y-1 text-slate-300">
-                <li>We will gladly issue a <strong>100% refund for the duplicate transaction</strong> upon verification.</li>
-                <li>Please email <code>support.privatetoolbox@gmail.com</code> with your transaction reference or Razorpay Payment ID within 7 days of the occurrence.</li>
-                <li>Approved duplicate refunds are credited back to the original payment source (UPI, Card, or Bank) within <strong>5 to 7 business days</strong> via Razorpay.</li>
-              </ul>
             </section>
 
             <section className="space-y-2">
@@ -403,9 +405,9 @@ export const LegalView: React.FC<LegalViewProps> = ({
                   <span className="text-slate-400">Primary Product:</span>
                   <span className="font-semibold text-white">Interactive Coding & Software Engineering Courses</span>
                 </div>
-                <div className="flex justify-between border-b border-slate-800/80 pb-2">
-                  <span className="text-slate-400">Course Pass Pricing:</span>
-                  <span className="font-semibold text-emerald-400 font-mono">₹199 per course (One-time payment)</span>
+                <div className="flex justify-between border-b border-slate-800/80 pb-2 gap-4">
+                  <span className="text-slate-400">Pricing Tiers (INR, One-Time):</span>
+                  <span className="font-semibold text-emerald-400 font-mono text-right">Courses ₹199 • 2-Course ₹349 • All-Access ₹499 Founder / ₹999 • Projects ₹49–₹149 / ₹249 Bundle</span>
                 </div>
                 <div className="flex justify-between pt-1">
                   <span className="text-slate-400">Delivery Method:</span>

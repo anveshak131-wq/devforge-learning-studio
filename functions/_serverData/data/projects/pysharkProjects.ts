@@ -359,7 +359,7 @@ export const PYSHARK_IDS_PROJECT: GuidedProject = {
   language: 'python',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Architect a rule-based network intrusion detection system detecting SYN floods, port scans, and cleartext credentials.',

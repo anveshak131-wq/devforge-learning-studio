@@ -27,19 +27,65 @@ export interface PaymentReceipt {
   receiptNumber: string;
   paymentId: string;
   orderId?: string | null;
+  internalOrderId?: string | null;
   userId?: string | null;
   userEmail: string;
   userName: string;
-  itemType: 'course' | 'project' | 'bundle' | 'retake';
+  productCode?: string;
+  itemType: 'course' | 'course_with_projects' | 'two_courses' | 'all_access' | 'all_access_founder' | 'upgrade' | 'project' | 'bundle' | 'retake' | string;
   itemId: string;
   itemTitle: string;
+  selectedCourses?: string[];
   amountInr: number;
   currency: 'INR';
   paymentMethod: string;
   timestamp: string;
-  status: 'captured';
+  issuedAtIst?: string;
+  status: 'captured' | 'paid' | 'refund_pending' | 'refunded';
   verificationHash: string;
   issuer?: string;
+  taxNotice?: string;
+}
+
+export interface FounderStats {
+  founderLimit: number;
+  founderBuyersUsed: number;
+  founderSpotsLeft: number;
+  founderActive: boolean;
+  allAccessPriceInr: number;
+}
+
+export interface UpgradeEligibility {
+  canUpgradeFromSingle: boolean;
+  canUpgradeFromTwo: boolean;
+  recentSingleOrderId: string | null;
+  recentTwoOrderId: string | null;
+}
+
+export interface PurchaseRecord {
+  orderId: string;
+  razorpayOrderId: string | null;
+  paymentId: string | null;
+  receiptNumber: string | null;
+  productCode: string;
+  itemType: string;
+  itemId: string;
+  selectedCourses: string[];
+  itemTitle: string;
+  amountInr: number;
+  currency: string;
+  paymentMethod: string;
+  isFounder: boolean;
+  status: 'paid' | 'refund_pending' | 'refunded';
+  receiptStatus: string;
+  paidAt: string;
+  issuedAtIst: string;
+  completionPercent: number;
+  canRequestRefund: boolean;
+  refundIneligibilityReason: string | null;
+  refundRequest: any;
+  refund: any;
+  verificationHash: string;
 }
 
 export interface PromoGrant {

@@ -24,6 +24,7 @@ export interface Env {
   CERT_SIGNING_SECRET?: string;
   RAZORPAY_KEY_ID?: string;
   RAZORPAY_KEY_SECRET?: string;
+  RAZORPAY_WEBHOOK_SECRET?: string;
 }
 
 export const DEFAULT_SUPERADMIN_EMAILS = [

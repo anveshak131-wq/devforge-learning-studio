@@ -1,4 +1,5 @@
 import { getAuthenticatedSession, Env } from '../_auth';
+import { dbEnsureUser, hmacSha256Hex } from '../_commerce';
 import {
   evaluateExamEligibility,
   getExamStatusKvKey,
@@ -232,6 +233,65 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
             env.DEVFORGE_KV.put(`user:email:${String(user.email).trim().toLowerCase()}`, JSON.stringify(user))
           );
         }
+        if (env.EXAM_DB) {
+          writes.push(
+            env.EXAM_DB.prepare(
+              `INSERT OR IGNORE INTO xp_events (id, user_id, event_type, ref_id, xp_delta)
+               VALUES (?, ?, 'exam_pass', ?, ?)`
+            )
+              .bind(
+                'xpe_' + crypto.randomUUID().replace(/-/g, '').slice(0, 12),
+                String(user.id),
+                `${trackId}:${attemptNumber || status.attemptsCount}`,
+                xpAwarded
+              )
+              .run()
+              .then(() => undefined)
+              .catch(() => undefined)
+          );
+        }
+      }
+
+      if (env.EXAM_DB) {
+        const attemptNum = attemptNumber || status.attemptsCount;
+        const secret = env.CERT_SIGNING_SECRET || env.GITHUB_CLIENT_SECRET || 'devforge_exam_secret';
+        const sigHash = (
+          await hmacSha256Hex(
+            secret,
+            `${examSessionId}|${user.id}|${trackId}|${attemptNum}|${scorePercent}|${integrityStatus}|${result.completedAt}`
+          )
+        ).slice(0, 32);
+
+        writes.push(
+          dbEnsureUser(env, user).then(() =>
+            env.EXAM_DB!.prepare(
+              `INSERT OR REPLACE INTO exam_attempts (
+                 id, exam_session_id, user_id, track_id, attempt_number,
+                 score_percent, correct_count, total_questions, passed,
+                 grade, time_taken_seconds, integrity_status, focus_violations,
+                 signature_hash, completed_at
+               ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            )
+              .bind(
+                'exa_' + crypto.randomUUID().replace(/-/g, '').slice(0, 12),
+                examSessionId,
+                String(user.id),
+                trackId,
+                attemptNum,
+                scorePercent,
+                correctCount,
+                totalQuestions,
+                passed ? 1 : 0,
+                grade,
+                timeTakenSeconds,
+                integrityStatus,
+                focusViolations,
+                sigHash,
+                result.completedAt
+              )
+              .run()
+          ).then(() => undefined).catch(() => undefined)
+        );
       }
 
       const isAdmin = Boolean(session.isSuperAdmin);

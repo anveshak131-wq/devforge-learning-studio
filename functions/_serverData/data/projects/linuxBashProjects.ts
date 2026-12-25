@@ -180,7 +180,7 @@ export const BASH_BLUE_GREEN_PROJECT: GuidedProject = {
   language: 'bash',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Implement a zero-downtime Blue/Green deployment automation script with curl health verification and atomic symlink rollbacks.',

@@ -116,7 +116,7 @@ export const SQL_DOUBLE_ENTRY_PROJECT: GuidedProject = {
   language: 'sql',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Architect a banking-grade double-entry financial ledger enforcing strict debit/credit balance invariants.',

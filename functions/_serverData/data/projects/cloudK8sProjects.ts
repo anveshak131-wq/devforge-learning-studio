@@ -328,7 +328,7 @@ export const K8S_GITOPS_CANARY_PROJECT: GuidedProject = {
   language: 'cloud',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Architect a zero-downtime canary deployment controller with progressive traffic splitting and automated rollback.',

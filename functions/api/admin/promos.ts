@@ -1,4 +1,5 @@
-import { Env, verifyAdminSession, resolveCanonicalUser, saveCanonicalUser } from '../_auth';
+import { Env, verifyAdminSession, resolveCanonicalUser } from '../_auth';
+import { appendAdminAuditLog, dbEnsureUser, syncUserEntitlementsToKv } from '../_commerce';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -123,15 +124,24 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       const toRemove = new Set(targetEmails);
       updatedList = updatedList.filter(item => !toRemove.has(item.email.toLowerCase()));
 
-      // Update active canonical user records in KV if existing
+      const adminEmail = auth.user?.email || 'admin@devforge';
+      // Update active canonical user records in KV + D1 without stripping paid purchases
       if (env && env.DEVFORGE_KV) {
         for (const e of targetEmails) {
           const existingUser = await resolveCanonicalUser(env, { email: e });
           if (existingUser) {
             existingUser.hasPromoAccess = false;
-            existingUser.purchasedCourses = (existingUser.purchasedCourses || []).filter((c: string) => c !== 'all' && c !== '*');
-            await saveCanonicalUser(env, existingUser);
+            existingUser.promoNote = undefined;
+            await dbEnsureUser(env, existingUser);
+            await syncUserEntitlementsToKv(env, existingUser);
           }
+          await appendAdminAuditLog(env, {
+            adminEmail,
+            action: 'promo_revoked',
+            targetUserId: existingUser?.id,
+            targetEmail: e,
+            details: `Revoked promotional All-Access for ${e}`,
+          });
         }
       }
     } else {
@@ -156,9 +166,16 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
           if (existingUser) {
             existingUser.hasPromoAccess = true;
             existingUser.promoNote = cleanNote;
-            existingUser.purchasedCourses = Array.from(new Set([...(existingUser.purchasedCourses || []), 'all']));
-            await saveCanonicalUser(env, existingUser);
+            await dbEnsureUser(env, existingUser);
+            await syncUserEntitlementsToKv(env, existingUser);
           }
+          await appendAdminAuditLog(env, {
+            adminEmail,
+            action: 'promo_granted',
+            targetUserId: existingUser?.id,
+            targetEmail: e,
+            details: `Granted promotional All-Access for ${e} (${cleanNote})`,
+          });
         }
       }
     }

@@ -103,7 +103,7 @@ export const JS_VDOM_ENGINE_PROJECT: GuidedProject = {
   language: 'javascript',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Build the core engine behind React: createElement, Virtual DOM tree diffing, and targeted DOM patching.',

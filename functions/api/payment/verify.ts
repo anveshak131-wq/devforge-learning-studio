@@ -1,5 +1,5 @@
-import { Env, getAuthenticatedSession, saveCanonicalUser } from '../_auth';
-import { resolveAuthoritativePrice } from '../_pricing';
+import { Env, getAuthenticatedSession } from '../_auth';
+import { fulfillVerifiedPayment, hmacSha256Hex, timingSafeEqualHex } from '../_commerce';
 import { checkRateLimit, createRateLimitResponse, getCorsHeaders } from '../_rateLimiter';
 
 const JSON_RESPONSE = (data: any, status = 200, request?: Request) =>
@@ -15,13 +15,17 @@ export const onRequestOptions = async (context: { request: Request }) => {
   return new Response(null, { status: 204, headers: getCorsHeaders(context?.request) });
 };
 
+/**
+ * POST /api/payment/verify
+ * Verifies Razorpay checkout signature + live Razorpay payment status, then runs idempotent D1/KV fulfillment.
+ */
 export const onRequestPost = async (context: { request: Request; env: Env }) => {
   try {
     const { request, env } = context;
 
     const rateLimit = checkRateLimit(request, {
       keyPrefix: 'payment_verify',
-      maxRequests: 10,
+      maxRequests: 20,
       windowSeconds: 600,
     });
     if (!rateLimit.allowed) {
@@ -32,7 +36,6 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       );
     }
 
-    // 1. Require authenticated session
     const session = await getAuthenticatedSession(request, env);
     if (!session.authenticated || !session.user || !session.token) {
       return JSON_RESPONSE(
@@ -45,330 +48,161 @@ export const onRequestPost = async (context: { request: Request; env: Env }) => 
       );
     }
 
-    const user = session.user;
-    const sessionToken = session.token;
-
-    if (!env || !env.DEVFORGE_KV) {
-      return JSON_RESPONSE({ success: false, error: 'Storage service unavailable.' }, 500, request);
-    }
-
-    const keySecret = env.RAZORPAY_KEY_SECRET;
-    if (!keySecret || typeof keySecret !== 'string' || !keySecret.trim()) {
+    const keyId = env?.RAZORPAY_KEY_ID ? String(env.RAZORPAY_KEY_ID).trim() : '';
+    const keySecret = env?.RAZORPAY_KEY_SECRET ? String(env.RAZORPAY_KEY_SECRET).trim() : '';
+    if (!keyId || !keySecret) {
       return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Server payment configuration error: RAZORPAY_KEY_SECRET is not configured on Cloudflare.',
-        },
+        { success: false, error: 'Server payment configuration error: missing Razorpay credentials.' },
         500,
         request
       );
     }
+    if (!env?.EXAM_DB || !env?.DEVFORGE_KV) {
+      return JSON_RESPONSE({ success: false, error: 'Storage service unavailable.' }, 500, request);
+    }
 
     const body = (await request.json().catch(() => null)) as any;
-    if (!body) {
-      return JSON_RESPONSE({ success: false, error: 'Invalid JSON payment payload.' }, 400, request);
-    }
+    const paymentId = String(body?.paymentId || '').trim();
+    const orderId = String(body?.orderId || '').trim();
+    const signature = String(body?.signature || '').trim();
 
-    const { paymentId, orderId, signature } = body;
-
-    // 2. Mandatory Payment ID, Order ID, and HMAC Signature checks
-    if (!paymentId || typeof paymentId !== 'string' || !paymentId.trim().startsWith('pay_')) {
+    if (!paymentId.startsWith('pay_') || !orderId.startsWith('order_') || !signature) {
       return JSON_RESPONSE(
         {
           success: false,
-          error: 'Payment verification rejected: A genuine Razorpay payment ID (starting with "pay_") is required.',
+          error: 'Payment verification rejected: valid Razorpay paymentId, orderId, and signature are required.',
         },
         400,
         request
       );
     }
 
-    if (!orderId || typeof orderId !== 'string' || !orderId.trim().startsWith('order_')) {
+    // 1. Cryptographic HMAC-SHA256 verification
+    const expectedSig = await hmacSha256Hex(keySecret, `${orderId}|${paymentId}`);
+    if (!timingSafeEqualHex(expectedSig, signature)) {
       return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Payment verification rejected: A server-issued Razorpay orderId is required.',
-        },
+        { success: false, error: 'Invalid Razorpay payment signature. Unlock denied.' },
         400,
         request
       );
     }
 
-    if (!signature || typeof signature !== 'string' || !signature.trim()) {
+    // 2. Confirm order ownership in D1
+    const orderRow = await env.EXAM_DB.prepare(
+      `SELECT * FROM orders WHERE razorpay_order_id = ? LIMIT 1`
+    )
+      .bind(orderId)
+      .first<any>();
+
+    if (!orderRow) {
       return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Payment verification rejected: Cryptographic Razorpay signature is required.',
-        },
-        400,
+        { success: false, error: 'Order record not found on server. Please retry checkout.' },
+        404,
         request
       );
     }
-
-    const cleanPaymentId = paymentId.trim();
-    const cleanOrderId = orderId.trim();
-    const cleanSignature = signature.trim().toLowerCase();
-
-    // 3. Replay Protection
-    const existingPayment = await env.DEVFORGE_KV.get(`payment:${cleanPaymentId}`, { type: 'json' }).catch(() => null);
-    if (existingPayment) {
+    if (String(orderRow.user_id) !== String(session.user.id)) {
       return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'This payment transaction ID has already been redeemed and cannot be reused.',
-        },
-        400,
-        request
-      );
-    }
-
-    // 4. Mandatory Cryptographic HMAC-SHA256 Signature Verification
-    const encoder = new TextEncoder();
-    const keyData = encoder.encode(keySecret.trim());
-    const message = encoder.encode(`${cleanOrderId}|${cleanPaymentId}`);
-    const cryptoKey = await crypto.subtle.importKey(
-      'raw',
-      keyData,
-      { name: 'HMAC', hash: 'SHA-256' },
-      false,
-      ['sign']
-    );
-    const signatureBuffer = await crypto.subtle.sign('HMAC', cryptoKey, message);
-    const computedHex = Array.from(new Uint8Array(signatureBuffer))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
-
-    if (computedHex.toLowerCase() !== cleanSignature) {
-      return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Invalid Razorpay payment signature. Tampering detected.',
-        },
-        400,
-        request
-      );
-    }
-
-    // 5. Verify Server-Created Order Ownership & Authoritative Price
-    const serverOrder = await env.DEVFORGE_KV.get(`order:${cleanOrderId}`, { type: 'json' }).catch(() => null);
-    if (!serverOrder || !serverOrder.itemType || !serverOrder.itemId) {
-      return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Order record not found or expired. Please initiate checkout again.',
-        },
-        400,
-        request
-      );
-    }
-
-    if (serverOrder.userId !== String(user.id)) {
-      return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Security Alert: Order does not belong to the authenticated user.',
-        },
+        { success: false, error: 'Access denied: Order does not belong to signed-in user.' },
         403,
         request
       );
     }
 
-    if (serverOrder.fulfilled) {
+    // 3. Authoritative check against Razorpay Payments API
+    const basicAuth = 'Basic ' + btoa(`${keyId}:${keySecret}`);
+    const rzpRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}`, {
+      headers: {
+        Authorization: basicAuth,
+        'User-Agent': 'DevForge-Payment-Verifier/2.0',
+      },
+    });
+    if (!rzpRes.ok) {
+      const errData: any = await rzpRes.json().catch(() => null);
       return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'This order has already been fulfilled.',
-        },
+        { success: false, error: errData?.error?.description || 'Razorpay rejected payment verification.' },
         400,
         request
       );
     }
 
-    const authoritative = resolveAuthoritativePrice(serverOrder.itemType, serverOrder.itemId);
-    if (!authoritative) {
-      return JSON_RESPONSE({ success: false, error: 'Invalid item on order.' }, 400, request);
+    let rzpPayment: any = await rzpRes.json();
+
+    if (rzpPayment.order_id && rzpPayment.order_id !== orderId) {
+      return JSON_RESPONSE({ success: false, error: 'Order ID mismatch on Razorpay payment.' }, 400, request);
     }
 
-    // 6. Authoritative Razorpay Payment API Check (Currency, Order binding, Notes, Amount)
-    let rzpPaymentData: any = null;
-    try {
-      const keyId = env.RAZORPAY_KEY_ID || 'rzp_live_U0kHC7jXJDBq6g';
-      const basicAuth = 'Basic ' + btoa(`${keyId}:${keySecret.trim()}`);
-
-      const rzpRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(cleanPaymentId)}`, {
+    // Auto-capture if payment arrived in 'authorized' state so receipts, email, and refunds work cleanly
+    if (rzpPayment.status === 'authorized') {
+      const capRes = await fetch(`https://api.razorpay.com/v1/payments/${encodeURIComponent(paymentId)}/capture`, {
+        method: 'POST',
         headers: {
+          'Content-Type': 'application/json',
           Authorization: basicAuth,
-          'User-Agent': 'DevForge-Payment-Verifier/1.0',
+          'User-Agent': 'DevForge-Payment-Capture/2.0',
         },
+        body: JSON.stringify({ amount: Number(orderRow.amount_paise), currency: 'INR' }),
       });
-
-      if (!rzpRes.ok) {
-        const errData: any = await rzpRes.json().catch(() => null);
-        return JSON_RESPONSE(
-          {
-            success: false,
-            error: errData?.error?.description || 'Razorpay rejected payment ID verification.',
-          },
-          400,
-          request
-        );
+      if (capRes.ok) {
+        rzpPayment = await capRes.json();
       }
-
-      rzpPaymentData = await rzpRes.json();
-    } catch (err: any) {
-      return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Failed to communicate with Razorpay verification API: ' + (err?.message || 'Network error'),
-        },
-        500,
-        request
-      );
     }
 
-    if (rzpPaymentData.status !== 'captured' && rzpPaymentData.status !== 'authorized') {
+    if (rzpPayment.status !== 'captured') {
+      const nowIso = new Date().toISOString();
+      await env.EXAM_DB.prepare(
+        `INSERT INTO payments (id, order_id, razorpay_order_id, user_id, user_email, amount_inr, amount_paise, currency, method, status, error_description, signature_verified, webhook_verified, raw_payload_json, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'INR', ?, 'failed', ?, 1, 0, ?, ?, ?)
+         ON CONFLICT(id) DO UPDATE SET status = excluded.status, error_description = excluded.error_description, updated_at = excluded.updated_at`
+      )
+        .bind(
+          paymentId,
+          orderRow.id,
+          orderId,
+          orderRow.user_id,
+          orderRow.user_email,
+          Number(rzpPayment.amount || 0) / 100,
+          Number(rzpPayment.amount || 0),
+          rzpPayment.method ? String(rzpPayment.method).toUpperCase() : 'ONLINE',
+          `Unconfirmed payment status: ${rzpPayment.status}`,
+          JSON.stringify(rzpPayment),
+          nowIso,
+          nowIso
+        )
+        .run()
+        .catch(() => {});
+
       return JSON_RESPONSE(
         {
           success: false,
-          error: `Payment is unconfirmed. Current status: ${rzpPaymentData.status}`,
+          error: `Payment was not captured (status: ${rzpPayment.status}). No access was unlocked.`,
         },
         400,
         request
       );
     }
 
-    if (String(rzpPaymentData.currency || '').toUpperCase() !== 'INR') {
-      return JSON_RESPONSE(
-        {
-          success: false,
-          error: `Currency mismatch: Expected INR, received ${rzpPaymentData.currency || 'unknown'}.`,
-        },
-        400,
-        request
-      );
+    const result = await fulfillVerifiedPayment(env, {
+      razorpayOrderId: orderId,
+      paymentId,
+      signatureVerified: true,
+      webhookVerified: false,
+      rzpPaymentData: rzpPayment,
+      sessionToken: session.token,
+    });
+
+    if (!result.ok) {
+      return JSON_RESPONSE({ success: false, error: result.error }, result.status || 400, request);
     }
-
-    if (rzpPaymentData.order_id && rzpPaymentData.order_id !== cleanOrderId) {
-      return JSON_RESPONSE(
-        {
-          success: false,
-          error: 'Order ID mismatch between Razorpay payment and checkout order.',
-        },
-        400,
-        request
-      );
-    }
-
-    const paidPaise = Number(rzpPaymentData.amount || 0);
-    if (paidPaise < authoritative.amountPaise) {
-      return JSON_RESPONSE(
-        {
-          success: false,
-          error: `Under-payment alert: Verified amount (₹${paidPaise / 100}) is lower than required price (₹${authoritative.amountInr}).`,
-        },
-        400,
-        request
-      );
-    }
-
-    if (rzpPaymentData.notes) {
-      if (
-        (rzpPaymentData.notes.userId && String(rzpPaymentData.notes.userId) !== String(user.id)) ||
-        (rzpPaymentData.notes.itemType && rzpPaymentData.notes.itemType !== authoritative.itemType) ||
-        (rzpPaymentData.notes.itemId && rzpPaymentData.notes.itemId !== authoritative.itemId)
-      ) {
-        return JSON_RESPONSE(
-          {
-            success: false,
-            error: 'Payment metadata mismatch against server order.',
-          },
-          400,
-          request
-        );
-      }
-    }
-
-    // 7. Grant ONLY the single verified item from serverOrder
-    if (authoritative.itemType === 'retake') {
-      const now = new Date();
-      const expires = new Date(now.getTime() + 72 * 60 * 60 * 1000);
-      user.activeRetakePass = {
-        purchasedAt: now.toISOString(),
-        expiresAt: expires.toISOString(),
-        paymentId: cleanPaymentId,
-        used: false,
-      };
-    } else if (authoritative.itemType === 'course') {
-      const currentCourses = Array.isArray(user.purchasedCourses) ? user.purchasedCourses : [];
-      if (!currentCourses.includes(authoritative.itemId)) {
-        user.purchasedCourses = [...currentCourses, authoritative.itemId];
-      }
-    } else if (authoritative.itemType === 'bundle') {
-      const currentProjects = Array.isArray(user.purchasedProjects) ? user.purchasedProjects : [];
-      user.purchasedProjects = Array.from(new Set([...currentProjects, 'all', '*']));
-    } else if (authoritative.itemType === 'project') {
-      const currentProjects = Array.isArray(user.purchasedProjects) ? user.purchasedProjects : [];
-      if (!currentProjects.includes(authoritative.itemId)) {
-        user.purchasedProjects = [...currentProjects, authoritative.itemId];
-      }
-    }
-
-    const verifiedAmountInr = paidPaise / 100;
-    const year = new Date().getFullYear();
-    const shortCode = cleanPaymentId.replace(/^pay_/, '').slice(0, 8).toUpperCase();
-    const receiptNumber = `DF-RCP-${year}-${shortCode}`;
-
-    const sealData = `${receiptNumber}|${cleanPaymentId}|${user.email}|${verifiedAmountInr}|${new Date().toISOString()}`;
-    const sealBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(sealData));
-    const sealHex = Array.from(new Uint8Array(sealBuffer))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('')
-      .substring(0, 24);
-    const verificationHash = `df_rcp_${sealHex}`;
-
-    const paymentMethod = rzpPaymentData?.method ? String(rzpPaymentData.method).toUpperCase() : 'ONLINE';
-
-    const receipt = {
-      receiptNumber,
-      paymentId: cleanPaymentId,
-      orderId: cleanOrderId,
-      userId: user.id,
-      userEmail: user.email || rzpPaymentData?.email || '',
-      userName: user.fullName || rzpPaymentData?.notes?.name || String(user.email || 'Student').split('@')[0],
-      itemType: authoritative.itemType,
-      itemId: authoritative.itemId,
-      itemTitle: authoritative.itemTitle,
-      amountInr: verifiedAmountInr,
-      currency: 'INR',
-      paymentMethod,
-      timestamp: new Date().toISOString(),
-      status: 'captured',
-      verificationHash,
-      issuer: 'DevForge Academy of Software Engineering',
-    };
-
-    user.paymentReceipts = Array.isArray(user.paymentReceipts) ? user.paymentReceipts : [];
-    if (!user.paymentReceipts.some((r: any) => r.paymentId === cleanPaymentId || r.receiptNumber === receiptNumber)) {
-      user.paymentReceipts.unshift(receipt);
-    }
-
-    serverOrder.fulfilled = true;
-    serverOrder.paymentId = cleanPaymentId;
-
-    await Promise.all([
-      saveCanonicalUser(env, user, sessionToken),
-      env.DEVFORGE_KV.put(`payment:${cleanPaymentId}`, JSON.stringify(receipt)),
-      env.DEVFORGE_KV.put(`receipt:${receiptNumber}`, JSON.stringify(receipt)),
-      env.DEVFORGE_KV.put(`order:${cleanOrderId}`, JSON.stringify(serverOrder), { expirationTtl: 60 * 60 * 24 }),
-    ]);
 
     return JSON_RESPONSE(
       {
         success: true,
-        user,
-        purchasedCourses: user.purchasedCourses,
-        purchasedProjects: user.purchasedProjects,
-        receipt,
+        alreadyFulfilled: result.alreadyFulfilled,
+        user: result.user,
+        purchasedCourses: result.user?.purchasedCourses || [],
+        purchasedProjects: result.user?.purchasedProjects || [],
+        receipt: result.receipt,
         message: 'Payment verified and access granted successfully!',
       },
       200,

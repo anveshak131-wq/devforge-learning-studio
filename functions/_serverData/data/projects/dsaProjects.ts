@@ -228,7 +228,7 @@ export const DSA_DIJKSTRA_GRAPH_PROJECT: GuidedProject = {
   language: 'dsa',
   difficulty: 'Advanced',
   tier: 4,
-  priceInr: 249,
+  priceInr: 149,
   estimatedHours: 4,
   xpReward: 100,
   tagline: 'Engineer a weighted graph routing engine using Dijkstra’s Algorithm and Topological Sort for dependency resolution.',

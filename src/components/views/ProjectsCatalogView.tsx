@@ -20,6 +20,7 @@ import { User as UserType } from '../../types/auth';
 import { ALL_PROJECTS } from '../../data/projects';
 import { PaymentService } from '../../services/paymentService';
 import { AuthService } from '../../services/authService';
+import { PRICING_CATALOG } from '../../config/pricing';
 
 interface ProjectsCatalogViewProps {
   userStats: UserStats;
@@ -100,9 +101,35 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
 
   const isSuperAdmin = AuthService.isSuperAdmin(currentUser);
 
-  const checkProjectPurchased = (projectId: string): boolean => {
+  const checkProjectPurchased = (project: GuidedProject): boolean => {
     if (isSuperAdmin) return true;
-    return PaymentService.isProjectPurchased(projectId, currentUser);
+    return PaymentService.isProjectPurchased(project, currentUser);
+  };
+
+  const handleUnlockBundle = () => {
+    setPaymentError(null);
+    if (!currentUser) {
+      if (onOpenAuth) {
+        onOpenAuth({
+          title: 'Sign In for All-Projects Bundle',
+          desc: `Unlock all ${ALL_PROJECTS.length} guided projects across every language for ₹${PRICING_CATALOG.projectsBundleInr} lifetime access.`,
+          pendingCheckoutBundle: true,
+        });
+      }
+      return;
+    }
+    setPurchasingId('all_bundle');
+    PaymentService.openAllProjectsBundleCheckout({
+      currentUser,
+      onSuccess: () => {
+        setPurchasingId(null);
+        setRefreshKey((k) => k + 1);
+      },
+      onError: (err) => {
+        setPurchasingId(null);
+        setPaymentError(err);
+      },
+    });
   };
 
   const handleUnlockProject = (project: GuidedProject) => {
@@ -196,20 +223,36 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
             <span>Course-Specific Guided Projects</span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Build resume-ready, production-grade applications with automated unit test verification and sequential milestone unlocks.
+            Single projects are ₹49–₹149 (and each course includes its matching track projects). Unlock all {ALL_PROJECTS.length} projects together for ₹{PRICING_CATALOG.projectsBundleInr}.
           </p>
         </div>
 
-        {/* Search bar */}
-        <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search projects by topic, skill..."
-            className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-sans"
-          />
+        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          {!currentUser?.purchasedProjects?.includes('all') && !currentUser?.purchasedCourses?.includes('all') && (
+            <button
+              onClick={handleUnlockBundle}
+              disabled={purchasingId === 'all_bundle'}
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-md shrink-0 disabled:opacity-50"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>
+                {purchasingId === 'all_bundle'
+                  ? 'Opening Checkout...'
+                  : `All ${ALL_PROJECTS.length} Projects Bundle — ₹${PRICING_CATALOG.projectsBundleInr}`}
+              </span>
+            </button>
+          )}
+          {/* Search bar */}
+          <div className="relative flex-1 md:w-72">
+            <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects by topic, skill..."
+              className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition font-sans"
+            />
+          </div>
         </div>
       </div>
 
@@ -242,7 +285,7 @@ export const ProjectsCatalogView: React.FC<ProjectsCatalogViewProps> = ({
         {filtered.map(project => {
           const completedMilestones = project.milestones.filter(m => userStats.completedMilestoneIds.includes(m.id)).length;
           const isFinished = userStats.completedProjectIds.includes(project.id);
-          const isPurchased = checkProjectPurchased(project.id);
+          const isPurchased = checkProjectPurchased(project);
           const price = PaymentService.getProjectPrice(project);
           const isCurrentLoading = purchasingId === project.id;
           const tierLabel = getTierBadgeText(price);
